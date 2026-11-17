@@ -10,23 +10,10 @@ const hanger = (parent: THREE.Group, at: number[]) => {
 };
 
 export const addKeepsakes = (root: THREE.Group) => {
-  const coat = new THREE.Group(); coat.position.set(-3.91, 2.35, 2.3); coat.rotation.y = Math.PI / 2; coat.userData.spot = "life"; root.add(coat);
-  hanger(coat, [0, .57, 0]);
-  box(coat, [.54, .67, .13], [0, .06, .04], "#74784b", .055);
-  for (const side of [-1, 1]) { const sleeve = box(coat, [.19, .55, .15], [side * .34, .1, .04], "#74784b", .04); sleeve.rotation.z = side * .22; }
-  box(coat, [.64, .17, .16], [0, -.32, .025], "#526746", .025);
-  const wings = canvasTexture(256, 300, ctx => {
-    ctx.clearRect(0, 0, 256, 300);
-    ctx.strokeStyle = "#d6dbd8"; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(28, 22); ctx.lineTo(228, 22); ctx.lineTo(218, 212); ctx.lineTo(128, 282); ctx.lineTo(38, 212); ctx.closePath(); ctx.stroke();
-    for (const side of [-1, 1]) for (let i = 0; i < 9; i++) {
-      ctx.fillStyle = side < 0 ? "#a9beca" : "#496d9b";
-      ctx.strokeStyle = "#e9e8de"; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(128 + side * 6, 242 - i * 11); ctx.lineTo(128 + side * (80 - i * 5), 194 - i * 17); ctx.lineTo(128 + side * (66 - i * 5), 176 - i * 17); ctx.lineTo(128 + side * 6, 216 - i * 13); ctx.closePath(); ctx.fill(); ctx.stroke();
-    }
-  });
-  art(coat, .33, .4, [0, .07, .116], wings.texture, false, false);
-  for (const side of [-1, 1]) box(coat, [.025, .22, .02], [side * .21, -.07, .115], "#463a30", .004);
+  const eren = new THREE.TextureLoader().load("/img/room/eren-yeager.webp");
+  eren.colorSpace = THREE.SRGBColorSpace;
+  eren.anisotropy = 8;
+  art(root, .83, 1.11, [-3.96, 2.43, 2.3], eren, true).userData.spot = "life";
 
   const rack = new THREE.Group(); rack.position.set(3.46, 0, 2.15); rack.rotation.y = -.35; rack.userData.spot = "life"; root.add(rack);
   for (const x of [-.55, .55]) { cylinder(rack, .024, 2.35, [x, 1.23, 0], palette.cream); box(rack, [.1, .06, .56], [x, .1, 0], palette.side); }

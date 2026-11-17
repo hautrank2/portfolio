@@ -4,8 +4,12 @@ Generated with the built-in ImageGen tool for this portfolio. The One Piece trea
 
 ## Files
 
-- `posters.webp`: 1536 × 1024, eight-print 4 × 2 atlas.
+- `posters.webp`: 1536 × 1024, eight-print 4 × 2 atlas. The room displays the Kane and De Bruyne cells.
+- `luffy-gear-five.webp`: continuous 1536 × 1024 Gear Five artwork, displayed across five panels with a wider center for Luffy's face.
+- `eren-yeager.webp`: portrait of Eren Yeager for the framed print on the side wall.
 - `one-piece.webp`: local television illustration, resized to 1280px wide.
+
+The two wall textures use built-in ImageGen. The Luffy brief used `luffy-gear-five-reference.png` as a composition reference and asked for a full-bleed Gear Five illustration with crisp outlines, a large centered grin, white smoke and red and gold accents. The Eren brief asked for a front-facing Season 4 portrait with tied brown hair, teal-green eyes, an olive coat and a warm paper backdrop.
 
 ## Poster prompt
 

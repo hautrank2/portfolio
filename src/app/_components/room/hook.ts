@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { chapters } from "./chapters";
+import { chapters, spotSections } from "./chapters";
 import type { createRoomScene } from "./scene";
-import type { RoomSpot } from "./type";
+import type { RoomSection, RoomSpot } from "./type";
 
 export const useRoom = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -11,8 +11,7 @@ export const useRoom = () => {
   const popupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [active, setActive] = useState(0);
-  const [selected, setSelected] = useState<RoomSpot | null>(null);
-  const [tvOn, setTvOn] = useState(true);
+  const [selected, setSelected] = useState<RoomSection | null>(null);
 
   const goTo = useCallback((index: number) => {
     const next = Math.max(0, Math.min(chapters.length - 1, index));
@@ -25,8 +24,7 @@ export const useRoom = () => {
   }, []);
 
   const selectSpot = useCallback((spot: RoomSpot) => {
-    if (spot === "dog") { if (popupTimer.current) clearTimeout(popupTimer.current); setSelected("dog"); return; }
-    const index = chapters.findIndex(chapter => chapter.id === spot);
+    const index = chapters.findIndex(chapter => chapter.id === spotSections[spot]);
     if (index >= 0) goTo(index);
   }, [goTo]);
 
@@ -90,6 +88,5 @@ export const useRoom = () => {
     return () => { window.removeEventListener("wheel", wheel); window.removeEventListener("keydown", key); window.removeEventListener("touchstart", start); window.removeEventListener("touchend", end); };
   }, [goTo]);
 
-  const toggleTv = () => { setTvOn(!tvOn); sceneRef.current?.toggleTv(!tvOn); };
-  return { containerRef, status, active, chapter: chapters[active], selected, setSelected, selectSpot, goTo, tvOn, toggleTv };
+  return { containerRef, status, active, chapter: chapters[active], selected, setSelected, goTo };
 };

@@ -15,8 +15,7 @@ export const createRoomScene = ({ container, onReady, onError, onSelect }: RoomS
   renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.4;
-  renderer.domElement.setAttribute("aria-label", "Phòng ngủ 3D ban đêm. Cuộn để chuyển góc phòng; kéo để nhìn quanh. Dùng các nút bên dưới hoặc phím mũi tên để xem thông tin.");
+  renderer.domElement.setAttribute("aria-label", "Phòng ngủ 3D. Cuộn để chuyển góc phòng; kéo để nhìn quanh. Dùng các nút bên dưới hoặc phím mũi tên để xem thông tin.");
   renderer.domElement.setAttribute("role", "img");
   container.appendChild(renderer.domElement);
   const camera = new THREE.PerspectiveCamera(39, 1, .1, 100);
@@ -35,13 +34,13 @@ export const createRoomScene = ({ container, onReady, onError, onSelect }: RoomS
   controls.rotateSpeed = .4;
   const ambient = new THREE.HemisphereLight(palette.cream, palette.side, 1.2);
   scene.add(ambient);
-  const moon = new THREE.DirectionalLight(palette.teal, 2.2);
-  moon.position.set(-4, 7, 4);
-  moon.castShadow = true;
-  moon.shadow.mapSize.set(2048, 2048);
-  moon.shadow.normalBias = .035;
-  Object.assign(moon.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: .5, far: 25 });
-  scene.add(moon);
+  const keyLight = new THREE.DirectionalLight();
+  keyLight.position.set(-4, 7, 4);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.normalBias = .035;
+  Object.assign(keyLight.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: .5, far: 25 });
+  scene.add(keyLight);
   const fill = new THREE.DirectionalLight(palette.cream, .7);
   fill.position.set(5, 6, 4);
   scene.add(fill);
@@ -69,6 +68,23 @@ export const createRoomScene = ({ container, onReady, onError, onSelect }: RoomS
   const dustGeometry = new THREE.BufferGeometry(); dustGeometry.setAttribute("position", new THREE.BufferAttribute(dustPositions, 3));
   const dust = new THREE.Points(dustGeometry, new THREE.PointsMaterial({ color: palette.teal, size: .022, transparent: true, opacity: .45, depthWrite: false }));
   scene.add(dust);
+
+  // Update the existing scene so switching modes keeps the current camera and chapter.
+  const root = document.documentElement;
+  const updateLighting = () => {
+    const dark = root.classList.contains("dark");
+    room.setLighting(dark);
+    keyLight.color.set(dark ? palette.teal : palette.daylight);
+    keyLight.intensity = dark ? 2.2 : 3.1;
+    ambient.intensity = dark ? 1.05 : 1.7;
+    fill.intensity = dark ? .55 : 1.25;
+    lamp.intensity = dark ? 8 : 2;
+    monitor.intensity = dark ? 5 : 1.5;
+    renderer.toneMappingExposure = dark ? 1.12 : 1.25;
+  };
+  updateLighting();
+  const themeObserver = new MutationObserver(updateLighting);
+  themeObserver.observe(root, { attributes: true, attributeFilter: ["class"] });
 
   const raycaster = new THREE.Raycaster();
   const pointer = new THREE.Vector2();
@@ -126,8 +142,8 @@ export const createRoomScene = ({ container, onReady, onError, onSelect }: RoomS
     if (progress < 1) camera.lookAt(controls.target);
     else controls.update();
     const mobile = viewWidth < 700;
-    const desiredX = mobile ? 0 : chapterIndex === 0 ? -100 : 170;
-    const desiredY = mobile && chapterIndex > 0 ? 95 : 0;
+    const desiredX = mobile ? 0 : chapterIndex === 0 ? -viewWidth * .16 : 170;
+    const desiredY = mobile ? (chapterIndex === 0 ? -65 : 95) : 0;
     shiftX = reduced.matches ? desiredX : THREE.MathUtils.damp(shiftX, desiredX, 4, delta);
     shiftY = reduced.matches ? desiredY : THREE.MathUtils.damp(shiftY, desiredY, 4, delta);
     camera.setViewOffset(viewWidth, viewHeight, shiftX, shiftY, viewWidth, viewHeight);
@@ -151,6 +167,7 @@ export const createRoomScene = ({ container, onReady, onError, onSelect }: RoomS
     toggleTv: (value: boolean) => { tvOn = value; },
     dispose: () => {
       disposed = true; cancelAnimationFrame(frame); observer.disconnect(); controls.dispose();
+      themeObserver.disconnect();
       document.removeEventListener("visibilitychange", visibility);
       renderer.domElement.removeEventListener("pointerdown", down);
       renderer.domElement.removeEventListener("pointerup", up);

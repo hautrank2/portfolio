@@ -3,6 +3,7 @@ import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.j
 
 export const palette = {
   wall: "", side: "", wood: "", darkWood: "", cream: "", teal: "", ink: "", brass: "",
+  daylight: "", dayWall: "", daySide: "",
 };
 
 // Resolve the site's actual OKLCH tokens through Canvas, which outputs sRGB for Three.js.
@@ -17,8 +18,9 @@ export const configurePalette = (element: HTMLElement) => {
     return `rgb(${r}, ${g}, ${b})`;
   };
   Object.assign(palette, {
-    wall: token("--card"), side: token("--secondary"), wood: token("--secondary"), darkWood: token("--background"),
-    cream: token("--foreground"), teal: token("--primary"), ink: token("--background"), brass: token("--primary"),
+    wall: token("--room-wall"), side: token("--room-side"), wood: token("--room-wood"), darkWood: token("--room-dark-wood"),
+    cream: token("--room-cream"), teal: token("--primary"), ink: token("--room-ink"), brass: token("--primary"),
+    daylight: token("--room-daylight"), dayWall: token("--room-day-wall"), daySide: token("--room-day-side"),
   });
 };
 

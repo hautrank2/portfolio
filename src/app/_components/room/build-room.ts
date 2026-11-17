@@ -5,7 +5,7 @@ import { addKeepsakes } from "./keepsakes";
 import { roomTechnologies } from "./tech";
 
 import { art, box, canvasTexture, cylinder, label, palette, plant, sphere } from "./objects";
-import type { RoomBuild, RoomPrint } from "./type";
+import type { RoomBuild } from "./type";
 
 export const buildRoom = (): RoomBuild => {
   const root = new THREE.Group();
@@ -14,30 +14,50 @@ export const buildRoom = (): RoomBuild => {
   for (let x = 0; x < 18; x++) for (let z = 0; z < 4; z++) {
     box(root, [.45, .055, 1.54], [-3.83 + x * .45, .015, -2.34 + z * 1.56], new THREE.Color(palette.side).multiplyScalar(1 + (x + z * 3) % 4 * .12).getStyle(), .005);
   }
-  box(root, [8.25, 3.8, .16], [0, 1.9, -3.1], palette.wall);
+  const backWall = box(root, [8.25, 3.8, .16], [0, 1.9, -3.1], palette.wall);
   // A real opening in the left wall, rather than a window pasted onto a solid wall.
-  box(root, [.16, 3.8, 1.15], [-4.08, 1.9, -2.58], palette.side);
-  box(root, [.16, 3.8, 1.7], [-4.08, 1.9, 2.3], palette.side);
-  box(root, [.16, 1.04, 3.35], [-4.08, .52, -.35], palette.side);
-  box(root, [.16, .55, 3.35], [-4.08, 3.525, -.35], palette.side);
+  const sideWalls = [
+    box(root, [.16, 3.8, 1.15], [-4.08, 1.9, -2.58], palette.side),
+    box(root, [.16, 3.8, 1.7], [-4.08, 1.9, 2.3], palette.side),
+    box(root, [.16, 1.04, 3.35], [-4.08, .52, -.35], palette.side),
+    box(root, [.16, .55, 3.35], [-4.08, 3.525, -.35], palette.side),
+  ];
   box(root, [8.1, .14, .09], [0, .12, -2.99], palette.cream);
   box(root, [.09, .14, 6.15], [-3.97, .12, 0], palette.cream);
 
-  const sky = canvasTexture(512, 512, ctx => {
-    const gradient = ctx.createLinearGradient(0, 0, 0, 512);
-    gradient.addColorStop(0, palette.ink); gradient.addColorStop(1, palette.side);
-    ctx.fillStyle = gradient; ctx.fillRect(0, 0, 512, 512);
-    ctx.fillStyle = palette.cream; ctx.beginPath(); ctx.arc(345, 150, 29, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = palette.ink; ctx.beginPath(); ctx.arc(356, 141, 26, 0, Math.PI * 2); ctx.fill();
-    for (let i = 0; i < 42; i++) { ctx.fillStyle = i % 3 ? palette.cream : palette.teal; ctx.fillRect((i * 137) % 512, (i * 73) % 270, i % 4 ? 1 : 2, i % 4 ? 1 : 2); }
+  const sky = canvasTexture(512, 512, () => undefined);
+  const setLighting = (dark: boolean) => {
+    backWall.material.color.set(dark ? palette.wall : palette.dayWall);
+    for (const wall of sideWalls) wall.material.color.set(dark ? palette.side : palette.daySide);
+
+    const city = sky.canvas.getContext("2d");
+    if (!city) return;
+    const horizon = city.createLinearGradient(0, 0, 0, 512);
+    horizon.addColorStop(0, dark ? palette.ink : palette.daySide);
+    horizon.addColorStop(1, dark ? palette.side : palette.daylight);
+    city.fillStyle = horizon;
+    city.fillRect(0, 0, 512, 512);
+    city.fillStyle = palette.cream;
+    city.beginPath();
+    city.arc(345, 150, 29, 0, Math.PI * 2);
+    city.fill();
+    if (dark) {
+      city.fillStyle = palette.ink;
+      city.beginPath();
+      city.arc(356, 141, 26, 0, Math.PI * 2);
+      city.fill();
+      for (let i = 0; i < 42; i++) {
+        city.fillStyle = i % 3 ? palette.cream : palette.teal;
+        city.fillRect((i * 137) % 512, (i * 73) % 270, i % 4 ? 1 : 2, i % 4 ? 1 : 2);
+      }
+    }
     for (let i = 0; i < 19; i++) {
       const top = 310 + (i * 73) % 110;
-      ctx.fillStyle = i % 2 ? palette.wall : palette.ink; ctx.fillRect(i * 31, top, 28, 240);
-      for (let j = 0; j < 4; j++) { ctx.fillStyle = palette.teal; ctx.fillRect(i * 31 + 7, top + 14 + j * 22, 3, 5); }
+      city.fillStyle = i % 2 ? palette.wall : palette.side;
+      city.fillRect(i * 31, top, 28, 240);
+      city.fillStyle = dark ? palette.teal : palette.daySide;
+      for (let j = 0; j < 4; j++) city.fillRect(i * 31 + 7, top + 14 + j * 22, 3, 5);
     }
-  });
-  const city = sky.canvas.getContext("2d");
-  if (city) {
     const steps = [260, 230, 194, 166, 137, 108, 83, 108, 150, 190, 225];
     for (const [index, top] of steps.entries()) {
       const x = 180 + index * 11;
@@ -49,7 +69,7 @@ export const buildRoom = (): RoomBuild => {
     }
     city.fillStyle = palette.cream; city.fillRect(249, 40, 2, 48); city.fillStyle = palette.teal; city.fillRect(246, 83, 8, 10);
     sky.texture.needsUpdate = true;
-  }
+  };
   art(root, 3.27, 2.16, [-4.1, 2.14, -.35], sky.texture, true, false);
   for (const z of [-2.04, 1.34]) box(root, [.2, 2.32, .09], [-4, 2.14, z], palette.cream);
   for (const y of [1, 3.28]) box(root, [.2, .1, 3.48], [-4, y, -.35], palette.cream);
@@ -138,27 +158,30 @@ export const buildRoom = (): RoomBuild => {
   const pad = box(tv, [.4, .06, .23], [.83, .66, .06], palette.cream, .06);
   for (const x of [-.12, .12]) sphere(pad, [.075, .05, .07], [x, .01, .05], palette.ink);
 
-  // Collectible prints use one local atlas to avoid eight image requests.
-  const prints: RoomPrint[] = [];
-  const print = (index: number, at: number[], width: number, height: number, side = false) => {
-    prints.push({ index, at, width, height, side });
-  };
-  for (let i = 0; i < 3; i++) print(i, [-3.2 + i * .78, 2.94, -2.99], .59, .79);
-  new THREE.TextureLoader().load("/img/room/posters.webp", atlas => {
+  const textures = new THREE.TextureLoader();
+  textures.load("/img/room/posters.webp", atlas => {
     atlas.colorSpace = THREE.SRGBColorSpace;
-    for (const { index, at, width, height, side } of prints) {
-      const map = atlas.clone(); map.repeat.set(.25, .5); map.offset.set((index % 4) * .25, index < 4 ? .5 : 0);
-      const group = art(root, width, height, at, map, side); group.userData.spot = "life";
+    for (const [index, x] of [-2.81, -2.03].entries()) {
+      const map = atlas.clone();
+      map.repeat.set(.25, .5);
+      map.offset.set(index * .25, .5);
+      art(root, .59, .79, [x, 2.94, -2.99], map).userData.spot = "life";
     }
     atlas.dispose();
   });
-  new THREE.TextureLoader().load("/img/room/luffy-gear-five-reference.png", source => {
+  textures.load("/img/room/luffy-gear-five.webp", source => {
     source.colorSpace = THREE.SRGBColorSpace;
-    const panels = [ [47, 365, 179, 297], [234, 306, 177, 414], [420, 276, 176, 473], [607, 306, 177, 414], [794, 365, 176, 297] ];
-    for (const [index, [x, y, width, height]] of panels.entries()) {
-      const texture = source.clone(); texture.repeat.set(width / 1024, height / 1024); texture.offset.set(x / 1024, 1 - (y + height) / 1024);
-      const panelHeight = height / 473 * 1.25;
-      art(root, .33, panelHeight, [1.83 + index * .37, 2.68, -2.99], texture);
+    source.anisotropy = 8;
+    // Give the face a wider center panel so the frame doesn't cut through it.
+    const panels = [[.17, .64], [.20, .88], [.26, 1], [.20, .88], [.17, .64]];
+    let offset = 0;
+    for (const [index, [width, height]] of panels.entries()) {
+      const texture = source.clone();
+      texture.repeat.set(width, height);
+      texture.offset.set(offset, (1 - height) / 2);
+      const center = 1.56 + (offset + width / 2) * 1.95 + index * .1;
+      art(root, width * 1.95, height * 1.30, [center, 2.68, -2.99], texture);
+      offset += width;
     }
     source.dispose();
   });
@@ -182,5 +205,5 @@ export const buildRoom = (): RoomBuild => {
   for (let i = 0; i < 7; i++) sphere(football, [.24, .24, .025], [Math.sin(i * 2.4) * .68, Math.cos(i * 2.4) * .68, .75], palette.ink);
   for (let i = 0; i < 3; i++) box(root, [.37, .045, .3], [-1.8, .08 + i * .05, 2.24], [palette.teal, palette.cream, palette.side][i]);
 
-  return { root, dog, animate };
+  return { root, dog, animate, setLighting };
 };

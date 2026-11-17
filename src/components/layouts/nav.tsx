@@ -26,7 +26,7 @@ function Nav() {
     <nav
       ref={ref}
       aria-label="Main"
-      className="surface flex min-w-0 items-center gap-1 overflow-x-auto rounded-full border border-border/60 p-1 [scrollbar-width:none]"
+      className="surface flex min-w-0 items-center gap-1 overflow-x-auto rounded-xl border border-border/70 p-1 [scrollbar-width:none]"
     >
       {navData.map((nav) => {
         const active = isActive(pathname, nav.href);
@@ -36,10 +36,10 @@ function Nav() {
             href={nav.href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium transition-colors sm:px-4",
+              "shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-semibold transition-colors sm:px-4",
               active
-                ? "bg-primary/15 text-primary"
-                : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground"
+                ? "bg-primary/12 text-signal"
+                : "text-muted-foreground hover:bg-accent hover:text-foreground"
             )}
           >
             {nav.title}
