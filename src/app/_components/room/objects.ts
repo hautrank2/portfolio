@@ -24,6 +24,11 @@ export const configurePalette = (element: HTMLElement) => {
   });
 };
 
+/** Layer 0 is the normal render; the effects pass renders the others on their own. */
+export const roomLayers = { bloom: 1, outline: 2 } as const;
+
+export const enableLayer = (object: THREE.Object3D, layer: number) => object.traverse(child => child.layers.enable(layer));
+
 export const material = (color: string, extra: THREE.MeshStandardMaterialParameters = {}) =>
   new THREE.MeshStandardMaterial({ color, roughness: 0.78, ...extra });
 
@@ -66,15 +71,4 @@ export const label = (parent: THREE.Object3D, text: string, width: number, heigh
     ctx.fillStyle = palette.ink; ctx.font = "bold 62px monospace"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 384, 128);
   });
   return art(parent, width, height, at, texture, side);
-};
-
-export const plant = (parent: THREE.Object3D, at: number[], scale = 1) => {
-  const group = new THREE.Group(); group.position.set(at[0], at[1], at[2]); group.scale.setScalar(scale);
-  cylinder(group, .17, .28, [0, .14, 0], palette.wood);
-  cylinder(group, .025, .52, [0, .48, 0], palette.teal);
-  for (let i = 0; i < 7; i++) {
-    const a = i * 2.4; const leaf = sphere(group, [.09, .24, .065], [Math.sin(a) * .16, .5 + i * .042, Math.cos(a) * .16], i % 2 ? palette.teal : palette.side);
-    leaf.rotation.set(Math.cos(a) * .65, a, Math.sin(a) * .65);
-  }
-  parent.add(group); return group;
 };

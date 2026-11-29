@@ -4,7 +4,7 @@ import { useSiteFrame } from "./hook";
 import type { SiteFrameProps } from "./type";
 
 export const SiteFrame = ({ children, header, footer, effects, overlay }: SiteFrameProps) => {
-  const { roomHome, standalone } = useSiteFrame();
+  const { immersive, admin, standalone } = useSiteFrame();
 
   if (standalone) return <><main>{children}</main>{overlay}</>;
 
@@ -12,8 +12,8 @@ export const SiteFrame = ({ children, header, footer, effects, overlay }: SiteFr
     <>
       {header}
       <main className="pt-16 print:pt-0">{children}</main>
-      {!roomHome && footer}
-      {!roomHome && effects}
+      {!immersive && !admin && footer}
+      {!immersive && effects}
       {overlay}
     </>
   );

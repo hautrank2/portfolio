@@ -1,0 +1,99 @@
+body:has(.book-home) { overflow: hidden; }
+
+.book-home {
+  /* The book is an object: paper, ink and leather are the same in both themes.
+     The scene resolves these through a canvas, so they stay in OKLCH here. */
+  --book-paper: oklch(0.955 0.02 86);
+  --book-ink: oklch(0.25 0.022 60);
+  --book-ink-soft: oklch(0.47 0.022 65);
+  --book-accent: oklch(0.47 0.085 215);
+  --book-gold: oklch(0.84 0.11 86);
+  --book-gold-dark: oklch(0.62 0.1 72);
+  --book-leather: oklch(0.36 0.055 222);
+  --book-leather-dark: oklch(0.22 0.04 228);
+  --book-ribbon: oklch(0.5 0.16 25);
+  --book-desk: oklch(0.46 0.06 55);
+  --book-desk-dark: oklch(0.29 0.045 48);
+  --book-note: oklch(0.92 0.12 98);
+  --book-lamp: oklch(0.86 0.09 70);
+  --book-daylight: oklch(0.97 0.02 85);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: calc(100svh - 4rem);
+  overflow: hidden;
+  color: var(--foreground);
+  background: var(--background);
+}
+.book-home button { cursor: pointer; }
+body:has(.book-home) .site-perf-meter { right: 4.5%; bottom: 100px; }
+.book-home button:disabled { cursor: default; opacity: .3; }
+.book-home button:focus-visible, .book-home a:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
+
+.book-stage { position: absolute; inset: 0; }
+.book-canvas { width: 100%; height: 100%; touch-action: none; }
+.book-canvas canvas { display: block; width: 100%; height: 100%; outline: none; }
+/* Soft vignette so the desk melts into the page background at the edges. */
+.book-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 70% at 50% 52%, transparent 55%, color-mix(in oklch, var(--background) 70%, transparent) 100%); }
+.book-tooltip { position: absolute; top: 0; left: 0; z-index: 2; padding: 6px 10px; border: 1px solid color-mix(in oklch, var(--primary) 40%, var(--border)); border-radius: 6px; background: color-mix(in oklch, var(--card) 92%, transparent); color: var(--foreground); font-size: 12px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .15s; backdrop-filter: blur(8px); }
+.book-tooltip[data-visible="true"] { opacity: 1; }
+
+.book-heading { position: absolute; left: 4.5%; top: 20px; z-index: 3; pointer-events: none; animation: book-copy-in .6s both; }
+.book-eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 5px; background: color-mix(in oklch, var(--card) 85%, transparent); font: 11px monospace; letter-spacing: .08em; color: var(--signal); }
+.book-eyebrow > span { width: 5px; height: 5px; border-radius: 50%; background: var(--primary); }
+.book-heading h2 { margin-top: 10px; font-family: var(--font-book-serif), Georgia, serif; font-size: clamp(22px, 2.1vw, 30px); font-weight: 500; line-height: 1.1; letter-spacing: -.01em; }
+
+.book-top-actions { position: absolute; right: 4.5%; top: 22px; z-index: 3; display: flex; gap: 8px; }
+.book-top-actions > button, .book-top-actions > a { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 999px; background: color-mix(in oklch, var(--card) 85%, transparent); color: var(--foreground); font-size: 12px; font-weight: 700; backdrop-filter: blur(10px); transition: border-color .2s, color .2s; }
+.book-top-actions > button:hover:not(:disabled), .book-top-actions > a:hover { border-color: var(--primary); color: var(--primary); }
+.book-top-actions > button[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+
+.book-loading { position: absolute; inset: 0; z-index: 4; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 15px; font: 11px monospace; letter-spacing: .06em; color: var(--muted-foreground); background: var(--background); }
+.book-loader { width: 24px; height: 24px; border: 1px solid var(--border); border-top-color: var(--primary); border-radius: 50%; animation: book-spin 1s linear infinite; }
+.book-fallback { padding: 24px; text-align: center; gap: 12px; font: 14px var(--font-geist-sans), sans-serif; }
+.book-fallback a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; color: var(--foreground); font-weight: 700; }
+
+.book-open { position: absolute; left: 50%; bottom: 128px; z-index: 3; translate: -50% 0; display: inline-flex; align-items: center; gap: 14px; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--primary); color: var(--primary-foreground); font-size: 13px; font-weight: 800; box-shadow: 0 10px 30px var(--panel-shadow); animation: book-copy-in .7s .6s both; transition: transform .2s, box-shadow .2s; }
+.book-open:hover { transform: translateY(-2px); box-shadow: 0 8px 26px color-mix(in oklch, var(--primary) 35%, transparent); }
+
+.book-dock { position: absolute; z-index: 3; bottom: 0; left: 4.5%; right: 4.5%; height: 92px; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-top: 1px solid var(--border); }
+.book-hint { min-width: 210px; font: 11px monospace; letter-spacing: .06em; color: var(--muted-foreground); }
+.book-hint small { display: block; margin-top: 5px; font: 11px var(--font-geist-sans), sans-serif; letter-spacing: 0; opacity: .65; }
+.book-chapters { display: flex; align-items: center; gap: 2px; min-width: 0; padding: 5px 8px; overflow-x: auto; border: 1px solid var(--border); border-radius: 14px; background: color-mix(in oklch, var(--card) 88%, transparent); box-shadow: 0 10px 30px var(--panel-shadow); backdrop-filter: blur(16px); scrollbar-width: none; }
+.book-chapters button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 5px 10px; border-radius: 9px; color: var(--muted-foreground); font-size: 11px; white-space: nowrap; transition: color .25s, background .25s; }
+.book-chapters button:hover:not(:disabled) { color: var(--signal); }
+.book-chapters button.is-active { color: var(--signal); background: color-mix(in oklch, var(--primary) 14%, transparent); }
+.book-steps { display: flex; align-items: center; justify-content: flex-end; gap: 8px; min-width: 210px; }
+.book-page-label { margin-right: 6px; font: italic 15px var(--font-book-serif), Georgia, serif; color: var(--muted-foreground); }
+.book-steps button { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--border); color: var(--muted-foreground); transition: color .2s, border-color .2s; }
+.book-steps button:hover:not(:disabled) { color: var(--primary); border-color: var(--primary); }
+
+@keyframes book-copy-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes book-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 1180px) {
+  .book-hint { display: none; }
+  .book-steps { min-width: 0; }
+  .book-chapters button { padding-inline: 8px; }
+}
+@media (max-width: 900px) {
+  .book-chapters button > span { display: none; }
+  .book-chapters button { padding: 8px; }
+}
+@media (max-width: 760px) {
+  body:has(.book-home) .site-perf-meter { right: 12px; bottom: 86px; }
+  .book-heading { left: 16px; right: 16px; top: 14px; }
+  .book-heading h2 { font-size: 22px; }
+  .book-top-actions { right: 16px; top: 14px; }
+  .book-top-actions > a { display: none; }
+  .book-top-actions > button span { display: none; }
+  .book-top-actions > button { width: 36px; padding: 0; justify-content: center; }
+  .book-dock { left: 12px; right: 12px; height: 78px; gap: 8px; }
+  .book-chapters { flex: 1; justify-content: space-between; padding: 3px; border-radius: 12px; }
+  .book-chapters button { padding: 7px 5px; }
+  .book-page-label { display: none; }
+  .book-steps { gap: 4px; }
+  .book-steps button { width: 32px; height: 32px; }
+  .book-open { bottom: 104px; }
+}
+@media (prefers-reduced-motion: reduce) { .book-home * { animation: none !important; transition: none !important; } }

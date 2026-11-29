@@ -1,10 +1,13 @@
 import * as THREE from "three";
 
+import { addConsole, addController } from "./console";
+import { createCorgi } from "./corgi";
 import { addFigureCabinet } from "./figures";
+import { addBed, addBookshelf, addDeskDetails, addNightstandDetails } from "./furniture";
 import { addKeepsakes } from "./keepsakes";
+import { art, box, canvasTexture, cylinder, label, palette, roomLayers, sphere } from "./objects";
+import { pottedPlant } from "./plants";
 import { roomTechnologies } from "./tech";
-
-import { art, box, canvasTexture, cylinder, label, palette, plant, sphere } from "./objects";
 import type { RoomBuild } from "./type";
 
 export const buildRoom = (): RoomBuild => {
@@ -81,10 +84,8 @@ export const buildRoom = (): RoomBuild => {
   }
 
   // Developer desk faces the window. Screens face into the room.
-  const desk = new THREE.Group(); desk.position.set(-3.15, 0, -.3); desk.rotation.y = Math.PI / 2; desk.userData.spot = "tech"; root.add(desk);
+  const desk = new THREE.Group(); desk.position.set(-3.15, 0, -.3); desk.rotation.y = Math.PI / 2; desk.userData.spot = "desk"; root.add(desk);
   box(desk, [2.7, .12, 1.15], [0, 1.16, 0], palette.wood);
-  for (const x of [-1.15, 1.15]) for (const z of [-.43, .43]) box(desk, [.09, 1.08, .09], [x, .56, z], palette.ink);
-  box(desk, [.82, .035, .4], [-.1, 1.25, .2], palette.ink);
   box(desk, [.26, .04, .19], [.36, 1.255, -.29], palette.ink);
   box(desk, [.055, .38, .07], [.36, 1.43, -.29], palette.ink);
   box(desk, [1.17, .69, .06], [.36, 1.86, -.28], palette.ink);
@@ -93,40 +94,45 @@ export const buildRoom = (): RoomBuild => {
     ctx.font = "19px monospace"; ctx.fillStyle = palette.cream; ctx.fillText("~/hautrank2  •  room.tsx", 26, 29);
     ["const developer = {", "  name: 'Hau Tran',", "  role: 'Frontend developer',", "  stack: ['React', 'Next.js'],", "  loves: ['code', 'football'],", "  always: 'learning'", "};", "", "// make yourself at home."].forEach((line, i) => { ctx.fillStyle = [palette.teal, palette.cream, palette.teal][i % 3]; ctx.fillText(line, 42, 91 + i * 35); });
   });
-  const projectScreen = art(desk, 1.09, .61, [.36, 1.86, -.242], code.texture, false, false); projectScreen.userData.spot = "tech";
+  const projectScreen = art(desk, 1.09, .61, [.36, 1.86, -.242], code.texture, false, false);
   const laptop = new THREE.Group(); laptop.position.set(-.91, 1.24, .09); laptop.rotation.y = .12; desk.add(laptop);
   box(laptop, [.62, .035, .45], [0, .01, 0], palette.side);
   box(laptop, [.63, .43, .025], [0, .235, -.2], palette.side);
-  art(laptop, .56, .36, [0, .235, -.183], code.texture, false, false);
+  const laptopScreen = art(laptop, .56, .36, [0, .235, -.183], code.texture, false, false);
+  // The intro fades both screens in. They stay out of the bloom pass: only the bedside lamp glows.
+  const screens = [projectScreen, laptopScreen].flatMap(screen =>
+    screen.children.flatMap(child => child instanceof THREE.Mesh && child.material instanceof THREE.MeshBasicMaterial ? [child.material] : []));
   for (let row = 0; row < 4; row++) for (let col = 0; col < 9; col++) box(laptop, [.041, .005, .035], [-.245 + col * .06, .03, -.12 + row * .05], palette.ink, .002);
-  for (let row = 0; row < 4; row++) for (let col = 0; col < 13; col++) box(desk, [.042, .016, .043], [-.45 + col * .055, 1.275, .09 + row * .055], palette.cream, .003);
-  sphere(desk, [.065, .035, .09], [.53, 1.27, .2], palette.cream);
   cylinder(desk, .08, .15, [1.05, 1.3, .27], palette.cream);
-  plant(desk, [1.05, 1.23, -.29], .65);
+  addDeskDetails(desk);
+  pottedPlant(desk, [1.05, 1.235, -.29], .6, "pothos");
   cylinder(root, .39, .12, [-1.98, .67, -.25], palette.side);
   box(root, [.12, .62, .12], [-1.98, .33, -.25], palette.ink);
   const chairBack = box(root, [.12, .7, .72], [-1.63, 1.05, -.25], palette.side, .08); chairBack.rotation.z = -.1;
   for (let i = 0; i < 5; i++) { const a = i * Math.PI * .4; const leg = box(root, [.47, .05, .05], [-1.98 + Math.cos(a) * .18, .08, -.25 + Math.sin(a) * .18], palette.ink); leg.rotation.y = -a; }
 
-  const bed = new THREE.Group(); bed.userData.spot = "about"; root.add(bed);
-  box(bed, [2.05, .3, 2.95], [2.6, .26, -1.18], palette.wood, .08);
-  box(bed, [2.12, 1.1, .15], [2.6, .73, -2.66], palette.darkWood, .04);
-  box(bed, [1.99, .26, 2.8], [2.6, .51, -1.15], palette.cream, .12);
-  box(bed, [2, .17, 1.72], [2.6, .71, -.64], palette.teal, .08);
-  for (let i = 0; i < 7; i++) box(bed, [.018, .008, 1.63], [1.77 + i * .27, .799, -.61], palette.cream, .003);
-  for (const x of [2.08, 3.1]) box(bed, [.85, .19, .56], [x, .75, -2.13], palette.cream, .09);
-  box(bed, [2.03, .07, .55], [2.6, .82, .01], palette.side, .03);
+  const bed = new THREE.Group(); bed.userData.spot = "keepsakes"; root.add(bed);
+  addBed(bed);
   box(root, [.7, .67, .65], [1.12, .37, -2.43], palette.wood);
   box(root, [.56, .22, .035], [1.12, .44, -2.09], palette.darkWood);
-  cylinder(root, .12, .04, [1.12, .75, -2.43], palette.brass);
-  cylinder(root, .024, .35, [1.12, .94, -2.43], palette.brass);
-  const shade = new THREE.Mesh(new THREE.CylinderGeometry(.16, .25, .28, 24), new THREE.MeshStandardMaterial({ color: palette.cream, emissive: palette.teal, emissiveIntensity: .7 })); shade.position.set(1.12, 1.16, -2.43); root.add(shade);
+  addNightstandDetails(root);
+  // The bedside lamp is its own switch: clicking any part of it turns it on or off.
+  const lamp = new THREE.Group(); lamp.userData.toggle = "lamp"; root.add(lamp);
+  cylinder(lamp, .12, .04, [1.12, .75, -2.43], palette.brass);
+  cylinder(lamp, .024, .35, [1.12, .94, -2.43], palette.brass);
+  const shadeMaterial = new THREE.MeshStandardMaterial({ color: palette.cream, emissive: palette.teal, emissiveIntensity: .7 });
+  const shade = new THREE.Mesh(new THREE.CylinderGeometry(.16, .25, .28, 24), shadeMaterial); shade.position.set(1.12, 1.16, -2.43); lamp.add(shade);
+  // Up close the whole shade fills much of the frame, and its bloom washed over the cabinet glass.
+  // The bloom pass sees a smaller, dimmer copy instead, so the glow stays around the lamp.
+  const shadeGlow = new THREE.MeshBasicMaterial({ color: palette.teal, toneMapped: false });
+  const glowCore = new THREE.Mesh(shade.geometry, shadeGlow); glowCore.position.copy(shade.position); glowCore.scale.setScalar(.7); glowCore.layers.set(roomLayers.bloom); lamp.add(glowCore);
 
   // A compact media cabinet leaves a clear path across the front of the room.
-  const tv = new THREE.Group(); tv.position.set(2.4, 0, 1.1); tv.rotation.y = Math.PI; tv.userData.spot = "tech"; root.add(tv);
-  box(tv, [2.35, .48, .67], [0, .36, 0], palette.wood, .04);
-  for (const x of [-.8, .8]) for (const z of [-.22, .22]) box(tv, [.09, .16, .09], [x, .08, z], palette.darkWood);
-  for (const x of [-.78, 0, .78]) box(tv, [.72, .29, .04], [x, .37, .345], palette.darkWood);
+  const tv = new THREE.Group(); tv.position.set(2.4, 0, 1.1); tv.rotation.y = Math.PI; tv.userData.spot = "keepsakes"; root.add(tv);
+  // Wide enough for the PS5 to stand on the top beside the TV.
+  box(tv, [2.9, .48, .67], [0, .36, 0], palette.wood, .04);
+  for (const x of [-1.2, 1.2]) for (const z of [-.22, .22]) box(tv, [.09, .16, .09], [x, .08, z], palette.darkWood);
+  for (const x of [-.95, 0, .95]) box(tv, [.88, .29, .04], [x, .37, .345], palette.darkWood);
   for (const x of [-.7, .7]) { const foot = box(tv, [.08, .25, .25], [x, .7, 0], palette.ink); foot.rotation.z = x > 0 ? -.2 : .2; }
   box(tv, [1.95, 1.12, .085], [0, 1.28, -.04], palette.ink, .035);
   const screen = canvasTexture(960, 540, () => undefined);
@@ -152,11 +158,8 @@ export const buildRoom = (): RoomBuild => {
     }
     screen.texture.needsUpdate = true;
   };
-  box(tv, [.18, .7, .39], [1.48, .95, -.04], palette.ink, .055);
-  for (const x of [1.35, 1.61]) { const panel = box(tv, [.065, .77, .44], [x, .96, -.04], palette.cream, .035); panel.rotation.z = x < 1.5 ? -.07 : .07; }
-  box(tv, [.013, .52, .016], [1.39, .96, .19], palette.teal, .003);
-  const pad = box(tv, [.4, .06, .23], [.83, .66, .06], palette.cream, .06);
-  for (const x of [-.12, .12]) sphere(pad, [.075, .05, .07], [x, .01, .05], palette.ink);
+  addConsole(tv, [1.22, .6, -.02]);
+  addController(tv, [-.55, .6, .2], .35);
 
   const textures = new THREE.TextureLoader();
   textures.load("/img/room/posters.webp", atlas => {
@@ -165,7 +168,7 @@ export const buildRoom = (): RoomBuild => {
       const map = atlas.clone();
       map.repeat.set(.25, .5);
       map.offset.set(index * .25, .5);
-      art(root, .59, .79, [x, 2.94, -2.99], map).userData.spot = "life";
+      art(root, .59, .79, [x, 2.94, -2.99], map).userData.spot = "keepsakes";
     }
     atlas.dispose();
   });
@@ -180,7 +183,7 @@ export const buildRoom = (): RoomBuild => {
       texture.repeat.set(width, height);
       texture.offset.set(offset, (1 - height) / 2);
       const center = 1.56 + (offset + width / 2) * 1.95 + index * .1;
-      art(root, width * 1.95, height * 1.30, [center, 2.68, -2.99], texture);
+      art(root, width * 1.95, height * 1.30, [center, 2.68, -2.99], texture).userData.spot = "keepsakes";
       offset += width;
     }
     source.dispose();
@@ -189,21 +192,50 @@ export const buildRoom = (): RoomBuild => {
   box(root, [1.65, .38, .29], [-.1, 3.43, -2.84], palette.cream, .07);
   box(root, [1.4, .035, .16], [-.1, 3.27, -2.7], palette.side, .005);
   sphere(root, [.018, .018, .008], [.56, 3.42, -2.687], palette.teal);
-  box(root, [1.1, .08, .35], [-2.8, 1.5, -2.82], palette.wood);
-  for (let i = 0; i < 6; i++) { const book = box(root, [.1, .31 + i % 3 * .04, .23], [-3.17 + i * .135, 1.7, -2.82], [palette.teal, palette.cream, palette.side][i % 3]); book.rotation.z = i === 5 ? -.15 : 0; }
-  plant(root, [-3.38, .05, 2.35], 1.6);
-  plant(root, [3.82, .05, -.1], 1.1);
+  addBookshelf(root);
+  pottedPlant(root, [-3.38, .04, 2.35], 1.5, "monstera");
+  pottedPlant(root, [3.8, .04, -.1], 1.2, "snake");
+
+  // Light switch on the left wall, in the back corner past the curtains, where neither the desk nor a plant hides it.
+  // Its small LED glows while the lights are off, so it can be found in the dark.
+  const lightSwitch = new THREE.Group(); lightSwitch.position.set(-3.985, 1.32, -2.55); lightSwitch.userData.toggle = "lights"; root.add(lightSwitch);
+  box(lightSwitch, [.03, .25, .16], [0, 0, 0], palette.cream, .012);
+  const rocker = box(lightSwitch, [.03, .115, .08], [.022, .01, 0], palette.cream, .01);
+  const switchLed = new THREE.MeshStandardMaterial({ color: palette.teal, emissive: palette.teal, emissiveIntensity: 0 });
+  const led = new THREE.Mesh(new THREE.SphereGeometry(.01, 10, 8), switchLed); led.position.set(.018, -.09, 0); lightSwitch.add(led);
+  const setSwitch = (on: boolean) => { rocker.rotation.z = on ? -.22 : .22; switchLed.emissiveIntensity = on ? 0 : 1.2; };
+  setSwitch(true);
 
   const rug = cylinder(root, .82, .035, [1.42, .09, 2.19], palette.side); rug.scale.z = .77;
   for (let i = 0; i < 3; i++) {
     const ring = new THREE.Mesh(new THREE.TorusGeometry(.6 + i * .08, .009, 5, 64), new THREE.MeshStandardMaterial({ color: palette.teal })); ring.rotation.x = Math.PI / 2; ring.scale.y = .77; ring.position.set(1.42, .113, 2.19); root.add(ring);
   }
-  addFigureCabinet(root);
-  const dog = addKeepsakes(root);
+  // Tone-mapped like the rest of the room, so the cabinet strips read as soft LEDs rather than pure white.
+  const shelfLight = new THREE.MeshBasicMaterial({ color: "#cddfe0" });
+  const cabinet = addFigureCabinet(root, shelfLight);
+  addKeepsakes(root);
+  const corgi = createCorgi(root);
   // Coffee, a football and a little stack of games make the room feel lived in.
-  const football = sphere(root, [.23, .23, .23], [3.2, .29, .91], palette.cream);
-  for (let i = 0; i < 7; i++) sphere(football, [.24, .24, .025], [Math.sin(i * 2.4) * .68, Math.cos(i * 2.4) * .68, .75], palette.ink);
+  // A football in the front corner: twelve black pentagons at the corners of an icosahedron.
+  const football = sphere(root, [.23, .23, .23], [3.72, .272, 2.85], palette.cream);
+  football.userData.label = "Football";
+  const patch = new THREE.CircleGeometry(.36, 5);
+  const patchMaterial = new THREE.MeshStandardMaterial({ color: palette.ink, roughness: .6 });
+  const icosahedron = new THREE.IcosahedronGeometry(1, 0);
+  const corners = icosahedron.attributes.position;
+  const facing = new THREE.Vector3(0, 0, 1);
+  const seen: THREE.Vector3[] = [];
+  for (let i = 0; i < corners.count; i++) {
+    const corner = new THREE.Vector3().fromBufferAttribute(corners, i).normalize();
+    if (seen.some(other => other.distanceTo(corner) < .01)) continue;
+    seen.push(corner);
+    const pentagon = new THREE.Mesh(patch, patchMaterial);
+    pentagon.position.copy(corner).multiplyScalar(1.004);
+    pentagon.quaternion.setFromUnitVectors(facing, corner);
+    football.add(pentagon);
+  }
+  icosahedron.dispose();
   for (let i = 0; i < 3; i++) box(root, [.37, .045, .3], [-1.8, .08 + i * .05, 2.24], [palette.teal, palette.cream, palette.side][i]);
 
-  return { root, dog, animate, setLighting };
+  return { root, cabinet, corgi, screens, shade: shadeMaterial, shadeGlow, shelfLight, setSwitch, animate, setLighting };
 };
