@@ -12,3 +12,4 @@ export * from "./logtime";
 export * from "./pagination";
 export * from "./task";
 export * from "./work-project";
+export * from "./home";
