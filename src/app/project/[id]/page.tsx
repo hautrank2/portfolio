@@ -13,11 +13,12 @@ import styles from "./project-detail.module.css";
 const workIds: Record<string, string> = {
   "Video Management System (VMS)": "video-management-system",
   "Smart Industrial Park": "smart-industrial-park",
+  "ORION Factory Management": "orion-factory-management",
   "Data Lake": "data-lake",
   "MES POD Smart Factory": "mes-pod-smart-factory",
 };
 
-type WorkId = "video-management-system" | "smart-industrial-park" | "data-lake" | "mes-pod-smart-factory";
+type WorkId = "video-management-system" | "smart-industrial-park" | "orion-factory-management" | "data-lake" | "mes-pod-smart-factory";
 type DetailSection = { title: string; description?: string; items: string[]; kicker?: string };
 type CaseStudyContent = {
   category: string;
@@ -68,6 +69,18 @@ const caseStudies: Record<WorkId, CaseStudyContent> = {
     sections: [
       { title: "A shared operational picture", description: "I built frontend experiences for teams overseeing industrial sites and contributed to the product scope from an early stage.", items: ["Centralized manually collected data into cloud dashboards with real-time monitoring.", "Designed views for environment, security and energy operations across buildings, factories and warehouses.", "Worked with product owners, business analysts and AI, data and automation teams to shape needs into usable features."] },
       { title: "A theme the team could extend", description: "I helped replace brittle visual overrides with a more maintainable UI foundation.", items: ["Designed the web theme and selected the UI libraries reused by later products.", "Replaced a 10,000+ line SCSS file of per-class Ant Design overrides with ConfigProvider theme tokens.", "Reorganized the codebase into clear pages, API and utility modules, with shared hooks."] },
+    ],
+  },
+  "orion-factory-management": {
+    category: "FACTORY OPERATIONS · COMPANY PROJECT",
+    summary: "A factory management system for ORION, with real-time dashboards and a map of the site, designed in Figma and built in React.",
+    context: "Factory teams needed one place to follow what was happening on site instead of piecing it together by hand. I took the product from Figma designs to a working React frontend.",
+    image: "/img/orion_nnn.jpg",
+    imageAlt: "Receiving a certificate of merit from the product manager for the ORION project",
+    imageCaption: "Certificate of merit from the product manager · January 2025",
+    sections: [
+      { title: "From Figma to the screen", description: "I owned the experience end to end, from the first flows to the shipped frontend.", items: ["Designed the UI/UX in Figma, from user flows to high-fidelity screens.", "Built the React frontend from those designs.", "Worked with the product manager to turn operational requirements into screens."] },
+      { title: "A live picture of the factory", description: "The frontend brings operational data and the site itself into one view.", items: ["Real-time dashboards for monitoring factory operations.", "An interactive map of the factory site through a map API.", "Recognized with a certificate of merit from the product manager."] },
     ],
   },
   "data-lake": {

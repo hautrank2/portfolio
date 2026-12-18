@@ -8,19 +8,10 @@ import { renderCvPdf } from "./_components/cv-pdf";
  */
 export const dynamic = "force-static";
 
-/** `Trần Trung Hậu` → `TranTrungHau`: ASCII-only, so every browser keeps it. */
-const toFilePart = (value: string) =>
-  value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/đ/gi, "d")
-    .replace(/[^A-Za-z0-9]+/g, "");
-
-// e.g. CV_TranTrungHau_WebDeveloper.pdf
-const fileName = `${["CV", cvData.name, cvData.title]
-  .map(toFilePart)
-  .filter(Boolean)
-  .join("_")}.pdf`;
+// Fixed rather than built from the title: the full title
+// ("Full-stack Developer | UI/UX Designer | AI Builder") makes a long, unreadable
+// name. ASCII-only, so every browser keeps it.
+const fileName = "CV_TranTrungHau_FullstackDeveloper_UIUX_AIBuilder.pdf";
 
 export async function GET() {
   const pdf = await renderCvPdf(cvData);

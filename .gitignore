@@ -42,3 +42,6 @@ yarn-error.log*
 next-env.d.ts
 
 package-lock.json
+
+# CVs tailored to a job description by the cv-tailor skill (JD text, CV JSON, PDF)
+/cv-tailored/

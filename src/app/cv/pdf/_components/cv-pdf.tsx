@@ -539,6 +539,14 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
                       {stack.join(", ")}
                     </Text>
                   )}
+                  {hasText(project.url) && (
+                    <Text style={styles.line}>
+                      <Text style={styles.label}>Website: </Text>
+                      <Link src={project.url.trim()} style={styles.metaLink}>
+                        {displayUrl(project.url)}
+                      </Link>
+                    </Text>
+                  )}
                   <Bullets items={project.highlights} />
                 </View>
               );

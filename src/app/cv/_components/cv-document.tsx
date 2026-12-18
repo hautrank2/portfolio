@@ -266,6 +266,19 @@ export const CvDocument = ({ cv, className, ...props }: CvDocumentProps) => {
                       {stack.join(", ")}
                     </p>
                   )}
+                  {hasText(project.url) && (
+                    <p>
+                      <span className="font-semibold">Website:</span>{" "}
+                      <a
+                        href={project.url.trim()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-medium text-primary hover:underline"
+                      >
+                        {displayUrl(project.url)}
+                      </a>
+                    </p>
+                  )}
                   <BulletList items={project.highlights} />
                 </div>
               );

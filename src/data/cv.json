@@ -1,6 +1,6 @@
 {
   "name": "Tran Trung Hau",
-  "title": "Web Developer",
+  "title": "Full-stack Developer | UI/UX Designer | AI Builder",
   "avatar": "/img/avt.jpg",
   "phone": "+84 357 647 771",
   "birthday": "Sep 06, 2002",
@@ -17,12 +17,13 @@
     },
     {
       "label": "Portfolio",
-      "url": "https://portfolio-hautrank2.vercel.app"
+      "url": "https://portfolio.hautrank2.site/"
     }
   ],
   "objective": [
-    "A Web Developer with 3.5+ years building monitoring dashboards, video analytics and data platforms for Smart City and industrial park clients, working across React, Angular and FastAPI.",
-    "I joined these products in their earliest phase, working directly with the PO before a BA was in place, and I enjoy turning loose requirements into a clear product scope. My goal is to grow into a senior web developer who owns the frontend end to end — architecture, UI/UX and performance — and I am comfortable taking on backend work as well, having built and refactored FastAPI services alongside it."
+    "I am a Full-stack Developer with 3.5+ years of experience. I build monitoring dashboards, video analytics and data platforms for Smart City and industrial park clients. I work from Figma designs to React and Angular frontends and FastAPI backends.",
+    "I joined these products at the very start, before the team had a BA, so I worked directly with the PO. I like turning unclear requirements into a clear product plan. Now I am learning to become an AI builder. I build RAG and agent apps from start to finish, like Agent Studio, which has knowledge bases, agents that use tools, and answers with sources. I also use AI coding agents like Claude Code and Codex every day.",
+    "In the short term, I want to join a team that builds AI agents and help ship real agent products. In the long term, I want to become a Product Owner who understands the product, the code and AI."
   ],
   "education": [
     {
@@ -37,7 +38,7 @@
     {
       "name": "Docker & Kubernetes: The Practical Guide",
       "issuer": "Udemy",
-      "description": "A hands-on foundation for packaging applications with Docker and running them on Kubernetes, from container workflows to cluster deployment and operations.",
+      "description": "A hands-on course on packaging apps with Docker and running them on Kubernetes, from containers to deploying and managing a cluster.",
       "date": "",
       "url": "https://www.udemy.com/certificate/UC-cf26e32b-3d9a-4ef5-9045-a2c3fa7395d1/",
       "demoUrl": "/demo/k8s-aws"
@@ -45,7 +46,7 @@
     {
       "name": "React Native - The Practical Guide",
       "issuer": "Udemy",
-      "description": "Practical training in building cross-platform mobile apps with React Native, connecting reusable React skills to native device experiences and app delivery.",
+      "description": "A practical course on building mobile apps for iOS and Android with React Native, using the React skills I already have.",
       "date": "Apr 2026",
       "url": "https://www.udemy.com/certificate/UC-c7d1bf0b-ca04-4c69-98cd-951940a06a05/",
       "demoUrl": ""
@@ -53,7 +54,7 @@
     {
       "name": "Node.js",
       "issuer": "Udemy",
-      "description": "A practical path through server-side JavaScript, from structuring Node.js applications to building reliable APIs and working with backend integrations.",
+      "description": "A practical course on server-side JavaScript: how to structure a Node.js app, build reliable APIs and connect to other services.",
       "date": "",
       "url": "https://www.udemy.com/certificate/UC-f65c03e2-cdb2-4923-9266-80e81f026f6d/",
       "demoUrl": ""
@@ -61,7 +62,7 @@
     {
       "name": "Build ASP.NET Core Web API - Scratch To Finish (.NET8 API)",
       "issuer": "Udemy",
-      "description": "Building a complete ASP.NET Core Web API on .NET 8, from project structure and Entity Framework Core data access to authentication, validation and a finished REST API.",
+      "description": "Building a complete Web API with ASP.NET Core on .NET 8: project structure, data access with Entity Framework Core, login, validation and REST endpoints.",
       "date": "Oct 2025",
       "url": "https://www.udemy.com/certificate/UC-5b8207d8-df6e-4d63-b4fe-872b8337d3b1/",
       "demoUrl": ""
@@ -87,7 +88,7 @@
     },
     {
       "label": "Backend",
-      "items": ["NestJS", "FastAPI"]
+      "items": ["NestJS", "FastAPI", ".NET"]
     },
     {
       "label": "Database",
@@ -107,7 +108,7 @@
     },
     {
       "label": "English",
-      "items": ["B2 (currently taking a communication class)"]
+      "items": ["B2 (studying toward C1)"]
     }
   ],
   "experiences": [
@@ -117,10 +118,10 @@
       "period": "Oct 2023 - Present",
       "note": "Internship: Mar 2023 - Sep 2023",
       "highlights": [
-        "Built web platforms for Smart City, industrial park and factory digital transformation, covering energy, environment, wastewater and security monitoring for large industrial parks in Binh Duong.",
-        "Joined in the early phase, before a BA was in place, and worked directly with the PO to analyze requirements and shape the product scope.",
-        "Owned the frontend and UI/UX across three concurrent products (React, Angular) and contributed to the FastAPI backend.",
-        "Worked day-to-day with AI, Data, BA and Automation teams to turn detection models, data pipelines and field requirements into product features."
+        "Built web platforms for Smart City, industrial parks and smart factories. They monitor energy, environment, wastewater and security in large industrial parks in Binh Duong.",
+        "Joined at the start, before the team had a BA. Worked directly with the PO to understand the requirements and plan the product.",
+        "Was in charge of the frontend and UI/UX of three products at the same time (React, Angular) and also worked on the FastAPI backend.",
+        "Worked every day with the AI, Data, BA and Automation teams to turn detection models, data pipelines and user needs into product features."
       ]
     }
   ],
@@ -132,25 +133,25 @@
       "role": "Frontend, UI/UX, FastAPI backend",
       "stack": ["React", "hls.js", "FastAPI", "shadcn/ui", "Tailwind CSS"],
       "highlights": [
-        "Developed an API server to manage cameras, users and gateways, and to ingest high-volume event data.",
-        "Refactored the FastAPI backend from an unstructured codebase into a layered controller–service–repository architecture, and shortened response times by reducing algorithmic complexity and removing redundant processing.",
-        "Built a multi-protocol camera player in React: HLS via hls.js by default, with MSE-over-WebSocket and MP4 fallbacks, running 32 live streams concurrently on one screen.",
-        "Kept live streams close to real time by speeding up playback or seeking to the live edge when latency drifted, and recovered from network and media errors with exponential-backoff retries.",
-        "Added per-stream playback stats (FPS, bitrate, latency, buffer, dropped frames), overlaid AI detection rules (lines, polygons, traffic lanes) aligned to the actual video frame under any object-fit, and plotted about 2,000 camera and event markers on an interactive map."
+        "Built an API server to manage cameras, users and gateways, and to receive a large amount of event data.",
+        "Restructured a messy FastAPI codebase into clear layers (controller, service, repository). Made responses faster by using simpler algorithms and removing repeated work.",
+        "Built a React camera player that supports several protocols: HLS with hls.js by default, with MSE over WebSocket and MP4 as fallbacks. It plays 32 live streams on one screen.",
+        "Kept live video close to real time: when it falls behind, the player speeds up or jumps to the live point. It also recovers from network and video errors by retrying with longer and longer waits.",
+        "Showed stats for each stream (FPS, bitrate, latency, buffer, dropped frames). Drew AI detection rules (lines, polygons, traffic lanes) exactly on top of the video, and showed about 2,000 camera and event markers on an interactive map."
       ]
     },
     {
       "name": "MES POD Smart Factory",
       "kind": "Company project",
       "period": "Nov 2026 - Present",
-      "role": "Cross-layer contribution · data modeling, architecture, frontend and backend",
+      "role": "Full-stack · data model, architecture, frontend and backend",
       "stack": ["Next.js 16", "React 19", "TypeScript", "Three.js", "ASP.NET Core 10", "PostgreSQL", "Redis"],
       "highlights": [
-        "Contributed across MES product modeling, application architecture, frontend experiences and backend foundations for a print-on-demand apparel factory system.",
-        "Drafted a relational ERD for production orders, production units, routing and BOM versions, work tasks, stations, equipment, QC, materials, packaging, handover, audit and integration records.",
-        "Built a Three.js factory view that receives live AMR positions from an external simulator through a server-sent events stream proxied by Next.js.",
-        "Contributed to a modular Next.js frontend and a layered ASP.NET Core API foundation with PostgreSQL/Entity Framework Core, Redis connectivity and JWT configuration.",
-        "Order Platform and UCS integrations remain planned; the ERD and architecture diagrams describe a broader target system than the currently implemented database and backend workflows."
+        "Worked on many parts of a factory system for print-on-demand clothing: the product model, the app architecture, the frontend and the backend.",
+        "Drew the database design (ERD) for production orders, production units, routing and BOM versions, work tasks, stations, equipment, QC, materials, packaging, handover, audit and integration records.",
+        "Built a 3D factory view with Three.js that shows the live position of AMR robots. The data comes from a separate simulator as a server-sent events stream through Next.js.",
+        "Worked on a modular Next.js frontend and a layered ASP.NET Core API with PostgreSQL and Entity Framework Core, Redis and JWT settings.",
+        "The links to the Order Platform and UCS are still planned. The ERD and diagrams show the full target system, which is bigger than what is built today."
       ]
     },
     {
@@ -160,12 +161,25 @@
       "role": "Frontend, UI/UX",
       "stack": ["React", "Ant Design"],
       "highlights": [
-        "Designed the web theme and selected the UI libraries that became the standard for subsequent projects.",
-        "Built a multi-app web platform for environment, security and energy operations across buildings, factories, warehouses and industrial parks.",
-        "Standardized a frontend codebase carried over from earlier projects, originally built by another department: replaced a 10,000+ line SCSS file of per-class Ant Design overrides (colors, sizes, spacing) with theme tokens in Ant Design's ConfigProvider, and guided the team to theme through the provider.",
-        "Reorganized the project structure into clear pages, apis and utils modules, and introduced a dedicated hooks folder for shared logic.",
-        "Centralized manual data collection into the cloud with real-time dashboards, letting operators monitor very large industrial areas (Bau Bang, My Phuoc and Thoi Hoa industrial parks, and the Binh Duong Industrial–Service–Urban Complex) with fewer on-site staff.",
-        "Collaborated with BA and PO teams to design the UI/UX."
+        "Designed the web theme and chose the UI libraries. Later projects used them as the standard.",
+        "Built a platform of several web apps for environment, security and energy, used in buildings, factories, warehouses and industrial parks.",
+        "Cleaned up an old frontend codebase from another department. Replaced a 10,000+ line SCSS file that overrode Ant Design class by class (colors, sizes, spacing) with theme tokens in Ant Design's ConfigProvider, and showed the team how to use it.",
+        "Reorganized the project into clear pages, apis and utils folders, and added a hooks folder for shared logic.",
+        "Moved data that staff used to collect by hand into the cloud, with real-time dashboards. Now operators can watch very large areas (Bau Bang, My Phuoc and Thoi Hoa industrial parks, and the Binh Duong Industrial–Service–Urban Complex) with fewer people on site.",
+        "Worked with the BA and PO teams on the UI/UX design."
+      ]
+    },
+    {
+      "name": "ORION Factory Management",
+      "kind": "Work project",
+      "period": "2024",
+      "role": "UI/UX design (Figma), Frontend",
+      "stack": ["React", "Figma", "Map API"],
+      "highlights": [
+        "Designed the UI/UX in Figma for ORION's factory management system, from user flows to final screens.",
+        "Built the React frontend from these designs, with real-time dashboards to watch factory operations.",
+        "Added an interactive map of the factory site with a map API.",
+        "Worked with the product manager to turn factory needs into screens, and received a certificate of merit from the product manager for this project."
       ]
     },
     {
@@ -175,9 +189,47 @@
       "role": "Frontend, UI/UX",
       "stack": ["Angular", "Angular Material", "Tailwind CSS"],
       "highlights": [
-        "Designed and implemented the frontend for a data lake management system that visualizes and manages large-scale structured and unstructured data: data catalog, schema inspection and pipeline status monitoring.",
-        "Built many form-heavy screens in Angular with consistent validation and error handling.",
-        "Created a set of reusable Angular components on top of Angular Material and Tailwind CSS, most notably a shared data table (sorting, filtering, pagination) reused across the whole app."
+        "Designed and built the frontend of a data lake system. It shows and manages large amounts of structured and unstructured data: a data catalog, schema details and pipeline status.",
+        "Built many form screens in Angular with the same validation and error handling everywhere.",
+        "Built reusable Angular components with Angular Material and Tailwind CSS. The main one is a shared data table (sorting, filtering, paging) used across the whole app."
+      ]
+    },
+    {
+      "name": "Agent Studio",
+      "kind": "Personal project",
+      "period": "Dec 2026 - Present",
+      "role": "Solo builder · frontend and backend",
+      "stack": ["Next.js", "FastAPI", "MongoDB", "Gemini", "AG-UI"],
+      "highlights": [
+        "Built a full-stack studio to create RAG agents: upload documents, build knowledge bases and chat with agents that answer with sources.",
+        "Built a document pipeline that splits files into chunks, creates embeddings with Gemini and stores them in MongoDB, with a Lab page to try different settings first.",
+        "Streamed answers to the browser over AG-UI (server-sent events) and saved each conversation with its sources, tool calls and timing.",
+        "Gave agents read-only tools to query SQL, MongoDB and files, and added a router that switches between Groq, Gemini, OpenRouter, Claude and Ollama."
+      ]
+    },
+    {
+      "name": "History Atlas",
+      "kind": "Personal project",
+      "period": "Dec 2026",
+      "role": "Solo builder · vibe coding with Codex",
+      "url": "https://studying-history.vercel.app/",
+      "stack": ["Next.js", "Three.js", "MapLibre", "MongoDB", "Codex"],
+      "highlights": [
+        "Built a Vietnamese history website by vibe coding with Codex, to test how far AI can go in making a UI with a strong, clear style.",
+        "Covers the history of Vietnam, England and China: periods, battles and more than 300 historical figures, with filters by country.",
+        "Used Three.js and MapLibre maps, plus AI-generated illustrations and public-domain photos, to bring each period and battle to life."
+      ]
+    },
+    {
+      "name": "Ops Desk",
+      "kind": "Personal project",
+      "period": "Feb 2026 - Oct 2026",
+      "role": "Solo builder · web, mobile and backend",
+      "stack": ["Next.js", "NestJS", "React Native", "Expo", "Claude API"],
+      "highlights": [
+        "Built a system to manage company assets and support tickets, with a Next.js web app and a NestJS API.",
+        "Added a mobile app with React Native and Expo (Expo Router, NativeWind, TanStack Query), so staff can work with assets and tickets from their phone.",
+        "Tried adding an AI agent as a chatbot, using Claude API, that helps users search for tickets and edit them by chatting."
       ]
     }
   ]

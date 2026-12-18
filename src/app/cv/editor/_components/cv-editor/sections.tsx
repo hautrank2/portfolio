@@ -520,6 +520,12 @@ export const ProjectsSection = ({ editor }: CvSectionProps) => {
               onValueChange={(v) => updateItem("projects", index, { role: v })}
             />
             <Field
+              label="Website"
+              placeholder="https://…"
+              value={project.url}
+              onValueChange={(v) => updateItem("projects", index, { url: v })}
+            />
+            <Field
               label="Tech stack"
               hint="Comma-separated."
               value={joinComma(project.stack)}

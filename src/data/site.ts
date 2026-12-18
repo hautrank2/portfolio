@@ -18,7 +18,7 @@ export const titlePrefixData = "htk2";
 export const profileData: ProfileModel = {
   name: "Hau Tran",
   handle: "hautrank2",
-  role: "Web developer",
+  role: "Full-stack developer · UI/UX designer · AI builder",
   location: "Ho Chi Minh City, Vietnam",
   avatar: "/img/avt.jpg",
   tagline:
@@ -82,5 +82,5 @@ export const navData: NavItemModel[] = [
   { title: "Blog", href: "/blog" },
   { title: "Demo", href: "/demo" },
   { title: "Showcase", href: "/showcase" },
-  { title: "CV", href: "/about" },
+  { title: "CV", href: "/cv" },
 ];

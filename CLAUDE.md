@@ -287,6 +287,10 @@ database out of everything else.
 - Admin routes are `noindex` through `src/app/admin/layout.tsx`.
 - `PUT /api/cv` writes `src/data/cv.json` and answers `404` outside
   development on purpose — the CV is published through git, not at runtime.
+- `POST /api/cv/pdf` renders any CV JSON with the `/cv/pdf` template and is
+  also development-only. The `cv-tailor` skill uses it to make one PDF per job
+  description into the gitignored `cv-tailored/` folder; it never writes
+  `cv.json`.
 
 ### HTTP clients
 
