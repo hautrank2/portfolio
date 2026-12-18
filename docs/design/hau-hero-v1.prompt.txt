@@ -1,0 +1,12 @@
+Mode: Built-in imagegen, transparent background.
+Output: public/img/root-test/hau-hero-v1.png
+Scope: First hero scene only; a raster portrait concept, not a rigged 3D mesh.
+
+Use case: stylized-concept.
+Asset type: a single identity-faithful 3D-rendered human portrait cutout for the first hero scene of Hau Tran's personal portfolio. This is ONE subject and ONE pose, not a character sheet, UI mockup, or collage.
+Input images: Reference 1 (TranTrungHau_16650.jpg) is the PRIMARY identity, hairstyle, glasses, clothing and pose reference. References 2-4 are secondary identity/body-proportion references of the SAME person; keep the appearance in Reference 1 whenever they differ.
+Subject: preserve this exact young Vietnamese man's recognizable face, soft oval face and fuller cheeks, almond dark brown eyes, natural nose and lips, thick black side-swept fringe covering part of the forehead, thin gold metal softly squared glasses. Keep his gentle closed-mouth expression, his actual age and natural facial proportions. Do not replace him with a generic handsome avatar or sharpen his jaw. His pale off-white very lightly mint cotton button-up shirt has an open collar and sleeves to his wrists, as in reference 1. Dark tailored trousers below the shirt.
+Pose and composition: standing upright facing the viewer almost straight on, relaxed shoulders, both arms comfortably crossed across the lower chest, all fingers and elbows anatomically correct. Head and gaze toward camera, very subtle friendly smile. Frame from above the hair down to mid thighs, with the entire hair, shoulders, elbows and crossed hands fully inside the image. Centered vertical 2:3 composition with a small clear margin around the silhouette. Adult realistic head-to-body proportions.
+Style: polished realistic 3D digital-double portrait, lifelike facial likeness and skin, detailed individual hair strands, fine fabric folds, physically plausible materials and soft sculptural lighting. Subtle rendering polish while remaining very close to the supplied person. Not cartoon, chibi, plastic doll, low-poly or vector illustration.
+Lighting: soft studio key light from front left, gentle cool edge light, balanced neutral lighting that works over light or dark website backgrounds. No baked background or environment.
+Background: genuinely transparent alpha background, clean hair and glasses edges, no white rectangle, no checkerboard baked into the image. No props, laptop, accessories beyond the referenced glasses, text, logos or watermark. One final portrait only.

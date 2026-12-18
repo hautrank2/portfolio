@@ -1,0 +1,7 @@
+Mode: Built-in imagegen, clothing edit, transparent background.
+Output: public/img/root-test/hau-hero-v3.png
+
+Use case: identity-preserve / clothing edit.
+Edit target: the supplied portrait. Change ONLY the pale long-sleeved button-up shirt into a plain black short-sleeved crew-neck T-shirt, a clean well-fitting matte cotton tee with natural folds. Remove the shirt collar, button placket and cuffs. Show his actual bare forearms naturally in the identical crossed-arms pose; preserve the hands, their positions and anatomy. No logo, print, pockets or added jewelry.
+Lock everything else: exactly the same recognizable face, subtle friendly smile, neatly side-swept black hair, thin gold metal glasses, skin tone, age, body proportions, upright almost frontal stance, dark tailored trousers, framing and composition, realistic rendered photographic finish and soft studio lighting. Do not beautify or redesign his face. Head and crossed arms fully inside the frame, same 2:3 aspect ratio and 1024x1536 framing.
+Preserve a truly transparent alpha background, clean silhouette and hair/glasses edges, no opaque backdrop, no checkerboard baked into the image, no halo/background glow, no text or watermark. Produce one portrait only.

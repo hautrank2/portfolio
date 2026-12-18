@@ -1,0 +1,11 @@
+Mode: Built-in imagegen, identity-preserving edit, transparent background.
+Output: public/img/root-test/hau-hero-v2.png
+Previous version retained: public/img/root-test/hau-hero-v1.png
+
+Use case: identity-preserve.
+Edit target: reference image 1, the existing transparent portfolio portrait hau-hero-v1.png. Reference image 2 is the original photograph and is an identity anchor only.
+Request: make a subtle, identity-faithful refinement for a professional software developer portfolio aimed at recruiters: more approachable expression and neatly groomed hair. Produce ONE final portrait, not a comparison or contact sheet.
+Change only: (1) tidy the existing thick black hair into a soft, natural side-swept style, reduce unruly strands and excessive fringe bulk, lightly reveal more of the forehead/eyebrows, retain his actual hairline, hair color and recognizable hairstyle; (2) a slightly warmer natural smile with subtly raised mouth corners, relaxed brows and a gently engaged expression in the eyes, a mostly closed-mouth smile, not a big advertising grin; (3) very restrained professional portrait retouching, even soft facial illumination without losing skin texture.
+Invariants: preserve this exact person's facial identity, age, ethnicity, face shape and cheek fullness, eye size and spacing, nose, jaw, lip structure and natural skin tone. Keep the thin gold metal glasses, pale off-white/mint button-up shirt, crossed arms, hands, body proportions, dark trousers, framing from hair through mid thighs, viewpoint, image dimensions/aspect ratio, soft studio lighting and overall realistic 3D-rendered photographic finish of image 1. Match the face in original photograph 2 rather than replacing it with a generic idealized face.
+Transparent background: maintain genuine alpha transparency with clean natural hair and glasses edges. No colored or white background, no baked checkerboard, no backdrop glow, no props, text or watermark.
+Avoid: reshaping the face, slimmer jaw, enlarged eyes, excessive airbrushing, lighter skin, unnaturally perfect teeth, exaggerated grin, severe slicked-back haircut, cartoon/illustration style. The goal is still recognizably the same real person, just groomed and relaxed.
