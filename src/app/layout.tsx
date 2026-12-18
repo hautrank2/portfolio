@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Nunito } from "next/font/google";
+import { AgentWidget } from "~/components/layouts/agent-widget";
 import { ClickBurst } from "~/components/layouts/click-burst";
 import Footer from "~/components/layouts/footer";
 import Header from "~/components/layouts/header";
@@ -47,6 +48,7 @@ export default function RootLayout({
             {children}
           </SiteFrame>
         </ThemeProvider>
+        <AgentWidget />
       </body>
     </html>
   );

@@ -68,6 +68,10 @@ Two halves with different rules:
 - **`/admin` and `/api` are dynamic.** Route handlers under `src/app/api/` read
   and write MongoDB; admin components call them through `~/lib/http-client`
   from their `hook.ts`. See *Admin, Auth & Database* below.
+- The one deliberate exception is the chat widget in the root layout
+  (`components/layouts/agent-widget.tsx`): a third-party script from agent-lab
+  that calls agent-lab's API from the visitor's browser. Pages stay static; the
+  widget answers from `/ai/profile.md`, which agent-lab pulls after each deploy.
 
 ---
 
@@ -313,7 +317,12 @@ database out of everything else.
 | `GITHUB_TOKEN` | `lib/github.ts` | optional — raises the GitHub API rate limit; works unauthenticated without it |
 | `NEXT_PUBLIC_LAB_URL` | `components/blog/lab-demo.tsx` | optional — origin of the deployed threejs-lab; without it `![…](lab:…)` demos render only in dev (pointing at `http://localhost:3005`) and are left out of the build |
 | `ANTHROPIC_API_KEY` | `lib/anthropic.ts` | optional — without it `POST /api/github/review` answers `503`; each review is a paid Claude call |
+| `NEXT_PUBLIC_AGENT_WIDGET_URL`, `NEXT_PUBLIC_AGENT_WIDGET_KEY` | `components/layouts/agent-widget.tsx` | optional — the agent-lab chat widget (`https://<agent-lab-api>/api/public/widget.js`) and its public `pk_…` key; renders nothing unless both are set. The key is public by design — the agent-lab console limits it to this site's origin |
 
+- `.github/workflows/agent-sync.yml` calls agent-lab's knowledge-base sync
+  webhook after each successful Vercel production deploy, so the chat widget
+  answers from the new `/ai/profile.md`. The webhook URL lives in the repo
+  secret `AGENT_LAB_SYNC_HOOK`; without it the job skips.
 - `.env*` is gitignored. Never commit a secret, print one, or paste one into a
   note. Only the bcrypt hash of the admin password is stored.
 - `pnpm seed:admin` creates the admin user (or resets its password) and the

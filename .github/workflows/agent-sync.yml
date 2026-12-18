@@ -1,0 +1,28 @@
+# Sau mỗi lần Vercel deploy production thành công, báo agent-lab tải lại /ai/profile.md
+# (webhook sync của knowledge base chứa tài liệu đó — chỉ tài liệu đổi nội dung mới xử lý lại).
+#
+# Cài đặt: trong console agent-lab, mở knowledge base → "Auto-sync webhook" → Create webhook,
+# rồi lưu URL đầy đủ (https://<agent-lab-api>/api/public/kb-sync/kbs_…) vào secret
+# AGENT_LAB_SYNC_HOOK của repo. Chưa có secret thì job bỏ qua, không báo lỗi.
+name: Sync chatbot knowledge
+
+on:
+  deployment_status:
+
+jobs:
+  sync:
+    if: >-
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call agent-lab sync webhook
+        env:
+          HOOK_URL: ${{ secrets.AGENT_LAB_SYNC_HOOK }}
+        run: |
+          if [ -z "$HOOK_URL" ]; then
+            echo "AGENT_LAB_SYNC_HOOK is not set — skipping"
+            exit 0
+          fi
+          curl --fail-with-body --silent --show-error --max-time 120 -X POST "$HOOK_URL"
