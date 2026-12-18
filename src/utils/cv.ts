@@ -54,6 +54,7 @@ export const normalizeCv = (value: unknown): CvModel | null => {
       (item) => ({
         name: str(item.name),
         issuer: str(item.issuer),
+        description: str(item.description),
         date: str(item.date),
         url: str(item.url),
         demoUrl: str(item.demoUrl),

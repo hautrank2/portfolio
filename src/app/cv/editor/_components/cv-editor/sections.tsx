@@ -337,6 +337,15 @@ export const CertificationsSection = ({ editor }: CvSectionProps) => {
               }
             />
             <Field
+              label="Description"
+              className="sm:col-span-2"
+              placeholder="Skills and practical outcomes covered by this course."
+              value={cert.description}
+              onValueChange={(v) =>
+                updateItem("certifications", index, { description: v })
+              }
+            />
+            <Field
               label="Issued"
               placeholder="Aug 2026"
               value={cert.date}

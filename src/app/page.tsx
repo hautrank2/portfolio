@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { ArrowUpRight, Bot, Code2, Globe2, Layers3 } from "lucide-react";
 import Link from "next/link";
 import { Github } from "~/components/icons/github";
+import { CardMotion } from "~/components/card-motion";
 import { CvContactActions } from "~/components/cv/cv-contact-actions";
 import { PandaPointer } from "~/components/panda-pointer";
 import { HeroLiquid } from "~/components/panda-pointer/hero-liquid";
 import { cvData } from "~/data/cv";
 import { projectData } from "~/data/projects";
+import { SkillGlobe } from "./_components/skill-globe";
 import { ResumeSidebar } from "./about/_components/resume-sidebar";
+import { TechIcon } from "./about/_components/tech-icon";
 import {
   ResumeCertifications,
   ResumeContact,
@@ -37,10 +39,10 @@ const aiProjects: AiProject[] = [
   {
     id: "agent-lab",
     title: "Agent Studio",
-    eyebrow: "Agent builder · Active research",
+    eyebrow: "RAG & agent studio · Live",
     description:
-      "My main learning project: a space to experiment with agent workflows, tools and the foundations of building useful AI agents.",
-    website: "",
+      "A full-stack RAG studio: knowledge bases, agents with read-only tools, and answers streamed over AG-UI with cited sources. Next.js + FastAPI + MongoDB.",
+    website: "https://panda-studio.hautrank2.site/",
     github: "https://github.com/hautrank2/agent-lab",
     featured: true,
   },
@@ -57,7 +59,7 @@ const aiProjects: AiProject[] = [
 
 function ProjectCard({ project }: { project: AiProject }) {
   return (
-    <article className={`${styles.projectCard} ${project.featured ? styles.featured : ""}`}>
+    <article data-card className={`${styles.projectCard} ${project.featured ? styles.featured : ""}`}>
       <div className={styles.projectIcon}><Bot size={19} /></div>
       <p className={styles.projectEyebrow}>{project.eyebrow}</p>
       <h3>{project.title}</h3>
@@ -71,26 +73,6 @@ function ProjectCard({ project }: { project: AiProject }) {
   );
 }
 
-function SkillGlobe({ skills }: { skills: string[] }) {
-  const midpoint = Math.ceil(skills.length / 2);
-  const rings = [skills.slice(0, midpoint), skills.slice(midpoint)];
-  return (
-    <div className={styles.skillWorld} aria-label="Technology skills">
-      <div className={`${styles.skillOrbit} ${styles.skillOrbitNear}`}>
-        {rings[0].map((skill, index) => (
-          <span key={skill} style={{ "--angle": `${(360 / rings[0].length) * index}deg` } as CSSProperties}><i>{skill}</i></span>
-        ))}
-      </div>
-      <div className={`${styles.skillOrbit} ${styles.skillOrbitFar}`}>
-        {rings[1].map((skill, index) => (
-          <span key={skill} style={{ "--angle": `${(360 / rings[1].length) * index}deg` } as CSSProperties}><i>{skill}</i></span>
-        ))}
-      </div>
-      <div className={styles.skillCore} aria-hidden="true"><Code2 size={28} /><span>MY TOOLKIT</span></div>
-    </div>
-  );
-}
-
 export default function Home() {
   const cv = cvData;
   const contactActions = <CvContactActions name={cv.name} phone={cv.phone} email={cv.email} />;
@@ -99,17 +81,35 @@ export default function Home() {
     ...project,
     id: project.name === "Video Management System (VMS)" ? "video-management-system" : project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
   }));
+  const skillGroups = cv.skills
+    .map((group) => ({ label: group.label, items: group.items.map((item) => item.trim()).filter(Boolean) }))
+    .filter((group) => group.items.length);
   const sections = [
     { id: "education", label: "Education", content: <ResumeEducation cv={cv} /> },
     ...(cv.certifications.length ? [{ id: "certifications", label: "Certificates", content: <ResumeCertifications cv={cv} /> }] : []),
-    { id: "skills", label: "Skills", content: <SkillGlobe skills={cv.skills.flatMap((group) => group.items.map((item) => item.trim()).filter(Boolean))} /> },
+    { id: "skills", label: "Skills", content: (
+      <SkillGlobe
+        label="Technology skills"
+        groups={skillGroups.map((group) => group.label)}
+        items={skillGroups.flatMap((group) => group.items.map((skill) => ({
+          id: `${group.label}-${skill}`,
+          group: group.label,
+          node: (
+            <span className={styles.skillChip} title={skill}>
+              <TechIcon name={skill} size={17} />
+              {skill}
+            </span>
+          ),
+        })))}
+      />
+    ) },
     { id: "experience", label: "Experience", content: <ResumeExperience cv={cv} /> },
     { id: "projects", label: "Projects", content: (
       <div className={styles.projects}>
         <div className={styles.projectGroup}>
           <div className={styles.groupHeading}><Layers3 size={17} /><div><h3>Company projects</h3><p>Products and platforms I helped design and build at VNTT.</p></div></div>
           <div className={styles.projectGrid}>
-            {workProjects.map((project) => <article className={`${styles.projectCard} ${styles.workCard}`} key={project.id}>
+            {workProjects.map((project) => <article data-card className={`${styles.projectCard} ${styles.workCard}`} key={project.id}>
               <div className={styles.projectIcon}><Layers3 size={19} /></div>
               <p className={styles.projectEyebrow}>{project.kind} · {project.period}</p><h3>{project.name}</h3><p className={styles.projectDescription}>{project.highlights[0]}</p>
               <div className={styles.projectLinks}><Link href={`/project/${project.id}`}>View project <ArrowUpRight size={15} /></Link></div>
@@ -117,18 +117,18 @@ export default function Home() {
           </div>
         </div>
         <div className={styles.projectGroup}>
+          <div className={styles.groupHeading}><Bot size={17} /><div><h3>Personal projects</h3><p>Building with AI and learning to build agents.</p></div></div>
+          <div className={styles.projectGrid}>{aiProjects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
+        </div>
+        <div className={styles.projectGroup}>
           <div className={styles.groupHeading}><Code2 size={17} /><div><h3>Built without AI</h3><p>Projects from my earlier hands-on coding journey.</p></div></div>
           <div className={styles.projectGrid}>
-            {legacyProjects.map((project) => <article className={styles.projectCard} key={project.slug}>
+            {legacyProjects.map((project) => <article data-card className={styles.projectCard} key={project.slug}>
               <div className={styles.projectIcon}><Code2 size={19} /></div>
               <p className={styles.projectEyebrow}>Independent project</p><h3>{project.title}</h3><p className={styles.projectDescription}>{project.desc}</p>
               <div className={styles.projectLinks}>{project.links.filter((link) => link.kind !== "api").map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.kind === "github" ? "Source" : "Live"}{link.kind === "github" ? <Github size={15} /> : <Globe2 size={15} />}</a>)}</div>
             </article>)}
           </div>
-        </div>
-        <div className={styles.projectGroup}>
-          <div className={styles.groupHeading}><Layers3 size={17} /><div><h3>AI projects</h3><p>Building with AI and learning to build agents.</p></div></div>
-          <div className={styles.projectGrid}>{aiProjects.map((project) => <ProjectCard key={project.title} project={project} />)}</div>
         </div>
       </div>
     ) },
@@ -144,7 +144,8 @@ export default function Home() {
           header={null}
           footer={<a className={styles.download} href="/cv">View printable CV <ArrowUpRight size={15} /></a>}
         />
-        <main className={styles.content}>
+        <main className={styles.content} data-card-scope>
+          <CardMotion selector="[data-card], [data-card-scope] .surface" />
           <div className={styles.intro} data-panda-hero>
             <HeroLiquid />
             <div className={styles.heroCopy}>

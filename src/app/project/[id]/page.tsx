@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowDownRight, ArrowLeft, ArrowUpRight, Bot, Building2, Code2, Layers3, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Bot, Building2, Code2, Globe2, Layers3, Workflow } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { CardMotion } from "~/components/card-motion";
 import { Github } from "~/components/icons/github";
+import { HeroLiquid } from "~/components/panda-pointer/hero-liquid";
+import { ImageGroup, PreviewImage } from "~/components/ui/image-preview";
 import { cvData } from "~/data/cv";
 import styles from "./project-detail.module.css";
 
@@ -27,6 +30,8 @@ type CaseStudyContent = {
   sections: DetailSection[];
   planned?: string[];
   source?: string;
+  website?: string;
+  gallery?: { src: string; alt: string; caption: string }[];
   architecture?: boolean;
 };
 
@@ -80,8 +85,9 @@ const caseStudies: Record<WorkId, CaseStudyContent> = {
     category: "MANUFACTURING EXECUTION · COMPANY PROJECT · IN PROGRESS",
     summary: "A print-on-demand apparel factory system taking orders toward production planning, shop-floor execution, traceability, quality and handover.",
     context: "The MES is intended to sit between an external Order Platform and factory operations. It provides the production planning and tracking layer; a separate Unified Control System (UCS) is expected to coordinate physical equipment.",
-    imageCaption: "Architecture view · proposed external integrations are marked as planned",
-    architecture: true,
+    image: "/projects/mes-pod-smart-factory-preview.png",
+    imageAlt: "MES factory operations dashboard showing a 3D factory layout and equipment operation timeline",
+    imageCaption: "MES factory operations · 3D layout and machine status timeline",
     sections: [
       { title: "Implemented and contributed", kicker: "IMPLEMENTED · FRONTEND + BACKEND", description: "The repository has a substantial frontend application and backend foundation. Individual feature completeness varies by route.", items: ["Contributed to a modular Next.js 16, React 19 and TypeScript application, with shared layouts, UI, API modules, types, hooks, utilities and Vietnamese/English localization.", "Built a Three.js factory view with interactive navigation and live AMR positions from a separate simulator over server-sent events, proxied through a Next.js rewrite.", "Contributed to a layered ASP.NET Core 10 backend organized into API, Domain and Infrastructure projects.", "Configured Entity Framework Core with PostgreSQL/Npgsql, Redis connectivity and JWT validation. RabbitMQ and MinIO configuration exists; functioning integrations are not claimed here."] },
       { title: "Designed the manufacturing data model", kicker: "DESIGNED · DRAFT ERD", description: "I drafted the relational ERD from the product specification, feature list and end-to-end workflow analysis.", items: ["Modeled production requests and orders, order lines, production units, routing and BOM versions, work tasks, stations, equipment, print jobs, QC, materials, packaging, handover and audit/integration records.", "Documented factory-scoped business data, optimistic row versioning, append-only execution and audit records, and versioned approved configurations and artwork.", "Specified idempotency keys for future integrations and event ingestion. The ERD is a draft design artifact; it does not prove all represented tables exist in the current database."] },
@@ -95,13 +101,28 @@ const caseStudies: Record<WorkId, CaseStudyContent> = {
 };
 
 const agentStudy: CaseStudyContent = {
-  category: "AGENT BUILDER · PERSONAL RESEARCH",
-  summary: "My main learning project: a lab for studying agent builders and experimenting with how useful agents are put together.",
-  context: "I am using Agent Lab to understand the design choices behind agents: how they reason through a task, use tools and move through a workflow. It is the project I am investing most of my learning time in right now.",
+  category: "RAG & AGENT STUDIO · PERSONAL PROJECT",
+  summary: "A full-stack RAG studio: upload documents into knowledge bases, build agents on top of them and ask questions that stream back with cited sources.",
+  context: "I built Agent Lab to learn agent engineering end to end instead of through a black box. Every step, from chunking and embedding to retrieval, prompting, tool calls and streaming, is visible and adjustable. It runs live as Panda Studio.",
   source: "https://github.com/hautrank2/agent-lab",
+  website: "https://panda-studio.hautrank2.site/",
+  image: "/projects/agent-lab/system-architecture.png",
+  imageAlt: "Agent Lab system architecture: the browser client, the FastAPI server, the document ingestion pipeline and prompt orchestration",
+  imageCaption: "System architecture · from document to answer",
+  metrics: [
+    { value: "5", label: "LLM providers behind one router" },
+    { value: "768-d", label: "Gemini embedding per chunk" },
+    { value: "≤ 6", label: "read-only tool calls per answer" },
+  ],
+  gallery: [
+    { src: "/projects/agent-lab/system-architecture.png", alt: "Agent Lab system architecture", caption: "System architecture: ingestion pipeline and prompt orchestration" },
+    { src: "/projects/agent-lab/qa-architecture.png", alt: "Question answering architecture of Agent Lab", caption: "Question answering: retriever, LLM router, tool executor and MongoDB stores" },
+    { src: "/projects/agent-lab/document-processing.png", alt: "Document processing in five steps: upload, extract, chunk, embed, store", caption: "Document processing: one document, five transformations" },
+  ],
   sections: [
-    { title: "What I am exploring", description: "The project is an ongoing research and learning space rather than a finished product claim.", items: ["Agent builder concepts and the parts that make up an agent workflow.", "Tool use and orchestration: how an agent connects decisions to useful actions.", "Ways to make agent behavior understandable, bounded and dependable."] },
-    { title: "Why this matters to me", description: "Agent Studio is where I am building practical understanding of a field I want to work in deeply.", items: ["Test ideas in a real codebase while learning agent engineering.", "Turn what I learn into reusable patterns for future AI-assisted products."] },
+    { title: "A visible document pipeline", kicker: "BUILT · INGESTION", description: "Uploading a file returns HTTP 202 straight away; a background worker turns it into a searchable knowledge index.", items: ["Extracts text into sections while keeping page and sheet references, then splits chunks with overlap (paragraph → sentence → word).", "Embeds each chunk with Gemini gemini-embedding-001 (768 dimensions, L2-normalised) and stores text, vector and metadata in MongoDB under a knowledge-base revision.", "Keeps the original file on local storage or Cloudflare R2, and offers a Lab page to try chunking and embedding settings before committing them."] },
+    { title: "Answers that cite their sources", kicker: "BUILT · RAG + STREAMING", description: "An orchestrator builds the context, streams the answer and saves the whole turn.", items: ["Retrieves the top-k chunks above a minimum score by cosine similarity, or through MongoDB Atlas Vector Search.", "Streams answers over AG-UI 1.0 on server-sent events (ag-ui-protocol on the server, @ag-ui/client in the browser).", "Stores each conversation with its sources, prompt, tool calls and timing; a stream cut off mid-way is saved as stopped."] },
+    { title: "Agents that use tools", kicker: "BUILT · TOOL USE", description: "An agent is configuration: model, prompt, knowledge and optional data sources.", items: ["An LLM router picks the provider and model: Groq, Gemini, OpenRouter, Claude or a local Ollama model.", "Read-only tools let an agent query SQL (SELECT only, checked with sqlglot), MongoDB, Hugging Face datasets and Google Drive or OneDrive files, for up to six tool turns.", "Next.js 16, React 19 and Tailwind CSS v4 on the client; FastAPI on Python 3.13 on the server; AG-UI integration tests run against mocks without a real LLM or database."] },
   ],
 };
 
@@ -112,7 +133,7 @@ function getProjectId(name: string) {
 }
 
 function getContent(id: string) {
-  if (id === "agent-lab") return { title: "Agent Studio", period: "Ongoing research", role: "Agent builder · learning project", stack: ["Agent workflows", "Tool use", "AI-assisted development"], data: agentStudy };
+  if (id === "agent-lab") return { title: "Agent Studio", period: "Dec 2026 – present", role: "Solo builder · frontend + backend", stack: ["Next.js 16", "React 19", "Tailwind CSS v4", "FastAPI", "Python 3.13", "MongoDB", "Gemini Embedding", "Groq", "AG-UI · SSE"], data: agentStudy };
   const project = cvData.projects.find((item) => getProjectId(item.name) === id);
   if (!project) return null;
   return { title: project.name, period: project.period, role: project.role, stack: project.stack, data: caseStudies[id as WorkId], project };
@@ -128,8 +149,10 @@ function CaseVisual({ content, title }: { content: CaseStudyContent; title: stri
   if (content.image) {
     return (
       <figure className={styles.visual}>
-        <Image src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className={styles.coverImage} />
-        <span className={styles.imageShade} aria-hidden="true" />
+        <PreviewImage src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} className={styles.previewFill}>
+          <Image src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className={styles.coverImage} />
+          <span className={styles.imageShade} aria-hidden="true" />
+        </PreviewImage>
         {content.imageCaption && <figcaption>{content.imageCaption}</figcaption>}
       </figure>
     );
@@ -166,67 +189,98 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const project = "project" in content ? content.project : undefined;
   const metrics = content.data.metrics;
 
+  const planned = content.data.planned;
+  const gallery = content.data.gallery;
+  const chapterNo = (index: number) => String(index + 1).padStart(2, "0");
+
   return (
     <main className={styles.page}>
-      <div className={styles.ambient} aria-hidden="true" />
+      <div className={styles.ambient} aria-hidden="true"><span /><span /><span /><span /></div>
+      <CardMotion selector="[data-tilt]" />
+      <ImageGroup>
       <article className={styles.caseStudy}>
         <Link href="/#projects" className={styles.back}><ArrowLeft size={16} /> All projects</Link>
 
-        <header className={styles.hero}>
+        <header className={styles.hero} data-panda-hero>
+          <HeroLiquid />
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}><span />{content.data.category}</p>
             <h1>{content.title}</h1>
             <p className={styles.summary}>{content.data.summary}</p>
+            <p className={styles.context}>{content.data.context}</p>
             <div className={styles.heroMeta}>
               <span><Building2 size={15} /> {content.role}</span>
               <span><Layers3 size={15} /> {content.period}</span>
             </div>
-            {content.data.source && <a className={styles.source} href={content.data.source} target="_blank" rel="noopener noreferrer">View source on GitHub <Github size={16} /><ArrowUpRight size={15} /></a>}
+            {(content.data.website || content.data.source) && <div className={styles.heroLinks}>
+              {content.data.website && <a className={styles.source} href={content.data.website} target="_blank" rel="noopener noreferrer">Open live app <Globe2 size={16} /><ArrowUpRight size={15} /></a>}
+              {content.data.source && <a className={styles.source} href={content.data.source} target="_blank" rel="noopener noreferrer">View source on GitHub <Github size={16} /><ArrowUpRight size={15} /></a>}
+            </div>}
           </div>
           <CaseVisual content={content.data} title={content.title} />
         </header>
 
-        <div className={styles.stackBar}>
-          <span className={styles.stackLabel}>TOOLS & TECHNOLOGY</span>
-          <ul>{content.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+        <div className={styles.facts}>
+          {metrics && <dl className={styles.metrics} aria-label="Project scale">
+            {metrics.map((item) => <div className={styles.metric} key={item.label}><dt>{item.label}</dt><dd>{item.value}</dd></div>)}
+          </dl>}
+          <div className={styles.stack}>
+            <span className={styles.stackLabel}>Built with</span>
+            <ul>{content.stack.map((item) => <li key={item}>{item}</li>)}</ul>
+          </div>
         </div>
 
-        {metrics && <section className={styles.metrics} aria-label="Project scale">
-          {metrics.map((item) => <div className={styles.metric} key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
-        </section>}
-
-        {project && <section className={styles.contextCard}>
-          <div className={styles.sectionKicker}><span>01</span> THE CONTEXT</div>
-          <div><h2>The problem space</h2><p>{content.data.context}</p></div>
-        </section>}
-
-        <div className={styles.sectionGrid}>
+        <div className={styles.chapters}>
           {content.data.sections.map((section, index) => (
-            <section className={styles.section} key={section.title}>
-              <div className={styles.sectionKicker}><span>{String(index + (project ? 2 : 1)).padStart(2, "0")}</span> {section.kicker ?? (project ? "MY CONTRIBUTION" : "IN PROGRESS")}</div>
-              <h2>{section.title}</h2>
-              {section.description && <p className={styles.sectionDescription}>{section.description}</p>}
-              <ul>{section.items.map((item) => <li key={item}><ArrowDownRight size={16} />{item}</li>)}</ul>
+            <section className={styles.chapter} key={section.title}>
+              <div className={styles.chapterHead}>
+                <span className={styles.chapterNo}>{chapterNo(index)}</span>
+                <p className={styles.kicker}>{section.kicker ?? (project ? "MY CONTRIBUTION" : "IN PROGRESS")}</p>
+                <h2>{section.title}</h2>
+                {section.description && <p className={styles.chapterLede}>{section.description}</p>}
+              </div>
+              <ul className={styles.points}>{section.items.map((item) => <li key={item}><span className={styles.bead} aria-hidden="true" />{item}</li>)}</ul>
             </section>
           ))}
+
+          {planned && <section className={`${styles.chapter} ${styles.planned}`}>
+            <div className={styles.chapterHead}>
+              <span className={styles.chapterNo}>{chapterNo(content.data.sections.length)}</span>
+              <p className={styles.kicker}>NEXT / PLANNED</p>
+              <h2>What is still ahead</h2>
+              <p className={styles.chapterLede}>These are target integrations and validation work, not completed production features.</p>
+            </div>
+            <ul className={styles.points}>{planned.map((item) => <li key={item}><span className={styles.bead} aria-hidden="true" />{item}</li>)}</ul>
+          </section>}
         </div>
 
-        {content.data.planned && <section className={`${styles.section} ${styles.planned}`}>
-          <div className={styles.sectionKicker}><span>03</span> NEXT / PLANNED</div>
-          <h2>What is still ahead</h2>
-          <p className={styles.sectionDescription}>These are target integrations and validation work, not completed production features.</p>
-          <ul>{content.data.planned.map((item) => <li key={item}><ArrowUpRight size={16} />{item}</li>)}</ul>
+        {gallery && <section className={styles.gallery} aria-label="Project images">
+          <div className={styles.galleryHead}>
+            <span className={styles.chapterNo}>{chapterNo(content.data.sections.length + (planned ? 1 : 0))}</span>
+            <p className={styles.kicker}>GALLERY</p>
+            <h2>Diagrams and screens</h2>
+          </div>
+          <div className={styles.galleryGrid}>
+            {gallery.map((item, index) => (
+              <figure key={item.src} className={styles.galleryItem} data-tilt>
+                <PreviewImage src={item.src} alt={item.alt} className={styles.galleryButton}>
+                  <Image src={item.src} alt={item.alt} fill sizes={index === 0 ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 30vw, 100vw"} className={styles.galleryImage} />
+                </PreviewImage>
+                <figcaption><span>{String(index + 1).padStart(2, "0")} / {String(gallery.length).padStart(2, "0")}</span><em>{item.caption}</em></figcaption>
+              </figure>
+            ))}
+          </div>
         </section>}
 
-        {project?.name === "MES POD Smart Factory" && <div className={styles.statusNote}>
-          <span className={styles.statusDot} /> <p><strong>How to read this case study</strong> — The ERD and system flow describe the intended design. Order Platform and UCS are external dependencies; their end-to-end integrations are planned. The current AMR visualization consumes a separate simulator stream through a Next.js rewrite.</p>
-        </div>}
+        {project?.name === "MES POD Smart Factory" && <p className={styles.statusNote}>
+          <span className={styles.statusDot} /><span><strong>How to read this case study</strong> — The ERD and system flow describe the intended design. Order Platform and UCS are external dependencies; their end-to-end integrations are planned. The current AMR visualization consumes a separate simulator stream through a Next.js rewrite.</span>
+        </p>}
 
         <footer className={styles.footerNav}>
           <Link href="/#projects"><ArrowLeft size={16} /> Back to selected projects</Link>
-          <a href={`mailto:${cvData.email}`}>Discuss a project <ArrowUpRight size={16} /></a>
         </footer>
       </article>
+      </ImageGroup>
     </main>
   );
 }

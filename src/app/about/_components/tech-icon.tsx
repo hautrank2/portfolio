@@ -57,6 +57,8 @@ const brands: Record<string, TechBrand> = {
   mongodb: { icon: SiMongodb, color: "#47A248" },
   postgresql: { icon: SiPostgresql, color: "#4169E1" },
   claude: { icon: SiClaude, color: "#D97757" },
+  claudecode: { icon: SiClaude, color: "#D97757" },
+  codex: { icon: RiOpenaiFill },
   chatgpt: { icon: RiOpenaiFill },
   openai: { icon: RiOpenaiFill },
   gemini: { icon: SiGooglegemini, color: "#8E75B2" },

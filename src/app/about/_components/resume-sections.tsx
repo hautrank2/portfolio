@@ -247,6 +247,11 @@ export const ResumeCertifications = ({ cv }: { cv: CvModel }) => (
                 {cert.issuer}
               </p>
             )}
+            {hasText(cert.description) && (
+              <p className="relative mt-3 max-w-3xl leading-relaxed text-muted-foreground">
+                {cert.description}
+              </p>
+            )}
             {(demoUrl || hasText(cert.url)) && (
               <div className="relative mt-5 flex flex-wrap gap-3">
                 {demoUrl && (
@@ -482,15 +487,18 @@ export const ResumeContact = ({
   <Reveal>
     <div
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-primary/30 bg-primary/10 p-8 sm:p-12",
+        "site-banner surface relative isolate overflow-hidden rounded-3xl border border-border/60 p-8 sm:p-12",
         className
       )}
     >
       <div
         aria-hidden
-        className="bg-grid pointer-events-none absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_bottom_right,black,transparent_70%)]"
+        className="bg-grid pointer-events-none absolute inset-0 -z-10 opacity-45 [mask-image:radial-gradient(ellipse_at_bottom_right,black,transparent_75%)]"
       />
-      <p className="relative text-2xl font-extrabold leading-tight sm:text-4xl">
+      <p className="relative font-mono text-xs font-semibold uppercase tracking-[0.18em] text-signal">
+        Contact
+      </p>
+      <p className="relative mt-4 text-2xl font-extrabold leading-tight sm:text-4xl">
         Have something useful to build?
         <br />
         <span className="text-gradient">Let&apos;s talk about it.</span>

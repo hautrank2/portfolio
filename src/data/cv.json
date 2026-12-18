@@ -37,6 +37,7 @@
     {
       "name": "Docker & Kubernetes: The Practical Guide",
       "issuer": "Udemy",
+      "description": "A hands-on foundation for packaging applications with Docker and running them on Kubernetes, from container workflows to cluster deployment and operations.",
       "date": "",
       "url": "https://www.udemy.com/certificate/UC-cf26e32b-3d9a-4ef5-9045-a2c3fa7395d1/",
       "demoUrl": "/demo/k8s-aws"
@@ -44,15 +45,25 @@
     {
       "name": "React Native - The Practical Guide",
       "issuer": "Udemy",
-      "date": "",
+      "description": "Practical training in building cross-platform mobile apps with React Native, connecting reusable React skills to native device experiences and app delivery.",
+      "date": "Apr 2026",
       "url": "https://www.udemy.com/certificate/UC-c7d1bf0b-ca04-4c69-98cd-951940a06a05/",
       "demoUrl": ""
     },
     {
       "name": "Node.js",
       "issuer": "Udemy",
+      "description": "A practical path through server-side JavaScript, from structuring Node.js applications to building reliable APIs and working with backend integrations.",
       "date": "",
       "url": "https://www.udemy.com/certificate/UC-f65c03e2-cdb2-4923-9266-80e81f026f6d/",
+      "demoUrl": ""
+    },
+    {
+      "name": "Build ASP.NET Core Web API - Scratch To Finish (.NET8 API)",
+      "issuer": "Udemy",
+      "description": "Building a complete ASP.NET Core Web API on .NET 8, from project structure and Entity Framework Core data access to authentication, validation and a finished REST API.",
+      "date": "Oct 2025",
+      "url": "https://www.udemy.com/certificate/UC-5b8207d8-df6e-4d63-b4fe-872b8337d3b1/",
       "demoUrl": ""
     }
   ],
@@ -83,12 +94,16 @@
       "items": ["MongoDB", "PostgreSQL"]
     },
     {
-      "label": "AI-assisted Dev",
-      "items": ["Claude Code"]
+      "label": "AI",
+      "items": ["Claude Code", "Codex"]
+    },
+    {
+      "label": "Design",
+      "items": ["Figma"]
     },
     {
       "label": "Tools",
-      "items": ["Figma", "GitLab", "Docker"]
+      "items": ["GitLab", "Docker"]
     },
     {
       "label": "English",
@@ -125,6 +140,20 @@
       ]
     },
     {
+      "name": "MES POD Smart Factory",
+      "kind": "Company project",
+      "period": "Nov 2026 - Present",
+      "role": "Cross-layer contribution · data modeling, architecture, frontend and backend",
+      "stack": ["Next.js 16", "React 19", "TypeScript", "Three.js", "ASP.NET Core 10", "PostgreSQL", "Redis"],
+      "highlights": [
+        "Contributed across MES product modeling, application architecture, frontend experiences and backend foundations for a print-on-demand apparel factory system.",
+        "Drafted a relational ERD for production orders, production units, routing and BOM versions, work tasks, stations, equipment, QC, materials, packaging, handover, audit and integration records.",
+        "Built a Three.js factory view that receives live AMR positions from an external simulator through a server-sent events stream proxied by Next.js.",
+        "Contributed to a modular Next.js frontend and a layered ASP.NET Core API foundation with PostgreSQL/Entity Framework Core, Redis connectivity and JWT configuration.",
+        "Order Platform and UCS integrations remain planned; the ERD and architecture diagrams describe a broader target system than the currently implemented database and backend workflows."
+      ]
+    },
+    {
       "name": "Smart Industrial Park",
       "kind": "Work project",
       "period": "Mar 2023 - Present",
@@ -149,20 +178,6 @@
         "Designed and implemented the frontend for a data lake management system that visualizes and manages large-scale structured and unstructured data: data catalog, schema inspection and pipeline status monitoring.",
         "Built many form-heavy screens in Angular with consistent validation and error handling.",
         "Created a set of reusable Angular components on top of Angular Material and Tailwind CSS, most notably a shared data table (sorting, filtering, pagination) reused across the whole app."
-      ]
-    },
-    {
-      "name": "MES POD Smart Factory",
-      "kind": "Company project",
-      "period": "Nov 2026 - Present",
-      "role": "Cross-layer contribution · data modeling, architecture, frontend and backend",
-      "stack": ["Next.js 16", "React 19", "TypeScript", "Three.js", "ASP.NET Core 10", "PostgreSQL", "Redis"],
-      "highlights": [
-        "Contributed across MES product modeling, application architecture, frontend experiences and backend foundations for a print-on-demand apparel factory system.",
-        "Drafted a relational ERD for production orders, production units, routing and BOM versions, work tasks, stations, equipment, QC, materials, packaging, handover, audit and integration records.",
-        "Built a Three.js factory view that receives live AMR positions from an external simulator through a server-sent events stream proxied by Next.js.",
-        "Contributed to a modular Next.js frontend and a layered ASP.NET Core API foundation with PostgreSQL/Entity Framework Core, Redis connectivity and JWT configuration.",
-        "Order Platform and UCS integrations remain planned; the ERD and architecture diagrams describe a broader target system than the currently implemented database and backend workflows."
       ]
     }
   ]

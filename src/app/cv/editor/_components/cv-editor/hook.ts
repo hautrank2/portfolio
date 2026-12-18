@@ -20,7 +20,7 @@ import type {
 const emptyItems: { [K in CvListKey]: CvListItem<K> } = {
   links: { label: "", url: "" },
   education: { school: "", period: "", major: "", specialty: "", gpa: "" },
-  certifications: { name: "", issuer: "", date: "", url: "", demoUrl: "" },
+  certifications: { name: "", issuer: "", description: "", date: "", url: "", demoUrl: "" },
   skills: { label: "", items: [] },
   experiences: { company: "", role: "", period: "", note: "", highlights: [] },
   projects: {

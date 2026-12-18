@@ -16,6 +16,8 @@ export type CvEducationModel = {
 export type CvCertificationModel = {
   name: string;
   issuer: string;
+  /** Short, outcome-focused summary of the skills covered by the credential. */
+  description: string;
   /** When it was issued, as free text: `Aug 2026`. */
   date: string;
   /** The issuer's credential page, for anyone who wants to verify it. */
