@@ -20,7 +20,7 @@ import {
 } from "./_components/resume-sections";
 
 export const metadata: Metadata = {
-  title: "about",
+  title: "CV",
   description: `${cvData.name} — ${cvData.title}. An interactive resume: experience, projects and the stack behind them.`,
 };
 

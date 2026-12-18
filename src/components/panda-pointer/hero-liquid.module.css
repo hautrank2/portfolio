@@ -1,0 +1,48 @@
+.layer {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --hero-liquid-size: 200px;
+}
+
+.filterSvg { position: absolute; width: 0; height: 0; }
+
+.lens {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--hero-liquid-size);
+  height: var(--hero-liquid-size);
+  border: 1px solid oklch(1 0 0 / 24%);
+  border-radius: 46% 54% 52% 48% / 44% 46% 54% 56%;
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+  background: radial-gradient(ellipse at 26% 16%, oklch(1 0 0 / 34%), transparent 33% 68%, oklch(0.78 0.12 285 / 18%));
+  box-shadow: inset 2px 3px 1px oklch(1 0 0 / 55%), inset -2px -3px 2px oklch(0.08 0.04 285 / 25%), inset 0 0 12px oklch(1 0 0 / 14%), 0 10px 24px -14px oklch(0 0 0 / 34%);
+}
+
+.layer[data-active="true"] :is(.lens, .wake) { will-change: transform, opacity; }
+.shine { position: absolute; inset: 0; border: 1px solid oklch(1 0 0 / 56%); border-radius: inherit; background: linear-gradient(130deg, oklch(1 0 0 / 26%), transparent 26% 78%, oklch(0.08 0.04 285 / 8%)); }
+
+.wake {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--hero-liquid-size) * 1.3);
+  height: var(--hero-liquid-size);
+  opacity: 0;
+  transition: opacity 160ms ease-out;
+}
+
+.wake i { position: absolute; inset: 0; border: 1.5px solid oklch(1 0 0 / 64%); border-radius: 48% 52% 42% 58% / 42% 56% 44% 58%; box-shadow: 0 1px 1px oklch(0.08 0.04 285 / 22%), inset 0 1px 1px oklch(1 0 0 / 50%); opacity: 0; }
+.layer[data-active="true"] .wake i { animation: ripple 2.4s ease-out infinite; }
+.layer[data-active="true"] .wake i:nth-child(2) { animation-delay: -0.8s; }
+.layer[data-active="true"] .wake i:nth-child(3) { animation-delay: -1.6s; }
+
+@keyframes ripple { 0% { transform: scale(0.7); opacity: 0.65; } 100% { transform: scale(1.25); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .layer { display: none; }
+}

@@ -82,5 +82,5 @@ export const navData: NavItemModel[] = [
   { title: "Blog", href: "/blog" },
   { title: "Demo", href: "/demo" },
   { title: "Showcase", href: "/showcase" },
-  { title: "About", href: "/about" },
+  { title: "CV", href: "/about" },
 ];
