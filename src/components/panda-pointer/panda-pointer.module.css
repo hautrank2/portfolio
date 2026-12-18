@@ -1,0 +1,22 @@
+.render,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.render { animation: panda-float 7s ease-in-out infinite; }
+.image,
+.canvas { object-fit: contain; filter: drop-shadow(0 24px 28px oklch(0.06 0.04 285 / 35%)); }
+.canvas { opacity: 0; transition: opacity 180ms ease; }
+.render[data-rig-ready="true"] .image { opacity: 0; }
+.render[data-rig-ready="true"] .canvas { opacity: 1; }
+
+@keyframes panda-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-0.45rem); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .render { animation: none; }
+  .canvas { transition: none; }
+}

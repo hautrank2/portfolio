@@ -6,7 +6,7 @@ import type {
 } from "~/types";
 
 /** The period the dashboard covers — `?range=` in the URL. */
-export type DashboardRangeType = "month" | "30d" | "90d" | "year" | "all";
+export type DashboardRangeType = "week" | "month" | "quarter" | "year" | "all";
 
 export type LogtimeDashboardProps = {
   range: DashboardRangeType;

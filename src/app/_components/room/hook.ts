@@ -1,33 +1,55 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { chapters } from "./chapters";
+import { figureList } from "./collection";
 import type { createRoomScene } from "./scene";
 import type { RoomSpot } from "./type";
 
+const collectionIndex = chapters.findIndex(chapter => chapter.id === "collection");
+
 export const useRoom = () => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const tooltipRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<ReturnType<typeof createRoomScene> | null>(null);
   const chapterRef = useRef(0);
-  const popupTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inspectedRef = useRef<number | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [active, setActive] = useState(0);
-  const [selected, setSelected] = useState<RoomSpot | null>(null);
-  const [tvOn, setTvOn] = useState(true);
+  const [inspected, setInspected] = useState<number | null>(null);
+  const [lightsOn, setLightsOn] = useState(true);
+  const lightsRef = useRef(true);
+
+  const handleLights = useCallback((on: boolean) => { lightsRef.current = on; setLightsOn(on); }, []);
+  const toggleLights = useCallback(() => sceneRef.current?.setLights(!lightsRef.current), []);
 
   const goTo = useCallback((index: number) => {
     const next = Math.max(0, Math.min(chapters.length - 1, index));
     chapterRef.current = next;
-    setActive(next); setSelected(null);
+    setActive(next);
     sceneRef.current?.goTo(next);
-    if (popupTimer.current) clearTimeout(popupTimer.current);
-    const id = chapters[next].id;
-    if (id !== "overview") popupTimer.current = setTimeout(() => setSelected(id), window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 1650);
+  }, []);
+
+  const stepFigure = useCallback((step: number) => {
+    const current = inspectedRef.current;
+    if (current === null) return;
+    const total = figureList.length;
+    sceneRef.current?.inspect((current + step + total) % total);
+  }, []);
+  const closeInspect = useCallback(() => sceneRef.current?.closeInspect(), []);
+
+  const handleInspect = useCallback((index: number | null) => {
+    inspectedRef.current = index;
+    setInspected(index);
+    // A figure picked from another angle still belongs to the collection chapter.
+    if (index !== null && chapterRef.current !== collectionIndex) {
+      chapterRef.current = collectionIndex;
+      setActive(collectionIndex);
+    }
   }, []);
 
   const selectSpot = useCallback((spot: RoomSpot) => {
-    if (spot === "dog") { if (popupTimer.current) clearTimeout(popupTimer.current); setSelected("dog"); return; }
     const index = chapters.findIndex(chapter => chapter.id === spot);
-    if (index >= 0) goTo(index);
+    if (index >= 0 && index !== chapterRef.current) goTo(index);
   }, [goTo]);
 
   useEffect(() => {
@@ -37,24 +59,24 @@ export const useRoom = () => {
       try {
         sceneRef.current = create({
           container: containerRef.current,
-          onReady: () => setStatus("ready"), onError: () => setStatus("error"), onSelect: selectSpot,
-
+          tooltip: tooltipRef.current,
+          onReady: () => setStatus("ready"),
+          onError: () => setStatus("error"),
+          onSelect: selectSpot,
+          onInspect: handleInspect,
+          onLights: handleLights,
         });
         if (chapterRef.current > 0) sceneRef.current.goTo(chapterRef.current);
       } catch { setStatus("error"); }
     }).catch(() => setStatus("error"));
-    return () => { cancelled = true; if (popupTimer.current) clearTimeout(popupTimer.current); sceneRef.current?.dispose(); sceneRef.current = null; };
-  }, [selectSpot]);
+    return () => { cancelled = true; sceneRef.current?.dispose(); sceneRef.current = null; };
+  }, [selectSpot, handleInspect, handleLights]);
 
   useEffect(() => {
     let accumulated = 0; let lockedUntil = 0; let lastWheel = 0; let touchY = 0;
-    const scrollable = (target: EventTarget | null, delta: number) => {
-      const node = target instanceof Element ? target.closest<HTMLElement>(".room-popup-scroll") : null;
-      return node && (delta > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 2 : node.scrollTop > 2);
-    };
     const wheel = (event: WheelEvent) => {
       if (event.target instanceof Element && event.target.closest("header")) return;
-      if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX) || scrollable(event.target, event.deltaY)) return;
+      if (event.ctrlKey || Math.abs(event.deltaY) < Math.abs(event.deltaX)) return;
       event.preventDefault();
       const now = performance.now();
       if (now < lockedUntil) return;
@@ -62,13 +84,22 @@ export const useRoom = () => {
       lastWheel = now;
       accumulated += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1);
       if (Math.abs(accumulated) < 65) return;
-      const next = chapterRef.current + Math.sign(accumulated);
+      const direction = Math.sign(accumulated);
       accumulated = 0;
+      // Scrolling while a figure is out puts it back first, rather than leaving it mid-air.
+      if (inspectedRef.current !== null) { closeInspect(); lockedUntil = now + 1200; return; }
+      const next = chapterRef.current + direction;
       if (next < 0 || next >= chapters.length) return;
       goTo(next); lockedUntil = now + 1900;
     };
     const key = (event: KeyboardEvent) => {
       if (event.target instanceof Element && event.target.closest("header, input, textarea, select, [contenteditable=true]")) return;
+      if (event.key === "l" || event.key === "L") { toggleLights(); return; }
+      if (inspectedRef.current !== null) {
+        if (event.key === "Escape") { event.preventDefault(); closeInspect(); }
+        else if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); stepFigure(event.key === "ArrowLeft" ? -1 : 1); }
+        return;
+      }
       if (["ArrowDown", "ArrowRight", "PageDown", "ArrowUp", "ArrowLeft", "PageUp", "Home", "End"].includes(event.key)) {
         event.preventDefault();
         if (event.key === "Home") goTo(0);
@@ -78,7 +109,7 @@ export const useRoom = () => {
     };
     const start = (event: TouchEvent) => { touchY = event.touches[0]?.clientY ?? 0; };
     const end = (event: TouchEvent) => {
-      if (event.target instanceof Element && event.target.closest(".room-popup-scroll, button, a")) return;
+      if (inspectedRef.current !== null || (event.target instanceof Element && event.target.closest("button, a"))) return;
       const delta = touchY - (event.changedTouches[0]?.clientY ?? touchY);
       const next = chapterRef.current + Math.sign(delta);
       if (Math.abs(delta) > 65 && performance.now() > lockedUntil && next >= 0 && next < chapters.length) { goTo(next); lockedUntil = performance.now() + 1900; }
@@ -88,8 +119,7 @@ export const useRoom = () => {
     window.addEventListener("touchstart", start, { passive: true });
     window.addEventListener("touchend", end, { passive: true });
     return () => { window.removeEventListener("wheel", wheel); window.removeEventListener("keydown", key); window.removeEventListener("touchstart", start); window.removeEventListener("touchend", end); };
-  }, [goTo]);
+  }, [goTo, stepFigure, closeInspect, toggleLights]);
 
-  const toggleTv = () => { setTvOn(!tvOn); sceneRef.current?.toggleTv(!tvOn); };
-  return { containerRef, status, active, chapter: chapters[active], selected, setSelected, selectSpot, goTo, tvOn, toggleTv };
+  return { containerRef, tooltipRef, status, active, chapter: chapters[active], inspected, lightsOn, goTo, stepFigure, closeInspect, toggleLights };
 };

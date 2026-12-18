@@ -31,7 +31,7 @@ const ThemeToggle = ({ className }: ThemeToggleProps) => {
       title="Đổi giao diện sáng/tối"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       className={cn(
-        "surface relative size-9 rounded-full border border-border/60 text-foreground/70 hover:text-foreground",
+        "surface relative size-9 rounded-lg border border-border/70 text-signal hover:text-foreground",
         className
       )}
     >

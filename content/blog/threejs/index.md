@@ -2,6 +2,7 @@
 title: Three.js
 description: Note theo giáo trình 45 bài, từ dựng môi trường tới deploy. Mỗi bài một bài tập chạy được ngay.
 status: seed
+draft: true
 updated: 2026-08-23
 tags: [threejs, webgl, 3d, frontend]
 order:

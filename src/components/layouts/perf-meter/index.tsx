@@ -48,7 +48,7 @@ export const PerfMeter = () => {
         onClick={toggleCollapsed}
         aria-label="Show FPS and network meter"
         title="FPS & network"
-        className="fixed right-3 bottom-3 z-40 grid size-7 place-items-center rounded-full border border-border/60 bg-background/80 backdrop-blur print:hidden"
+        className="site-perf-meter fixed right-3 bottom-3 z-40 grid size-7 place-items-center rounded-full border border-border/60 bg-background/80 backdrop-blur print:hidden"
       >
         <span className={cn("size-2 rounded-full", levelDot[overall])} />
       </button>
@@ -64,7 +64,7 @@ export const PerfMeter = () => {
         : "online";
 
   return (
-    <div className="fixed right-3 bottom-3 z-40 flex items-center rounded-full border border-border/60 bg-background/80 font-mono text-[11px] shadow-sm backdrop-blur print:hidden">
+    <div className="site-perf-meter fixed right-3 bottom-3 z-40 flex items-center rounded-full border border-border/60 bg-background/80 font-mono text-[11px] shadow-sm backdrop-blur print:hidden">
       <Popover>
         <PopoverTrigger asChild>
           <button type="button" className="flex items-center gap-2 py-1.5 pr-2 pl-3" aria-label="FPS and network details">

@@ -4,7 +4,7 @@ import type { IconType } from "react-icons";
 import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import { CvContactActions } from "~/components/cv/cv-contact-actions";
 import { cvData } from "~/data/cv";
-import type { CvModel } from "~/types";
+import { cvStats } from "~/utils/cv";
 import { ResumeSidebar } from "./_components/resume-sidebar";
 import {
   ResumeAbout,
@@ -20,32 +20,8 @@ import {
 } from "./_components/resume-sections";
 
 export const metadata: Metadata = {
-  title: "about",
+  title: "CV",
   description: `${cvData.name} — ${cvData.title}. An interactive resume: experience, projects and the stack behind them.`,
-};
-
-const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-
-/**
- * Years since the earliest "Mon YYYY" in the experience entries (the internship
- * note counts), rounded down to the half year: 3.5 → "3.5+". Computed at build
- * time, so it ticks over on the next deploy rather than on its own.
- */
-const yearsOfExperience = (cv: CvModel) => {
-  const dates = cv.experiences
-    .flatMap(
-      (exp) => `${exp.period} ${exp.note}`.match(/[A-Z][a-z]{2} \d{4}/g) ?? []
-    )
-    .map((text) => {
-      const [month, year] = text.split(" ");
-      return new Date(Number(year), MONTHS.indexOf(month ?? ""), 1);
-    })
-    .filter((date) => !Number.isNaN(date.getTime()));
-  if (dates.length === 0) return null;
-
-  const start = Math.min(...dates.map((date) => date.getTime()));
-  const years = (Date.now() - start) / (365.25 * 24 * 60 * 60 * 1000);
-  return Math.floor(years * 2) / 2;
 };
 
 /** Icon for a CV link by its label; anything else gets a globe. */
@@ -56,15 +32,7 @@ const linkIcons: Record<string, IconType> = {
 
 export default function AboutPage() {
   const cv = cvData;
-  const years = yearsOfExperience(cv);
-  const technologies = new Set(
-    cv.skills.flatMap((group) => group.items.map((item) => item.trim()))
-  );
-  const stats: ResumeStats = [
-    ...(years ? [{ label: "Years building", value: `${years}+` }] : []),
-    { label: "Projects", value: String(cv.projects.length) },
-    { label: "Technologies", value: String(technologies.size) },
-  ];
+  const stats: ResumeStats = cvStats(cv);
 
   const contactActions = (
     <CvContactActions

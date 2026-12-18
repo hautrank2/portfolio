@@ -95,10 +95,10 @@ const SectionView = async ({ node, trail, standalone }: SectionViewProps) => {
   // `/blog` gets a deliberately flat hero — the cards are the page, so the
   // header only has to say where you are, not fill a viewport like PageHeader.
   const header = standalone ? (
-    <section className="relative overflow-hidden border-b border-border/60">
+    <section className="site-banner relative overflow-hidden border-b border-border/60">
       <div
         aria-hidden
-        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_left,black,transparent_75%)]"
+        className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top_right,black,transparent_85%)]"
       />
       <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-4 px-4 py-8 sm:flex-row sm:items-end sm:justify-between sm:px-8 lg:px-16 lg:py-10">
         <div>

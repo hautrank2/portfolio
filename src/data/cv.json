@@ -125,7 +125,7 @@
       ]
     },
     {
-      "name": "Smart City",
+      "name": "Smart Industrial Park",
       "kind": "Work project",
       "period": "Mar 2023 - Present",
       "role": "Frontend, UI/UX",
@@ -149,6 +149,20 @@
         "Designed and implemented the frontend for a data lake management system that visualizes and manages large-scale structured and unstructured data: data catalog, schema inspection and pipeline status monitoring.",
         "Built many form-heavy screens in Angular with consistent validation and error handling.",
         "Created a set of reusable Angular components on top of Angular Material and Tailwind CSS, most notably a shared data table (sorting, filtering, pagination) reused across the whole app."
+      ]
+    },
+    {
+      "name": "MES POD Smart Factory",
+      "kind": "Company project",
+      "period": "Nov 2026 - Present",
+      "role": "Cross-layer contribution · data modeling, architecture, frontend and backend",
+      "stack": ["Next.js 16", "React 19", "TypeScript", "Three.js", "ASP.NET Core 10", "PostgreSQL", "Redis"],
+      "highlights": [
+        "Contributed across MES product modeling, application architecture, frontend experiences and backend foundations for a print-on-demand apparel factory system.",
+        "Drafted a relational ERD for production orders, production units, routing and BOM versions, work tasks, stations, equipment, QC, materials, packaging, handover, audit and integration records.",
+        "Built a Three.js factory view that receives live AMR positions from an external simulator through a server-sent events stream proxied by Next.js.",
+        "Contributed to a modular Next.js frontend and a layered ASP.NET Core API foundation with PostgreSQL/Entity Framework Core, Redis connectivity and JWT configuration.",
+        "Order Platform and UCS integrations remain planned; the ERD and architecture diagrams describe a broader target system than the currently implemented database and backend workflows."
       ]
     }
   ]

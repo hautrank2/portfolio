@@ -22,15 +22,15 @@ function Header() {
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-30 h-16 print:hidden",
-        "flex items-center justify-between gap-4 px-4 sm:px-8 lg:px-16",
-        "border-b transition-colors duration-500",
+        "flex items-center justify-between gap-3 px-4 sm:px-8 lg:px-16",
+        "border-b border-border/70 transition-colors duration-300",
         scrolled
-          ? "border-border/60 bg-background/80 backdrop-blur-md"
-          : "border-transparent bg-transparent"
+          ? "bg-background/85 backdrop-blur-lg"
+          : "bg-background"
       )}
     >
       <Link href="/" className="group flex items-center gap-3">
-        <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary text-sm font-bold tracking-tight text-primary-foreground transition-transform group-hover:-rotate-6">
+        <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-primary/35 bg-primary/10 font-mono text-xs font-bold text-signal transition-colors group-hover:bg-primary/20">
           HT
         </span>
         <span className="hidden leading-tight sm:block">
