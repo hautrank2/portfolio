@@ -166,7 +166,7 @@ export default function Home() {
             <div className={styles.profile}>
               <div className={styles.avatar}>
                 {/* A half-body portrait: the CSS crops it to head and shoulders. */}
-                <Image src="/img/root-test/hau-hero-v3.png" alt={cv.name} width={1024} height={1536} sizes="320px" />
+                <Image src="/img/root-test/hau-hero-v2.png" alt={cv.name} width={1024} height={1536} sizes="320px" />
               </div>
               <div className={styles.profileText}>
                 <p className={styles.profileName}>{cv.name}</p>
