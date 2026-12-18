@@ -30,6 +30,7 @@ const emptyItems: { [K in CvListKey]: CvListItem<K> } = {
     role: "",
     stack: [],
     highlights: [],
+    url: "",
   },
 };
 

@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { profileData } from "~/data/site";
 import { cn } from "~/lib/utils";
+import { isThemeSwitchable } from "~/utils/theme";
 import Nav from "./nav";
 import { ThemeToggle } from "./theme-toggle";
 
 function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -42,10 +45,11 @@ function Header() {
       </Link>
 
       {/* `min-w-0` lets the nav shrink and scroll instead of pushing the theme
-          toggle off a phone screen. */}
+          toggle off a phone screen. The site is dark only for now, so the
+          toggle shows only where `isThemeSwitchable` allows it (`/cv`). */}
       <div className="flex min-w-0 items-center gap-2">
         <Nav />
-        <ThemeToggle />
+        {isThemeSwitchable(pathname) && <ThemeToggle />}
       </div>
     </header>
   );

@@ -16,7 +16,7 @@ import { getPosts, getTracks } from "~/utils/blog";
 // Blog links must be absolute: the chatbot answers on other pages and sites.
 const SITE_URL = (
   cvData.links.find((link) => link.label.toLowerCase() === "portfolio")?.url ??
-  "https://portfolio-hautrank2.vercel.app"
+  "https://portfolio.hautrank2.site"
 ).replace(/\/$/, "");
 
 const bullets = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
@@ -68,6 +68,7 @@ export const buildAgentProfile = (): string => {
     `## Project: ${project.name} (${project.kind}, ${project.period})`,
     `- Role: ${project.role}`,
     `- Stack: ${project.stack.join(", ")}`,
+    ...(project.url ? [`- Website: ${project.url}`] : []),
     bullets(project.highlights),
     "",
   ]);

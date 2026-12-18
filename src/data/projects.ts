@@ -52,23 +52,28 @@ export const projectData: ProjectModel[] = [
   {
     slug: "ops-desk-client",
     title: "OpsDesk",
-    desc: "This is software for managing assets and tickets",
+    desc: "Software for managing assets and tickets, with a web app, an API, a mobile app and a Claude chatbot that finds and edits tickets.",
     featured: true,
     learning: true,
     start: "2026-02",
-    end: "2026-08",
+    end: "2026-10",
     imgUrl: "/img/ops-desk-page.png",
     technologies: [technologyData.next, technologyData.nest],
     links: [
       {
-        title: "GitFe",
+        title: "Web",
         kind: "github",
         url: "https://github.com/hautrank2/ops-desk-client",
       },
       {
-        title: "GitBe",
+        title: "Server",
         kind: "github",
         url: "https://github.com/hautrank2-dev/ops-desk-server",
+      },
+      {
+        title: "Mobile",
+        kind: "github",
+        url: "https://github.com/hautrank2/ops-desk-mobile-app",
       },
     ],
   },

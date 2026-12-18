@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Bot, Code2, Globe2, Layers3 } from "lucide-react";
+import { ArrowUpRight, Bot, Building2, Code2, Globe2, Layers3 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Github } from "~/components/icons/github";
 import { CardMotion } from "~/components/card-motion";
@@ -7,7 +8,9 @@ import { CvContactActions } from "~/components/cv/cv-contact-actions";
 import { PandaPointer } from "~/components/panda-pointer";
 import { HeroLiquid } from "~/components/panda-pointer/hero-liquid";
 import { cvData } from "~/data/cv";
+import { experienceData } from "~/data/experiences";
 import { projectData } from "~/data/projects";
+import { ExperienceShowcase } from "./_components/experience-showcase";
 import { SkillGlobe } from "./_components/skill-globe";
 import { ResumeSidebar } from "./about/_components/resume-sidebar";
 import { TechIcon } from "./about/_components/tech-icon";
@@ -15,13 +18,12 @@ import {
   ResumeCertifications,
   ResumeContact,
   ResumeEducation,
-  ResumeExperience,
   ResumeSection,
 } from "./about/_components/resume-sections";
 import styles from "./home-glass.module.css";
 
 export const metadata: Metadata = {
-  title: "Hau Tran · Web Developer",
+  title: "Hau Tran · Full-stack Developer & AI Builder",
   description: `${cvData.name} — ${cvData.title}. CV, experience, skills and selected projects.`,
 };
 
@@ -31,7 +33,7 @@ type AiProject = {
   eyebrow: string;
   description: string;
   website: string;
-  github: string;
+  github?: string;
   featured?: boolean;
 };
 
@@ -45,6 +47,14 @@ const aiProjects: AiProject[] = [
     website: "https://panda-studio.hautrank2.site/",
     github: "https://github.com/hautrank2/agent-lab",
     featured: true,
+  },
+  {
+    id: "history-atlas",
+    title: "History Atlas",
+    eyebrow: "Vibe coding with Codex · Live",
+    description:
+      "A Vietnamese history site about Vietnam, England and China: periods, battles and 300+ historical figures. Built with Codex to test how well AI can make a UI with a clear style.",
+    website: "https://studying-history.vercel.app/",
   },
   {
     id: "football-team",
@@ -77,13 +87,19 @@ export default function Home() {
   const cv = cvData;
   const contactActions = <CvContactActions name={cv.name} phone={cv.phone} email={cv.email} />;
   const legacyProjects = projectData.filter((project) => ["weather-forecast", "kevin-fans", "ops-desk-client"].includes(project.slug));
-  const workProjects = cv.projects.map((project) => ({
+  // Personal projects in the CV have their own cards below; this list is the company work.
+  const workProjects = cv.projects.filter((project) => project.kind !== "Personal project").map((project) => ({
     ...project,
     id: project.name === "Video Management System (VMS)" ? "video-management-system" : project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
   }));
   const skillGroups = cv.skills
     .map((group) => ({ label: group.label, items: group.items.map((item) => item.trim()).filter(Boolean) }))
     .filter((group) => group.items.length);
+  // Team photos and the company site live in the older experience data, keyed by the short company name ("VNTT").
+  const experiences = cv.experiences.map((experience) => {
+    const extra = experienceData.find((item) => experience.company.startsWith(item.company));
+    return { ...experience, href: extra?.href, photos: extra?.photos ?? [] };
+  });
   const sections = [
     { id: "education", label: "Education", content: <ResumeEducation cv={cv} /> },
     ...(cv.certifications.length ? [{ id: "certifications", label: "Certificates", content: <ResumeCertifications cv={cv} /> }] : []),
@@ -103,7 +119,7 @@ export default function Home() {
         })))}
       />
     ) },
-    { id: "experience", label: "Experience", content: <ResumeExperience cv={cv} /> },
+    { id: "experience", label: "Experience", content: <ExperienceShowcase experiences={experiences} /> },
     { id: "projects", label: "Projects", content: (
       <div className={styles.projects}>
         <div className={styles.projectGroup}>
@@ -111,7 +127,12 @@ export default function Home() {
           <div className={styles.projectGrid}>
             {workProjects.map((project) => <article data-card className={`${styles.projectCard} ${styles.workCard}`} key={project.id}>
               <div className={styles.projectIcon}><Layers3 size={19} /></div>
-              <p className={styles.projectEyebrow}>{project.kind} · {project.period}</p><h3>{project.name}</h3><p className={styles.projectDescription}>{project.highlights[0]}</p>
+              <p className={styles.projectEyebrow}>{project.kind} · {project.period}</p><h3>{project.name}</h3>
+              <p className={styles.projectRole}><Building2 size={14} aria-hidden /> {project.role}</p>
+              <p className={styles.projectDescription}>{project.highlights[0]}</p>
+              <ul className={styles.projectStack} aria-label="Technologies">
+                {project.stack.map((tech) => <li key={tech}><TechIcon name={tech} size={14} />{tech}</li>)}
+              </ul>
               <div className={styles.projectLinks}><Link href={`/project/${project.id}`}>View project <ArrowUpRight size={15} /></Link></div>
             </article>)}
           </div>
@@ -126,7 +147,7 @@ export default function Home() {
             {legacyProjects.map((project) => <article data-card className={styles.projectCard} key={project.slug}>
               <div className={styles.projectIcon}><Code2 size={19} /></div>
               <p className={styles.projectEyebrow}>Independent project</p><h3>{project.title}</h3><p className={styles.projectDescription}>{project.desc}</p>
-              <div className={styles.projectLinks}>{project.links.filter((link) => link.kind !== "api").map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.kind === "github" ? "Source" : "Live"}{link.kind === "github" ? <Github size={15} /> : <Globe2 size={15} />}</a>)}</div>
+              <div className={styles.projectLinks}>{project.links.filter((link) => link.kind !== "api").map((link) => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.kind === "github" ? (project.links.filter((item) => item.kind === "github").length > 1 ? link.title : "Source") : "Live"}{link.kind === "github" ? <Github size={15} /> : <Globe2 size={15} />}</a>)}</div>
             </article>)}
           </div>
         </div>
@@ -141,7 +162,18 @@ export default function Home() {
       <div className="grid w-full grid-cols-[minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)]">
         <ResumeSidebar
           items={sections.map(({ id, label }) => ({ id, label }))}
-          header={null}
+          header={
+            <div className={styles.profile}>
+              <div className={styles.avatar}>
+                {/* A half-body portrait: the CSS crops it to head and shoulders. */}
+                <Image src="/img/root-test/hau-hero-v3.png" alt={cv.name} width={1024} height={1536} sizes="320px" />
+              </div>
+              <div className={styles.profileText}>
+                <p className={styles.profileName}>{cv.name}</p>
+                <p className={styles.profileTitle}>{cv.title}</p>
+              </div>
+            </div>
+          }
           footer={<a className={styles.download} href="/cv">View printable CV <ArrowUpRight size={15} /></a>}
         />
         <main className={styles.content} data-card-scope>
@@ -149,7 +181,7 @@ export default function Home() {
           <div className={styles.intro} data-panda-hero>
             <HeroLiquid />
             <div className={styles.heroCopy}>
-              <p className={styles.kicker}><span /> WEB DEVELOPER <i /> HO CHI MINH CITY</p>
+              <p className={styles.kicker}><span /> FULL-STACK DEVELOPER <i /> UI/UX DESIGNER <i /> AI BUILDER</p>
               <h1>I build useful products <em>from idea to interface.</em></h1>
               <p className={styles.heroLede}>{cv.objective[0]}</p>
               <div className={styles.introLinks}><Link href="#projects">Explore projects <ArrowUpRight size={16} /></Link><a href="/cv">Printable CV <ArrowUpRight size={16} /></a></div>

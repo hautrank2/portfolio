@@ -78,6 +78,7 @@ export const normalizeCv = (value: unknown): CvModel | null => {
       role: str(item.role),
       stack: strList(item.stack),
       highlights: strList(item.highlights),
+      url: str(item.url),
     })),
   };
 };

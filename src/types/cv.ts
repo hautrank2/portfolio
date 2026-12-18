@@ -52,6 +52,8 @@ export type CvProjectModel = {
   role: string;
   stack: string[];
   highlights: string[];
+  /** The live site, for anyone who wants to try it. Empty hides the link. */
+  url: string;
 };
 
 export type CvModel = {

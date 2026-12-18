@@ -1,0 +1,193 @@
+/* Reads the glass palette (--glass-ink, --glass-muted, --glass-line) from the home page's `.page`. */
+
+.list { display: grid; gap: 1.5rem; }
+
+.job {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--glass-line);
+  border-radius: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background:
+    radial-gradient(ellipse at 92% 0%, oklch(0.75 0.16 295 / 20%), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, oklch(0.7 0.12 230 / 12%), transparent 55%),
+    linear-gradient(150deg, oklch(1 0 0 / 8%), oklch(0.66 0.15 295 / 6%) 65%, oklch(1 0 0 / 2%));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 18%), 0 24px 54px -34px oklch(0.03 0.02 285 / 80%);
+}
+
+/* ── Header: mark, period, company, role, internship note ─────────────── */
+
+.head { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 1.1rem; }
+
+.mark {
+  display: grid;
+  flex: none;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  border: 1px solid oklch(1 0 0 / 18%);
+  border-radius: 1.1rem;
+  background: linear-gradient(140deg, oklch(0.62 0.18 295), oklch(0.55 0.14 245));
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 30%), 0 14px 30px -16px oklch(0.62 0.18 295 / 80%);
+  color: oklch(0.99 0 0);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.headText { flex: 1 1 12rem; min-width: 0; }
+
+.period {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: oklch(0.8 0.12 290);
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.live { position: relative; width: 0.5rem; height: 0.5rem; border-radius: 999px; background: oklch(0.8 0.17 155); }
+.live::after { position: absolute; inset: 0; border-radius: inherit; background: inherit; content: ""; animation: live-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+.headText h3 { margin-top: 0.35rem; color: var(--glass-ink); font-size: clamp(1.3rem, 2.4vw, 1.65rem); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; }
+.companyLink { display: inline-flex; align-items: center; gap: 0.2rem; color: inherit; text-decoration: underline; text-decoration-color: oklch(0.8 0.13 295 / 45%); text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: color 160ms ease, text-decoration-color 160ms ease; }
+.companyLink > svg { color: oklch(0.8 0.13 295); transition: transform 200ms ease; }
+.companyLink:hover { color: oklch(0.88 0.1 295); text-decoration-color: oklch(0.8 0.13 295); }
+.companyLink:hover > svg { transform: translate(2px, -2px); }
+.headText h3 > span { color: var(--glass-muted); font-size: 0.62em; font-weight: 600; letter-spacing: 0; }
+.role { margin-top: 0.3rem; color: oklch(0.82 0.13 295); font-size: 1rem; font-weight: 650; }
+
+.note {
+  align-self: flex-start;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  background: oklch(1 0 0 / 6%);
+  color: var(--glass-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ── Highlights ────────────────────────────────────────────────────────── */
+
+.highlights { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1.6rem; }
+.highlights > li { display: flex; }
+
+.highlight {
+  display: flex;
+  flex: 1;
+  gap: 0.85rem;
+  border: 1px solid var(--glass-line);
+  border-radius: 1.2rem;
+  padding: 1rem 1.05rem;
+  background: oklch(0.16 0.04 285 / 38%);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.highlight:hover { border-color: oklch(0.8 0.13 295 / 40%); background: oklch(0.3 0.08 290 / 32%); }
+.highlight p { color: oklch(0.86 0.02 285); font-size: 0.92rem; line-height: 1.6; }
+.highlightIndex { flex: none; padding-top: 0.15rem; color: oklch(0.78 0.14 295); font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.75rem; font-weight: 700; }
+
+/* ── Moments: the team photos, inside the same card ────────────────────── */
+
+.moments { margin-top: 1.75rem; border-top: 1px dashed oklch(1 0 0 / 14%); padding-top: 1.4rem; }
+
+.momentsLabel { display: flex; align-items: center; gap: 0.5rem; color: var(--glass-ink); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.momentsLabel > svg { color: oklch(0.8 0.13 295); }
+.momentsLabel > span { margin-left: auto; color: var(--glass-muted); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: none; }
+
+/* Polaroids pinned to the card: paper frames in a fixed ivory, so the dark ink reads in either theme. */
+.board {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.6rem 0;
+  margin-top: 1.4rem;
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+.polaroid {
+  --tilt: -3deg;
+  --drop: 0rem;
+  position: relative;
+  isolation: isolate;
+  width: clamp(12rem, 23%, 14.5rem);
+  margin-inline: -0.35rem;
+  transform: translateY(var(--drop)) rotate(var(--tilt));
+  transition: transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+/* The photo paper. Sheets in a pile reuse it, so every layer looks like the same print. */
+.paper, .sheet {
+  border-radius: 0.3rem;
+  padding: 0.6rem 0.6rem 0;
+  background: linear-gradient(170deg, oklch(0.98 0.012 85), oklch(0.93 0.018 80));
+  box-shadow: 0 1px 0 oklch(1 0 0 / 70%) inset, 0 18px 30px -16px oklch(0.03 0.02 285 / 90%), 0 4px 10px -4px oklch(0.03 0.02 285 / 60%);
+  transition: box-shadow 300ms ease, transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.paper { position: relative; z-index: 1; }
+
+/* A pile: the other shots sit behind the cover, only their edges showing. */
+.sheet { position: absolute; z-index: 0; inset: 0; overflow: hidden; }
+.sheet:nth-of-type(2) { transform: translate(0.55rem, 0.3rem) rotate(5deg); }
+.sheet:nth-of-type(3) { transform: translate(-0.5rem, 0.45rem) rotate(-6deg); }
+.sheet:nth-of-type(4) { transform: translate(0.2rem, -0.4rem) rotate(2.5deg); }
+.sheet:nth-of-type(n + 5) { transform: rotate(-3deg); }
+/* Fanned out a little on hover, so the pile reads as more than one photo. */
+.polaroid[data-stack]:hover .sheet:nth-of-type(2) { transform: translate(1.6rem, 0.3rem) rotate(9deg); }
+.polaroid[data-stack]:hover .sheet:nth-of-type(3) { transform: translate(-1.5rem, 0.5rem) rotate(-10deg); }
+.polaroid[data-stack]:hover .sheet:nth-of-type(4) { transform: translate(0.4rem, -1.1rem) rotate(4deg); }
+
+.stackCount { margin-left: 0.5rem; border-radius: 999px; padding: 0.05rem 0.4rem; background: oklch(0.5 0.12 295 / 14%); color: oklch(0.45 0.13 295); }
+
+.polaroid:nth-child(7n + 2) { --tilt: 2.5deg; --drop: 0.9rem; }
+.polaroid:nth-child(7n + 3) { --tilt: -1.5deg; --drop: -0.3rem; }
+.polaroid:nth-child(7n + 4) { --tilt: 3.5deg; --drop: 0.5rem; }
+.polaroid:nth-child(7n + 5) { --tilt: -2.5deg; --drop: 0.7rem; }
+.polaroid:nth-child(7n + 6) { --tilt: 1.5deg; --drop: -0.2rem; }
+.polaroid:nth-child(7n + 7) { --tilt: -4deg; --drop: 0.4rem; }
+
+/* A strip of tape holding it to the card. */
+.polaroid::before {
+  position: absolute;
+  z-index: 2;
+  top: -0.7rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 1.4rem;
+  background: oklch(0.86 0.06 295 / 55%);
+  box-shadow: 0 1px 3px oklch(0.03 0.02 285 / 30%);
+  content: "";
+  transform: translateX(-50%) rotate(calc(var(--tilt) * -1.5));
+  backdrop-filter: blur(2px);
+}
+
+.polaroid:hover, .polaroid:focus-within { z-index: 3; transform: translateY(-0.6rem) rotate(0deg) scale(1.08); }
+.polaroid:hover .paper, .polaroid:focus-within .paper { box-shadow: 0 1px 0 oklch(1 0 0 / 70%) inset, 0 34px 50px -20px oklch(0.55 0.17 295 / 70%), 0 6px 14px -6px oklch(0.03 0.02 285 / 60%); }
+
+.polaroidPhoto { aspect-ratio: 1; overflow: hidden; border-radius: 0.15rem; background: oklch(0.2 0.02 285); }
+/* Group shots: the people stand in the lower half of the frame. */
+.photoImage { object-fit: cover; object-position: 50% 65%; transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.paper:hover .photoImage { transform: scale(1.06); }
+
+.paper figcaption { display: grid; gap: 0.1rem; min-height: 3.6rem; padding: 0.6rem 0.2rem 0.75rem; }
+.photoTitle { color: oklch(0.25 0.03 285); font-size: 0.86rem; font-weight: 700; line-height: 1.3; }
+.photoDate { color: oklch(0.5 0.09 295); font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+@media (max-width: 700px) {
+  .highlights { grid-template-columns: minmax(0, 1fr); }
+  .note { white-space: normal; }
+  /* One swipeable strip instead of a wrapped board. */
+  .board { flex-wrap: nowrap; justify-content: flex-start; gap: 1rem; overflow-x: auto; margin-inline: -0.5rem; padding: 1.2rem 1rem 1.6rem; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .polaroid { flex: none; width: 72%; margin-inline: 0; scroll-snap-align: center; }
+}
+
+@keyframes live-ping { 75%, 100% { opacity: 0; transform: scale(2.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .live::after { animation: none; }
+  .polaroid, .paper, .sheet, .photoImage { transition: none; }
+  .paper:hover .photoImage { transform: none; }
+}

@@ -27,10 +27,10 @@ export const experienceData: ExperienceModel[] = [
           "https://res.cloudinary.com/dhl9sisnc/image/upload/v1753500793/my-self/bcm/teambuilding2025_ysqkrn.jpg",
       },
       {
-        title: "Team building - Mui Ne - 2026",
+        title: "Team building in Mui Ne",
         description: "June 2026",
-        imageUrl:
-          "https://res.cloudinary.com/dhl9sisnc/image/upload/v1787535449/my-self/bcm/vntt_muine_2026.jpg",
+        imageUrl: "/vntt/mui-ne-2026-1.jpg",
+        stack: ["/vntt/mui-ne-2026-2.jpg", "/vntt/mui-ne-2026-3.jpg", "/vntt/mui-ne-2026-4.jpg"],
       },
     ],
   },
