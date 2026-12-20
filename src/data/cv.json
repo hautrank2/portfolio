@@ -1,7 +1,7 @@
 {
   "name": "Tran Trung Hau",
   "title": "Full-stack Developer | UI/UX Designer | AI Builder",
-  "avatar": "/img/avt.jpg",
+  "avatar": "/img/root-test/hau-hero-v2.png",
   "phone": "+84 357 647 771",
   "birthday": "Sep 06, 2002",
   "email": "hautrantrung.02@gmail.com",
@@ -145,7 +145,7 @@
       "kind": "Company project",
       "period": "Nov 2026 - Present",
       "role": "Full-stack · data model, architecture, frontend and backend",
-      "stack": ["Next.js 16", "React 19", "TypeScript", "Three.js", "ASP.NET Core 10", "PostgreSQL", "Redis"],
+      "stack": ["Next.js 16", "React 19", "TypeScript", "Three.js", ".NET", "PostgreSQL", "Redis"],
       "highlights": [
         "Worked on many parts of a factory system for print-on-demand clothing: the product model, the app architecture, the frontend and the backend.",
         "Drew the database design (ERD) for production orders, production units, routing and BOM versions, work tasks, stations, equipment, QC, materials, packaging, handover, audit and integration records.",
@@ -155,17 +155,18 @@
       ]
     },
     {
-      "name": "Smart Industrial Park",
+      "name": "Smart City",
       "kind": "Work project",
       "period": "Mar 2023 - Present",
-      "role": "Frontend, UI/UX",
-      "stack": ["React", "Ant Design"],
+      "role": "Frontend, UI/UX, Backend",
+      "stack": ["React", "Ant Design", ".NET", "RabbitMQ"],
       "highlights": [
         "Designed the web theme and chose the UI libraries. Later projects used them as the standard.",
         "Built a platform of several web apps for environment, security and energy, used in buildings, factories, warehouses and industrial parks.",
         "Cleaned up an old frontend codebase from another department. Replaced a 10,000+ line SCSS file that overrode Ant Design class by class (colors, sizes, spacing) with theme tokens in Ant Design's ConfigProvider, and showed the team how to use it.",
         "Reorganized the project into clear pages, apis and utils folders, and added a hooks folder for shared logic.",
         "Moved data that staff used to collect by hand into the cloud, with real-time dashboards. Now operators can watch very large areas (Bau Bang, My Phuoc and Thoi Hoa industrial parks, and the Binh Duong Industrial–Service–Urban Complex) with fewer people on site.",
+        "Built .NET backend services: device management CRUD APIs, RabbitMQ consumers ingesting data from the IoT team into the database, and APIs for other backend services to call.",
         "Worked with the BA and PO teams on the UI/UX design."
       ]
     },
@@ -185,7 +186,7 @@
     {
       "name": "Data Lake",
       "kind": "Work project",
-      "period": "Sep 2024 - Present",
+      "period": "Sep 2024 - Aug 2025",
       "role": "Frontend, UI/UX",
       "stack": ["Angular", "Angular Material", "Tailwind CSS"],
       "highlights": [

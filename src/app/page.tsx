@@ -164,9 +164,16 @@ export default function Home() {
           items={sections.map(({ id, label }) => ({ id, label }))}
           header={
             <div className={styles.profile}>
-              <div className={styles.avatar}>
-                {/* A half-body portrait: the CSS crops it to head and shoulders. */}
-                <Image src="/img/root-test/hau-hero-v2.png" alt={cv.name} width={1024} height={1536} sizes="320px" />
+              <div className={styles.liquid}>
+                <span className={styles.liquidDropA} aria-hidden="true" />
+                <span className={styles.liquidDropB} aria-hidden="true" />
+                <div className={styles.liquidShell}>
+                  <div className={styles.avatar}>
+                    {/* A half-body portrait: the CSS crops it to head and shoulders inside the liquid drop. */}
+                    <Image src="/img/root-test/hau-hero-v2.png" alt={cv.name} width={1024} height={1536} sizes="260px" />
+                  </div>
+                  <span className={styles.liquidSheen} aria-hidden="true" />
+                </div>
               </div>
               <div className={styles.profileText}>
                 <p className={styles.profileName}>{cv.name}</p>

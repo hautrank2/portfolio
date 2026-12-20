@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowLeft, ArrowUpRight, Bot, Building2, Code2, Globe2, Layers3, Workflow } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Building2, Globe2, Layers3, Workflow } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CardMotion } from "~/components/card-motion";
@@ -12,13 +12,13 @@ import styles from "./project-detail.module.css";
 
 const workIds: Record<string, string> = {
   "Video Management System (VMS)": "video-management-system",
-  "Smart Industrial Park": "smart-industrial-park",
+  "Smart City": "smart-city",
   "ORION Factory Management": "orion-factory-management",
   "Data Lake": "data-lake",
   "MES POD Smart Factory": "mes-pod-smart-factory",
 };
 
-type WorkId = "video-management-system" | "smart-industrial-park" | "orion-factory-management" | "data-lake" | "mes-pod-smart-factory";
+type WorkId = "video-management-system" | "smart-city" | "orion-factory-management" | "data-lake" | "mes-pod-smart-factory";
 type DetailSection = { title: string; description?: string; items: string[]; kicker?: string };
 type CaseStudyContent = {
   category: string;
@@ -54,13 +54,17 @@ const caseStudies: Record<WorkId, CaseStudyContent> = {
       { title: "Backend and event visibility", description: "I worked across the frontend and FastAPI services that support the monitoring experience.", items: ["Built an API server for cameras, users, gateways and high-volume event ingestion.", "Refactored the backend into controller, service and repository layers, reducing redundant processing and algorithmic work.", "Added per-stream FPS, bitrate, latency, buffer and dropped-frame stats; aligned AI rule overlays to the actual video frame."] },
     ],
   },
-  "smart-industrial-park": {
-    category: "INDUSTRIAL OPERATIONS · COMPANY PROJECT",
+  "smart-city": {
+    category: "SMART CITY · COMPANY PROJECT",
     summary: "A multi-application operations platform that helps industrial park teams monitor energy, environment, water, security and land-use activity.",
     context: "Manual field data collection made it difficult to get a timely view across buildings, factories, warehouses and large industrial areas. The platform centralizes measurements and presents them through shared dashboards and maps.",
-    image: "/projects/smart-industrial-park-preview.webp",
-    imageAlt: "Sanitized Smart Industrial Park map interface with parcel details and metrics obscured",
-    imageCaption: "Smart Industrial Park map · parcel details and operational figures sanitized",
+    image: "/projects/smart-city-1.png",
+    imageAlt: "Smart City Overview dashboard showing Tan Phuoc Ward satellite map with security, environment, energy panels and event list",
+    imageCaption: "Smart City Overview · security, environment, energy and live events",
+    gallery: [
+      { src: "/projects/smart-city-2.png", alt: "Smart City Resources & Environment dashboard with vector map, weather, hydro-meteorological stations, greenery and tree metrics", caption: "Resources & Environment dashboard" },
+      { src: "/projects/smart-city-3.png", alt: "Smart City Energy & Lighting dashboard with satellite map, power consumption charts, lighting totals and electrical cabinet status", caption: "Energy & Lighting dashboard" },
+    ],
     metrics: [
       { value: "10k+", label: "lines of one-off SCSS overrides replaced" },
       { value: "3", label: "industrial park areas described in the CV" },
@@ -68,6 +72,7 @@ const caseStudies: Record<WorkId, CaseStudyContent> = {
     ],
     sections: [
       { title: "A shared operational picture", description: "I built frontend experiences for teams overseeing industrial sites and contributed to the product scope from an early stage.", items: ["Centralized manually collected data into cloud dashboards with real-time monitoring.", "Designed views for environment, security and energy operations across buildings, factories and warehouses.", "Worked with product owners, business analysts and AI, data and automation teams to shape needs into usable features."] },
+      { title: "Backend services and IoT data ingestion", description: "I also built .NET backend services to manage devices and ingest telemetry from the IoT team.", items: ["Built CRUD APIs in .NET for device management.", "Consumed data from RabbitMQ sent by the IoT team and persisted it to the database.", "Exposed APIs for other backend services to call."] },
       { title: "A theme the team could extend", description: "I helped replace brittle visual overrides with a more maintainable UI foundation.", items: ["Designed the web theme and selected the UI libraries reused by later products.", "Replaced a 10,000+ line SCSS file of per-class Ant Design overrides with ConfigProvider theme tokens.", "Reorganized the codebase into clear pages, API and utility modules, with shared hooks."] },
     ],
   },
@@ -87,9 +92,6 @@ const caseStudies: Record<WorkId, CaseStudyContent> = {
     category: "DATA PLATFORM · COMPANY PROJECT",
     summary: "An Angular data management interface for exploring structured and unstructured data, inspecting schemas and tracking pipeline status.",
     context: "Data teams need to inspect large, varied datasets without losing their place between catalogs, schema details and pipeline activity. I focused on clear, consistent workflows for data-heavy screens.",
-    image: "/projects/data-lake-preview.webp",
-      imageAlt: "Sanitized Data Lake administration table with sample group labels and private update details removed",
-      imageCaption: "Data Lake administration screen · real row values replaced with sample labels",
     sections: [
       { title: "Make dense data easier to work with", description: "I designed and implemented frontend workflows across catalog, schema and pipeline views.", items: ["Built form-heavy Angular screens with consistent validation and error handling.", "Created reusable Angular Material components styled with Tailwind CSS.", "Built a shared data table with sorting, filtering and pagination for reuse across the app."] },
     ],
@@ -160,14 +162,32 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 function CaseVisual({ content, title }: { content: CaseStudyContent; title: string }) {
   if (content.image) {
+    const stack = (content.gallery ?? []).filter((item) => item.src !== content.image);
+    const total = stack.length + 1;
+
     return (
-      <figure className={styles.visual}>
-        <PreviewImage src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} className={styles.previewFill}>
-          <Image src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className={styles.coverImage} />
-          <span className={styles.imageShade} aria-hidden="true" />
-        </PreviewImage>
-        {content.imageCaption && <figcaption>{content.imageCaption}</figcaption>}
-      </figure>
+      <div className={styles.visualStack} data-stack={stack.length > 0 || undefined}>
+        <figure className={styles.visual}>
+          <PreviewImage src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} className={styles.previewFill}>
+            <Image src={content.image} alt={content.imageAlt ?? `${title} project screenshot`} fill priority sizes="(min-width: 1024px) 48vw, 100vw" className={styles.coverImage} />
+            <span className={styles.imageShade} aria-hidden="true" />
+          </PreviewImage>
+          {(content.imageCaption || stack.length > 0) && (
+            <figcaption>
+              <span>{content.imageCaption}</span>
+              {stack.length > 0 && <span className={styles.stackCount}>{total} photos</span>}
+            </figcaption>
+          )}
+        </figure>
+        {stack.map((item) => (
+          <div key={item.src} className={styles.visualSheet}>
+            <PreviewImage src={item.src} alt={item.alt} className={styles.previewFill}>
+              <Image src={item.src} alt={item.alt} fill sizes="(min-width: 1024px) 48vw, 100vw" className={styles.coverImage} />
+              <span className={styles.imageShade} aria-hidden="true" />
+            </PreviewImage>
+          </div>
+        ))}
+      </div>
     );
   }
   if (content.architecture) {
@@ -185,13 +205,7 @@ function CaseVisual({ content, title }: { content: CaseStudyContent; title: stri
       </div>
     );
   }
-  return (
-    <div className={`${styles.visual} ${styles.agentVisual}`}>
-      <div className={styles.agentOrb}><Bot size={50} strokeWidth={1.2} /></div>
-      <span className={styles.agentNode}>GOAL</span><span className={styles.agentNode}>TOOLS</span><span className={styles.agentNode}>ACTIONS</span>
-      <div className={styles.agentCaption}><Code2 size={14} /> agent-lab <span>·</span> exploring</div>
-    </div>
-  );
+  return null;
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
@@ -214,7 +228,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <article className={styles.caseStudy}>
         <Link href="/#projects" className={styles.back}><ArrowLeft size={16} /> All projects</Link>
 
-        <header className={styles.hero} data-panda-hero>
+        <header className={`${styles.hero} ${!content.data.image && !content.data.architecture ? styles.heroSolo : ""}`} data-panda-hero>
           <HeroLiquid />
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}><span />{content.data.category}</p>
@@ -267,7 +281,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </section>}
         </div>
 
-        {gallery && <section className={styles.gallery} aria-label="Project images">
+        {!content.data.image && gallery && <section className={styles.gallery} aria-label="Project images">
           <div className={styles.galleryHead}>
             <span className={styles.chapterNo}>{chapterNo(content.data.sections.length + (planned ? 1 : 0))}</span>
             <p className={styles.kicker}>GALLERY</p>

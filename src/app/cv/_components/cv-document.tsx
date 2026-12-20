@@ -60,17 +60,19 @@ export const CvDocument = ({ cv, className, ...props }: CvDocumentProps) => {
     >
       <header className="flex flex-col gap-5 border-b border-border pb-6 sm:flex-row sm:items-center sm:gap-7">
         {hasText(cv.avatar) && (
-          <Image
-            src={cv.avatar}
-            alt={cv.name}
-            width={128}
-            height={128}
-            // The editor accepts any image URL; skipping the optimizer spares
-            // a `remotePatterns` entry for every host someone might paste.
-            unoptimized
-            priority
-            className="size-28 shrink-0 rounded-2xl border border-border object-cover sm:size-32"
-          />
+          <div className="relative size-28 shrink-0 overflow-hidden rounded-2xl border border-border bg-muted sm:size-32">
+            <Image
+              src={cv.avatar}
+              alt={cv.name}
+              width={128}
+              height={128}
+              // The editor accepts any image URL; skipping the optimizer spares
+              // a `remotePatterns` entry for every host someone might paste.
+              unoptimized
+              priority
+              className="size-full origin-[50%_10%] scale-[1.52] object-cover object-top"
+            />
+          </div>
         )}
         <div className="min-w-0 flex-1">
           <h1 className="text-3xl font-extrabold tracking-tight sm:text-4xl">

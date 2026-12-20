@@ -67,7 +67,7 @@
 /* A specular streak along the top edge and a slow sheen sweeping across. */
 .hero::before { position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(ellipse 60% 40% at 18% -6%, oklch(1 0 0 / 22%), transparent 60%), radial-gradient(ellipse 50% 50% at 110% 110%, oklch(0.75 0.15 300 / 16%), transparent 60%); content: ""; pointer-events: none; }
 .hero::after { position: absolute; inset: -50% -20%; background: linear-gradient(115deg, transparent 42%, oklch(1 0 0 / 7%) 48%, oklch(1 0 0 / 12%) 50%, transparent 56%); content: ""; pointer-events: none; animation: sheen 9s ease-in-out infinite; }
-.heroCopy, .hero > .visual { position: relative; z-index: 1; }
+.heroCopy, .hero > .visual, .hero > .visualStack { position: relative; z-index: 1; }
 .heroCopy { min-width: 0; }
 .eyebrow { display: flex; align-items: center; gap: 0.55rem; color: oklch(0.84 0.11 290); font-size: 0.68rem; font-weight: 750; letter-spacing: 0.15em; line-height: 1.5; text-transform: uppercase; }
 .eyebrow span { width: 0.45rem; height: 0.45rem; flex: none; border-radius: 50%; background: oklch(0.76 0.16 160); box-shadow: 0 0 14px oklch(0.76 0.16 160 / 70%); animation: pulse 2.4s ease-in-out infinite; }
@@ -81,7 +81,29 @@
 .source { padding: 0.7rem 1rem; color: var(--ink); font-size: 0.85rem; font-weight: 650; }
 
 /* The hero picture floats in its own thick glass frame. */
-.hero > .visual { border: 1px solid oklch(1 0 0 / 22%); border-radius: 1.6rem; box-shadow: inset 0 1px 0 oklch(1 0 0 / 35%), 0 30px 60px -30px oklch(0.02 0.02 285 / 95%), 0 0 0 6px oklch(1 0 0 / 4%); animation: float 7s ease-in-out infinite; }
+.hero > .visualStack { isolation: isolate; min-width: 0; animation: float 7s ease-in-out infinite; }
+.hero > .visual { animation: float 7s ease-in-out infinite; }
+.hero > .visual, .hero > .visualStack .visual { border: 1px solid oklch(1 0 0 / 22%); border-radius: 1.6rem; box-shadow: inset 0 1px 0 oklch(1 0 0 / 35%), 0 30px 60px -30px oklch(0.02 0.02 285 / 95%), 0 0 0 6px oklch(1 0 0 / 4%); }
+.visualStack[data-stack] .visual { position: relative; z-index: 1; transition: transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1); }
+.visualStack[data-stack]:hover .visual { transform: translateY(-0.35rem) scale(1.02); }
+.visualSheet {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid oklch(1 0 0 / 18%);
+  border-radius: 1.6rem;
+  background: oklch(0.17 0.045 285 / 90%);
+  box-shadow: 0 22px 44px -26px oklch(0.02 0.02 285 / 90%);
+  transition: transform 420ms cubic-bezier(0.3, 1.4, 0.5, 1), box-shadow 300ms ease;
+}
+.visualSheet:nth-of-type(1) { transform: translate(0.65rem, 0.35rem) rotate(3.2deg); }
+.visualSheet:nth-of-type(2) { transform: translate(-0.6rem, 0.45rem) rotate(-3.8deg); }
+.visualSheet:nth-of-type(3) { transform: translate(0.25rem, -0.45rem) rotate(1.8deg); }
+.visualSheet:nth-of-type(n + 4) { transform: rotate(-2deg); }
+.visualStack[data-stack]:hover .visualSheet:nth-of-type(1) { transform: translate(1.35rem, 0.45rem) rotate(5.5deg); }
+.visualStack[data-stack]:hover .visualSheet:nth-of-type(2) { transform: translate(-1.25rem, 0.55rem) rotate(-6deg); }
+.visualStack[data-stack]:hover .visualSheet:nth-of-type(3) { transform: translate(0.4rem, -0.9rem) rotate(3deg); }
 .previewFill { position: absolute; inset: 0; }
 
 /* ---- Facts: no box, just numbers and a row of glass beads ---- */
@@ -199,7 +221,8 @@
 .visual { position: relative; min-width: 0; overflow: hidden; aspect-ratio: 1.42; border: 1px solid oklch(1 0 0 / 15%); border-radius: 1.35rem; background: radial-gradient(ellipse at 50% 38%, oklch(0.44 0.12 295 / 45%), oklch(0.17 0.045 285 / 90%) 68%); box-shadow: 0 24px 54px -36px oklch(0.02 0.02 285 / 88%), inset 0 1px 0 oklch(1 0 0 / 15%); }
 .coverImage { object-fit: cover; object-position: center; }
 .imageShade { position: absolute; inset: 0; background: linear-gradient(to bottom, oklch(0.1 0.04 285 / 4%) 45%, oklch(0.1 0.04 285 / 67%)); pointer-events: none; }
-.visual figcaption { position: absolute; z-index: 1; inset-inline: 1rem; bottom: 0.85rem; color: oklch(0.92 0.015 285); font-size: 0.72rem; font-weight: 600; }
+.visual figcaption { position: absolute; z-index: 1; inset-inline: 1rem; bottom: 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; color: oklch(0.92 0.015 285); font-size: 0.72rem; font-weight: 600; pointer-events: none; }
+.stackCount { flex: none; border: 1px solid oklch(1 0 0 / 20%); border-radius: 999px; padding: 0.12rem 0.55rem; background: oklch(0.18 0.06 290 / 72%); color: oklch(0.88 0.1 295); font-family: ui-monospace, monospace; font-size: 0.66rem; font-weight: 650; letter-spacing: 0.04em; text-transform: uppercase; backdrop-filter: blur(10px); }
 
 .mesVisual { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(1rem, 2vw, 1.6rem); background: radial-gradient(ellipse at 50% 20%, oklch(0.57 0.14 290 / 22%), transparent 45%), linear-gradient(145deg, oklch(1 0 0 / 7%), oklch(0.16 0.045 285 / 65%)); }
 .visualTag { display: flex; align-items: center; gap: 0.5rem; color: oklch(0.82 0.07 290); font-size: 0.64rem; font-weight: 750; letter-spacing: 0.15em; }
@@ -244,6 +267,7 @@
 
 @media (min-width: 860px) {
   .hero { grid-template-columns: minmax(0, 1.04fr) minmax(24rem, 0.96fr); }
+  .heroSolo { grid-template-columns: minmax(0, 1fr); }
   .chapter { grid-template-columns: minmax(15rem, 0.85fr) minmax(0, 1.15fr); }
   /* The heading rides along while its points scroll past. */
   .chapterHead { position: sticky; top: 8rem; align-self: start; }

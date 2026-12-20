@@ -46,14 +46,32 @@
 .page :global(aside nav a:hover) { background-color: oklch(1 0 0 / 8%); }
 .page :global(aside .download) { justify-content: center; width: 100%; background: oklch(1 0 0 / 8%); }
 
-.profile { margin: 0 0 1rem; padding-bottom: 1.1rem; border-bottom: 1px solid var(--glass-line); }
-.avatar { position: relative; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 1.25rem; background: oklch(0.1 0.02 285); box-shadow: 0 18px 40px -22px oklch(0.74 0.15 295 / 55%); }
-/* Zoomed past full width so the crop is head to crossed arms, not the whole figure. */
-.avatar img { position: absolute; top: 0; left: 50%; width: 130%; max-width: none; height: auto; translate: -50% 0; }
-.avatar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(to top, oklch(0.16 0.05 285 / 55%), transparent 30%); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 14%), inset 0 1px 0 oklch(1 0 0 / 22%); }
-.profileText { min-width: 0; margin-top: 0.9rem; padding-inline: 0.35rem; }
-/* Short laptop screens: a square crop keeps the section list and CV link in view. */
-@media (max-height: 820px) { .avatar { aspect-ratio: 1; } }
+.profile { margin: 0 0 0.9rem; padding-bottom: 1.05rem; border-bottom: 1px solid var(--glass-line); text-align: center; }
+.liquid { position: relative; display: grid; place-items: center; width: min(100%, 14.25rem); margin: 0.2rem auto 0.25rem; }
+.liquidShell { position: relative; width: 100%; aspect-ratio: 1; padding: 0.3rem; border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%; border: 1px solid oklch(1 0 0 / 38%); background: radial-gradient(circle at 28% 18%, oklch(0.96 0.04 285 / 42%), oklch(0.68 0.14 295 / 18%) 36%, oklch(0.24 0.06 270 / 56%) 76%, oklch(0.76 0.15 220 / 30%)); box-shadow: inset 2px 3px 12px oklch(1 0 0 / 46%), inset -6px -14px 28px oklch(0.14 0.05 285 / 54%), inset -10px -8px 24px oklch(0.75 0.16 320 / 26%), 0 22px 46px -22px oklch(0.72 0.16 295 / 62%), 0 0 30px -8px oklch(0.76 0.14 220 / 38%); animation: liquid-blob-morph 11s ease-in-out infinite; transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 420ms ease, border-color 420ms ease; }
+.liquidShell::before { content: ""; position: absolute; inset: -0.55rem; z-index: -1; border-radius: inherit; background: radial-gradient(circle at 30% 24%, oklch(0.78 0.15 295 / 28%), transparent 56%), radial-gradient(circle at 74% 76%, oklch(0.74 0.14 220 / 26%), transparent 54%); filter: blur(18px); pointer-events: none; }
+.avatar { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; background: radial-gradient(circle at 32% 24%, oklch(0.96 0.03 285 / 28%), oklch(0.5 0.12 295 / 16%) 46%, oklch(0.14 0.05 280 / 62%) 100%); }
+/* Zoomed past full width so the crop is head to upper chest/arms inside the liquid drop. */
+.avatar img { position: absolute; top: 3%; left: 50%; width: 132%; max-width: none; height: auto; translate: -50% 0; filter: drop-shadow(0 8px 16px oklch(0.1 0.04 285 / 42%)); }
+.avatar::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(circle at 50% 52%, transparent 54%, oklch(0.18 0.06 290 / 42%) 100%), linear-gradient(to top, oklch(0.2 0.08 295 / 50%), transparent 28%); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 24%), inset 0 10px 22px oklch(0.92 0.06 220 / 18%), inset 0 -10px 22px oklch(0.8 0.16 320 / 22%); }
+/* Glossy liquid meniscus highlights curving over the front of the drop. */
+.liquidSheen { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(ellipse 30% 15% at 28% 16%, oklch(1 0 0 / 68%), oklch(1 0 0 / 18%) 56%, transparent 74%), radial-gradient(ellipse 9% 6% at 18% 30%, oklch(1 0 0 / 50%), transparent 75%), radial-gradient(ellipse 34% 13% at 72% 84%, oklch(0.86 0.13 220 / 38%), transparent 72%), conic-gradient(from 200deg at 50% 50%, transparent 0 24%, oklch(0.88 0.13 220 / 22%) 34%, oklch(0.86 0.15 320 / 20%) 44%, transparent 56% 100%); mix-blend-mode: screen; }
+/* Tiny detached droplets echoing the organic liquid mass. */
+.liquidDropA, .liquidDropB { position: absolute; z-index: 2; border: 1px solid oklch(1 0 0 / 42%); pointer-events: none; background: radial-gradient(circle at 32% 28%, oklch(1 0 0 / 72%), oklch(0.76 0.14 295 / 26%) 55%, oklch(0.24 0.06 260 / 35%)); box-shadow: inset 1px 1px 3px oklch(1 0 0 / 55%), 0 6px 14px -4px oklch(0.72 0.16 295 / 55%); }
+.liquidDropA { top: 6%; right: 3%; width: 1.05rem; height: 0.92rem; border-radius: 58% 42% 46% 54% / 44% 56% 44% 56%; animation: liquid-drop-drift-a 7s ease-in-out infinite; }
+.liquidDropB { bottom: 8%; left: 4%; width: 0.72rem; height: 0.66rem; border-radius: 44% 56% 58% 42% / 52% 46% 54% 48%; animation: liquid-drop-drift-b 8.5s ease-in-out infinite; }
+.liquid:hover .liquidShell { transform: scale(1.03); border-color: oklch(1 0 0 / 52%); box-shadow: inset 2px 4px 14px oklch(1 0 0 / 56%), inset -6px -14px 28px oklch(0.14 0.05 285 / 48%), inset -10px -8px 26px oklch(0.8 0.16 320 / 32%), 0 28px 54px -20px oklch(0.75 0.17 295 / 74%), 0 0 38px -6px oklch(0.78 0.15 220 / 50%); }
+.profileText { min-width: 0; margin-top: 0.75rem; padding-inline: 0.35rem; }
+/* Short laptop screens: keep the section list and CV link in view. */
+@media (max-height: 820px) { .liquid { width: min(100%, 11.25rem); } }
+@keyframes liquid-blob-morph {
+  0%, 100% { border-radius: 46% 54% 58% 42% / 44% 48% 52% 56%; transform: translateY(0); }
+  25% { border-radius: 56% 44% 46% 54% / 52% 42% 58% 48%; transform: translateY(-3px); }
+  50% { border-radius: 42% 58% 52% 48% / 56% 46% 54% 44%; transform: translateY(-1px); }
+  75% { border-radius: 54% 46% 42% 58% / 46% 58% 42% 54%; transform: translateY(-4px); }
+}
+@keyframes liquid-drop-drift-a { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(3px, -5px) scale(1.08); } }
+@keyframes liquid-drop-drift-b { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-3px, 4px) scale(0.94); } }
 .profileName { overflow: hidden; color: var(--glass-ink); font-size: 1rem; font-weight: 750; letter-spacing: -0.01em; text-overflow: ellipsis; white-space: nowrap; }
 .profileTitle { margin-top: 0.15rem; color: var(--glass-muted); font-size: 0.8rem; font-weight: 600; }
 .page > div:nth-child(2) > nav[aria-label="Resume sections"] { margin: 0.75rem 1rem 0; border: 1px solid oklch(1 0 0 / 16%); border-radius: 999px; background: linear-gradient(120deg, oklch(0.5 0.12 295 / 27%), oklch(0.31 0.08 245 / 68%)); box-shadow: inset 0 1px 0 oklch(1 0 0 / 16%), 0 14px 30px -24px oklch(0.02 0.02 285 / 85%); }
@@ -259,6 +277,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .page :global(*), .page :global(*::before), .page :global(*::after) { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-  .pandaRender, .pandaStage::before, .pandaStage::after, .pandaLens, .pandaLens i, .projectCard, .projectCard::after, .featured > .projectIcon { animation: none !important; transition: none; }
+  .pandaRender, .pandaStage::before, .pandaStage::after, .pandaLens, .pandaLens i, .projectCard, .projectCard::after, .featured > .projectIcon, .liquidShell, .liquidDropA, .liquidDropB { animation: none !important; transition: none; }
   .intro:hover, .intro[data-liquid-hover="true"], .intro:hover .heroCopy > *, .intro:hover .pandaCaption, .intro:hover .pandaNote { transform: none; scale: 1; filter: none; text-shadow: none; }
 }

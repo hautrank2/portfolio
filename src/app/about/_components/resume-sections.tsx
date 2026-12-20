@@ -99,14 +99,16 @@ export const ResumeProfile = ({
           aria-hidden
           className="absolute -inset-4 rounded-full bg-primary/25 blur-2xl"
         />
-        <Image
-          src={cv.avatar}
-          alt={cv.name}
-          fill
-          priority
-          sizes="80px"
-          className="relative rounded-full border-[3px] border-background object-cover"
-        />
+        <div className="relative size-full overflow-hidden rounded-full border-[3px] border-background bg-muted">
+          <Image
+            src={cv.avatar}
+            alt={cv.name}
+            fill
+            priority
+            sizes="80px"
+            className="origin-[50%_10%] scale-[1.52] object-cover object-top"
+          />
+        </div>
       </div>
     )}
     <h1 className="text-gradient mt-5 text-3xl font-black leading-tight tracking-tight">
@@ -217,7 +219,7 @@ export const ResumeEducation = ({ cv }: { cv: CvModel }) => (
  * and the issuer's credential page.
  */
 export const ResumeCertifications = ({ cv }: { cv: CvModel }) => (
-  <div className="space-y-6">
+  <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
     {cv.certifications.map((cert, index) => {
       const demoUrl = cert.demoUrl.trim();
       const demoLabel = (
@@ -227,11 +229,11 @@ export const ResumeCertifications = ({ cv }: { cv: CvModel }) => (
         </>
       );
       return (
-        <Reveal key={index} delay={index * 80}>
-          <div className="surface group relative overflow-hidden rounded-3xl border border-border/60 p-6 transition-colors hover:border-primary/50 sm:p-8">
+        <Reveal key={index} delay={index * 80} className="h-full">
+          <div className="surface group relative flex h-full flex-col overflow-hidden rounded-3xl border border-border/60 p-6 transition-colors hover:border-primary/50 sm:p-8">
             <Award
               aria-hidden
-              className="absolute -right-6 -bottom-8 size-44 text-primary/10 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
+              className="absolute -right-6 -bottom-8 size-36 text-primary/10 transition-transform duration-500 group-hover:-rotate-12 group-hover:scale-110"
             />
             {hasText(cert.date) && (
               <p className="flex items-center gap-2 text-sm font-medium text-primary">
@@ -253,7 +255,7 @@ export const ResumeCertifications = ({ cv }: { cv: CvModel }) => (
               </p>
             )}
             {(demoUrl || hasText(cert.url)) && (
-              <div className="relative mt-5 flex flex-wrap gap-3">
+              <div className="relative mt-auto flex flex-wrap gap-3 pt-5">
                 {demoUrl && (
                   <Button asChild className="rounded-full">
                     {isInternalUrl(demoUrl) ? (

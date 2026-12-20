@@ -43,116 +43,198 @@ Font.register({
 Font.registerHyphenationCallback((word) => [word]);
 
 /**
- * sRGB equivalents of the site's theme tokens in `globals.css` — PDF has no
- * oklch. `primary` is `--primary` (oklch(0.61 0.11 222)); the rest are the
- * light-theme `--foreground`, `--muted-foreground` and `.cv-paper` border.
+ * sRGB equivalents of the site's light-theme tokens in `globals.css` — PDF has
+ * no oklch. `primary` is `--primary` (oklch(0.61 0.11 222)); ink and muted
+ * tones match `--foreground` / `--muted-foreground` on crisp white paper.
  */
 const color = {
-  primary: "#0f91b2",
-  primarySoft: "rgba(15, 145, 178, 0.1)",
-  primaryLine: "rgba(15, 145, 178, 0.3)",
-  foreground: "#020618",
-  body: "#1f2937",
-  muted: "#62748e",
-  border: "#dadee5",
+  primary: "#1391b3",
+  primaryDark: "#0e7390",
+  primarySoft: "#edf7fa",
+  primaryLine: "#b7dde8",
+  foreground: "#0e1f2c",
+  body: "#253646",
+  muted: "#516270",
+  border: "#d8e0e6",
+  ruleSoft: "#e6edf1",
+  avatarBg: "#eef4f7",
 };
 
 const styles = StyleSheet.create({
   page: {
     fontFamily: "BeVietnamPro",
-    fontSize: 9.5,
+    fontSize: 8.5,
     color: color.foreground,
-    paddingTop: 36,
-    paddingHorizontal: 40,
+    paddingTop: 26,
+    paddingHorizontal: 36,
     // Room for the fixed footer.
-    paddingBottom: 52,
+    paddingBottom: 34,
+  },
+  topAccent: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+    right: 0,
+    height: 3.5,
+    backgroundColor: color.primary,
   },
   header: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 18,
-    paddingBottom: 16,
-    marginBottom: 18,
+    gap: 16,
+    paddingBottom: 12,
+    marginBottom: 12,
     borderBottomWidth: 1,
     borderBottomColor: color.border,
   },
-  avatar: {
-    width: 84,
-    height: 84,
+  avatarFrame: {
+    position: "relative",
+    width: 82,
+    height: 82,
     borderRadius: 12,
+    borderWidth: 1,
+    borderColor: color.border,
+    backgroundColor: color.avatarBg,
+    overflow: "hidden",
+  },
+  // Zoomed and anchored near the top so the 2:3 half-body cutout frames head and shoulders.
+  avatar: {
+    position: "absolute",
+    width: 122,
+    height: 183,
+    left: -21,
+    top: -5,
     objectFit: "cover",
   },
-  name: { fontSize: 22, fontWeight: 700, lineHeight: "26pt" },
+  name: { fontSize: 22, fontWeight: 700, lineHeight: "25pt", color: color.foreground },
   title: {
-    fontSize: 11.5,
+    fontSize: 10.2,
     fontWeight: 600,
-    color: color.primary,
-    marginTop: 3,
-    lineHeight: "15pt",
+    color: color.primaryDark,
+    marginTop: 1.5,
+    lineHeight: "13.5pt",
   },
   metaRow: {
     flexDirection: "row",
     flexWrap: "wrap",
-    columnGap: 14,
-    rowGap: 5,
-    marginTop: 8,
+    columnGap: 12,
+    rowGap: 3,
+    marginTop: 6.5,
     color: color.muted,
+    fontSize: 8.1,
   },
   metaItem: { flexDirection: "row", alignItems: "center", gap: 4 },
-  metaText: { lineHeight: "12pt" },
-  metaLink: { color: color.muted, textDecoration: "none", lineHeight: "12pt" },
-  section: { marginBottom: 22 },
+  metaText: { lineHeight: "11pt" },
+  metaLink: { color: color.muted, textDecoration: "none", lineHeight: "11pt" },
+  accentLink: {
+    color: color.primaryDark,
+    fontWeight: 500,
+    textDecoration: "none",
+    lineHeight: "11.5pt",
+  },
+  section: { marginBottom: 14 },
   sectionTitleRow: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 8,
-    marginBottom: 10,
+    gap: 6,
+    marginBottom: 6.5,
   },
   // No `letterSpacing`: PDF stores it as gaps between glyphs, so copied text
   // and ATS parsers read the heading as "P R O J E C T S".
   sectionTitle: {
-    fontSize: 9,
+    fontSize: 8.2,
     fontWeight: 700,
     textTransform: "uppercase",
-    color: color.primary,
+    color: color.primaryDark,
+    marginRight: 2,
   },
-  sectionLine: { flex: 1, height: 1, backgroundColor: color.primaryLine },
-  // Line height is always absolute ("14pt") and set per text style. In
+  sectionBar: { width: 16, height: 1.5, backgroundColor: color.primary },
+  sectionLine: { flex: 1, height: 0.75, backgroundColor: color.primaryLine },
+  // Line height is always absolute ("12.4pt") and set per text style. In
   // react-pdf 4.9 a unitless multiplier comes out ~1.8x too tall, and one
   // inherited from `page` also hides the `render` page-number Text entirely.
-  paragraph: { color: color.body, marginBottom: 6, lineHeight: "15.5pt" },
-  item: { marginBottom: 14 },
+  paragraph: { color: color.body, marginBottom: 4, lineHeight: "12.4pt" },
+  item: { marginBottom: 8 },
+  projectItem: {
+    marginBottom: 8,
+    paddingBottom: 7,
+    borderBottomWidth: 0.6,
+    borderBottomColor: color.ruleSoft,
+  },
+  projectItemLast: {
+    marginBottom: 0,
+    paddingBottom: 0,
+    borderBottomWidth: 0,
+  },
+  certItem: { marginBottom: 6 },
   itemHead: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "baseline",
     gap: 8,
   },
-  itemName: { fontWeight: 700, flexShrink: 1, lineHeight: "15pt" },
-  itemDate: { fontSize: 8.5, color: color.muted, lineHeight: "15pt" },
-  role: { fontWeight: 500, color: color.primary, lineHeight: "15pt" },
-  note: { fontSize: 8.5, color: color.muted, lineHeight: "13pt" },
-  line: { lineHeight: "15pt", color: color.body },
+  itemName: {
+    fontSize: 9.2,
+    fontWeight: 600,
+    flexShrink: 1,
+    color: color.foreground,
+    lineHeight: "12.8pt",
+  },
+  itemDate: {
+    fontSize: 7.7,
+    fontWeight: 500,
+    color: color.muted,
+    lineHeight: "11.5pt",
+  },
+  role: {
+    fontSize: 8.6,
+    fontWeight: 600,
+    color: color.primaryDark,
+    lineHeight: "12.2pt",
+    marginTop: 0.5,
+  },
+  note: { fontSize: 7.8, color: color.muted, lineHeight: "11.5pt", marginTop: 0.5 },
+  metaBlock: { marginTop: 1, marginBottom: 1.5 },
+  line: { fontSize: 8.1, lineHeight: "11.6pt", color: color.body },
   label: { fontWeight: 600, color: color.foreground },
-  bulletRow: { flexDirection: "row", marginTop: 4, color: color.body },
-  bulletDot: { width: 10, color: color.primary, lineHeight: "15pt" },
-  bulletText: { flex: 1, lineHeight: "15pt" },
-  skillRow: { flexDirection: "row", marginBottom: 8 },
-  skillLabel: { width: 80, fontWeight: 600, paddingTop: 1 },
+  bulletRow: { flexDirection: "row", marginTop: 2.1, color: color.body },
+  bulletDot: {
+    width: 8.5,
+    fontSize: 8.8,
+    color: color.primary,
+    lineHeight: "11.8pt",
+  },
+  bulletText: { flex: 1, fontSize: 8.2, lineHeight: "11.8pt" },
+  skillRow: {
+    flexDirection: "row",
+    alignItems: "flex-start",
+    marginBottom: 4,
+  },
+  skillLabel: {
+    width: 80,
+    fontSize: 8.1,
+    fontWeight: 500,
+    color: color.foreground,
+    paddingTop: 2,
+    lineHeight: "11pt",
+  },
   chips: { flex: 1, flexDirection: "row", flexWrap: "wrap", gap: 3 },
   chip: {
-    fontSize: 8,
-    paddingVertical: 1.5,
+    fontSize: 7.4,
+    fontWeight: 500,
+    color: color.body,
+    paddingVertical: 1.6,
     paddingHorizontal: 5,
-    borderRadius: 3,
-    borderWidth: 0.75,
+    borderRadius: 3.5,
+    borderWidth: 0.65,
     borderColor: color.primaryLine,
     backgroundColor: color.primarySoft,
+    lineHeight: "9.8pt",
   },
   footer: {
     position: "absolute",
-    bottom: 22,
-    fontSize: 8,
+    bottom: 15,
+    fontSize: 7.5,
     color: color.muted,
   },
 });
@@ -276,9 +358,10 @@ const Section = ({ title, children, keepWithFirst = true }: SectionProps) => {
   const heading = (
     <View
       style={styles.sectionTitleRow}
-      minPresenceAhead={keepWithFirst ? undefined : 80}
+      minPresenceAhead={keepWithFirst ? undefined : 72}
     >
       <Text style={styles.sectionTitle}>{title}</Text>
+      <View style={styles.sectionBar} />
       <View style={styles.sectionLine} />
     </View>
   );
@@ -347,15 +430,16 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
       language="en"
     >
       <Page size="A4" style={styles.page}>
+        <View style={styles.topAccent} fixed />
         {/* Two fixed <Text>s rather than one fixed row <View>: react-pdf 4.9
             silently drops a `fixed` + absolutely positioned View, footer and
             page numbers included. */}
-        <Text style={[styles.footer, { left: 40 }]} fixed>
+        <Text style={[styles.footer, { left: 36 }]} fixed>
           {cv.name}
           {hasText(cv.title) ? ` · ${cv.title}` : ""}
         </Text>
         <Text
-          style={[styles.footer, { left: 40, right: 40, textAlign: "right" }]}
+          style={[styles.footer, { left: 36, right: 36, textAlign: "right" }]}
           fixed
           render={({ pageNumber, totalPages }) =>
             `Page ${pageNumber} / ${totalPages}`
@@ -364,9 +448,11 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
 
         <View style={styles.header}>
           {avatar && (
-            // react-pdf's <Image> is not an <img>: it has no `alt` prop to set.
-            // eslint-disable-next-line jsx-a11y/alt-text
-            <Image src={avatar} style={styles.avatar} />
+            <View style={styles.avatarFrame}>
+              {/* react-pdf's <Image> is not an <img>: it has no `alt` prop to set. */}
+              {/* eslint-disable-next-line jsx-a11y/alt-text */}
+              <Image src={avatar} style={styles.avatar} />
+            </View>
           )}
           <View style={{ flex: 1 }}>
             <Text style={styles.name}>{cv.name}</Text>
@@ -386,11 +472,11 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
               ))}
             </View>
             {links.length > 0 && (
-              <View style={[styles.metaRow, { marginTop: 5 }]}>
+              <View style={[styles.metaRow, { marginTop: 4 }]}>
                 {links.map((link, index) => (
                   <View key={index} style={styles.metaItem}>
                     <Icon name="link" />
-                    <Link src={link.url} style={styles.metaLink}>
+                    <Link src={link.url} style={styles.accentLink}>
                       {displayUrl(link.url)}
                     </Link>
                   </View>
@@ -445,7 +531,7 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
                 })
                 .filter((link) => link !== null);
               return (
-                <View key={index} style={styles.item} wrap={false}>
+                <View key={index} style={styles.certItem} wrap={false}>
                   <View style={styles.itemHead}>
                     <Text style={styles.itemName}>{cert.name}</Text>
                     <Text style={styles.itemDate}>{cert.date}</Text>
@@ -454,12 +540,12 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
                     <Text style={styles.line}>{cert.issuer}</Text>
                   )}
                   {certLinks.length > 0 && (
-                    <View style={[styles.metaRow, { marginTop: 2 }]}>
+                    <View style={[styles.metaRow, { marginTop: 2, rowGap: 2.5 }]}>
                       {certLinks.map((link) => (
                         <View key={link.url} style={styles.metaItem}>
                           <Icon name="link" />
                           <Text style={styles.metaText}>{link.label}:</Text>
-                          <Link src={link.url} style={styles.metaLink}>
+                          <Link src={link.url} style={styles.accentLink}>
                             {displayUrl(link.url)}
                           </Link>
                         </View>
@@ -490,11 +576,9 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
         )}
 
         {cv.experiences.length > 0 && (
-          <Section title="Experience" keepWithFirst={false}>
+          <Section title="Experience" keepWithFirst>
             {cv.experiences.map((exp, index) => (
-              // A job is allowed to flow across pages (unlike a project): it is
-              // one long block, and keeping it whole left half a page blank.
-              <View key={index} style={styles.item}>
+              <View key={index} style={styles.item} wrap={false}>
                 <View style={styles.itemHead}>
                   <Text style={styles.itemName}>{exp.company}</Text>
                   <Text style={styles.itemDate}>{exp.period}</Text>
@@ -513,13 +597,14 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
           <Section title="Projects">
             {cv.projects.map((project, index) => {
               const stack = trimmed(project.stack);
+              const isLast = index === cv.projects.length - 1;
               return (
-                // Projects are the long blocks, so these may split across a
-                // page rather than jumping whole and leaving a third of the
-                // previous page empty. `minPresenceAhead` keeps a title from
-                // being stranded at the foot of a page on its own.
-                <View key={index} style={styles.item} minPresenceAhead={64}>
-                  <View style={styles.itemHead} wrap={false}>
+                <View
+                  key={index}
+                  style={isLast ? [styles.projectItem, styles.projectItemLast] : styles.projectItem}
+                  wrap={false}
+                >
+                  <View style={styles.itemHead}>
                     <Text style={styles.itemName}>{project.name}</Text>
                     <Text style={styles.itemDate}>
                       {[project.kind, project.period]
@@ -527,25 +612,29 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
                         .join("  ·  ")}
                     </Text>
                   </View>
-                  {hasText(project.role) && (
-                    <Text style={styles.line}>
-                      <Text style={styles.label}>Role: </Text>
-                      {project.role}
-                    </Text>
-                  )}
-                  {stack.length > 0 && (
-                    <Text style={styles.line}>
-                      <Text style={styles.label}>Tech stack: </Text>
-                      {stack.join(", ")}
-                    </Text>
-                  )}
-                  {hasText(project.url) && (
-                    <Text style={styles.line}>
-                      <Text style={styles.label}>Website: </Text>
-                      <Link src={project.url.trim()} style={styles.metaLink}>
-                        {displayUrl(project.url)}
-                      </Link>
-                    </Text>
+                  {(hasText(project.role) || stack.length > 0 || hasText(project.url)) && (
+                    <View style={styles.metaBlock}>
+                      {hasText(project.role) && (
+                        <Text style={styles.line}>
+                          <Text style={styles.label}>Role: </Text>
+                          {project.role}
+                        </Text>
+                      )}
+                      {stack.length > 0 && (
+                        <Text style={styles.line}>
+                          <Text style={styles.label}>Tech stack: </Text>
+                          {stack.join(", ")}
+                        </Text>
+                      )}
+                      {hasText(project.url) && (
+                        <Text style={styles.line}>
+                          <Text style={styles.label}>Website: </Text>
+                          <Link src={project.url.trim()} style={styles.accentLink}>
+                            {displayUrl(project.url)}
+                          </Link>
+                        </Text>
+                      )}
+                    </View>
                   )}
                   <Bullets items={project.highlights} />
                 </View>
