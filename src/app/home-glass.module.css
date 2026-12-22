@@ -191,14 +191,32 @@
 .projectStack { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.9rem; }
 .projectStack li { display: inline-flex; align-items: center; gap: 0.35rem; border: 1px solid var(--glass-line); border-radius: 999px; padding: 0.28rem 0.6rem; background: oklch(1 0 0 / 6%); color: oklch(0.88 0.02 285); font-size: 0.74rem; font-weight: 600; }
 .featured { min-height: 18rem; border-color: oklch(0.74 0.13 295 / 48%); background: linear-gradient(145deg, oklch(0.55 0.14 295 / 30%), oklch(1 0 0 / 6%) 65%); }
+/* Bleeds to the card edges: the negative margins undo .projectCard's 1.35rem padding. */
+.projectMedia { flex: none; aspect-ratio: 16 / 9; margin: -1.35rem -1.35rem 0; overflow: hidden; border-bottom: 1px solid var(--glass-line); background: oklch(0.16 0.03 285); }
+.projectMedia img { transition: scale 420ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.projectCard:hover > .projectMedia img { scale: 1.04; }
+.projectThumbs { position: absolute; right: 0.6rem; bottom: 0.6rem; display: flex; gap: 0.35rem; }
+.projectThumb { width: 3.5rem; aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid oklch(1 0 0 / 65%); border-radius: 0.4rem; box-shadow: 0 4px 12px oklch(0 0 0 / 45%); }
+.projectMediaEmpty { display: grid; place-items: center; background: radial-gradient(circle at 50% 40%, oklch(0.7 0.15 295 / 22%), transparent 62%), oklch(1 0 0 / 4%); }
 .projectIcon { display: grid; width: 2.4rem; height: 2.4rem; place-items: center; border: 1px solid var(--glass-line); border-radius: 0.8rem; background: oklch(1 0 0 / 8%); color: oklch(0.83 0.12 290); }
 .projectEyebrow { margin-top: 1rem; font-size: 0.65rem; letter-spacing: 0.12em; }
 .projectCard h3 { margin-top: 0.35rem; font-size: 1.35rem; font-weight: 750; }
 .projectDescription { margin-top: 0.55rem; color: var(--glass-muted); font-size: 0.92rem; line-height: 1.6; }
-.projectLinks { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: auto; padding-top: 1.3rem; }
+.projectLinks { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: auto; padding-top: 1.3rem; }
 .projectLinks a { display: inline-flex; align-items: center; gap: 0.4rem; color: oklch(0.9 0.045 285); font-size: 0.85rem; font-weight: 650; }
 .projectLinks a:hover { color: white; }
 .projectLinks a:first-child { border: 1px solid oklch(1 0 0 / 18%); border-radius: 999px; padding: 0.52rem 0.72rem; background: oklch(1 0 0 / 8%); }
+.demoChip { display: inline-flex; cursor: pointer; align-items: center; gap: 0.4rem; border: 1px solid oklch(0.8 0.13 295 / 45%); border-radius: 999px; padding: 0.42rem 0.7rem; background: oklch(0.7 0.15 295 / 16%); color: oklch(0.9 0.07 295); font-size: 0.82rem; font-weight: 650; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.demoChip:hover, .demoChip[data-state="open"] { border-color: oklch(0.82 0.14 295 / 75%); background: oklch(0.7 0.15 295 / 30%); color: white; }
+.demoChip > svg:last-child { transition: rotate 200ms ease; }
+.demoChip[data-state="open"] > svg:last-child { rotate: 180deg; }
+/* Rendered in a portal outside .page, so the --glass-* variables do not reach it. */
+.demoPopup { width: 17rem; max-width: calc(100vw - 1.5rem); border-color: oklch(1 0 0 / 16%); border-radius: 1rem; padding: 0.45rem; background: oklch(0.21 0.045 288 / 96%); color: oklch(0.96 0.018 290); box-shadow: 0 24px 50px -18px oklch(0.03 0.02 285 / 90%); }
+.demoPopup > p { padding: 0.4rem 0.6rem 0.45rem; color: oklch(0.76 0.035 285); font-size: 0.72rem; font-weight: 650; }
+.demoPopup a { display: flex; align-items: center; gap: 0.6rem; border-radius: 0.65rem; padding: 0.55rem 0.6rem; font-size: 0.86rem; font-weight: 600; outline: none; transition: background-color 140ms ease; }
+.demoPopup a:hover, .demoPopup a:focus-visible { background: oklch(0.7 0.15 295 / 24%); }
+.demoPopup a > span { flex: 1; }
+.demoPopup a > svg { flex: none; color: oklch(0.83 0.12 290); }
 .projectLinks a:first-child:hover { border-color: oklch(0.8 0.13 295 / 45%); background: oklch(1 0 0 / 14%); }
 
 /* ---- Card motion: tilt + spotlight from CardMotion, shine, glow and scroll entrance ---- */
@@ -226,13 +244,13 @@
 .projectCard:hover > h3 { transform: translateZ(26px) translateX(2px); }
 .projectCard:hover > .projectEyebrow { transform: translateZ(16px); }
 .projectIcon { transition: transform 420ms cubic-bezier(0.3, 1.6, 0.4, 1), box-shadow 320ms ease, color 320ms ease, background-color 320ms ease; }
-.projectCard:hover > .projectIcon { transform: translateZ(34px) rotate(-10deg) scale(1.14); background: oklch(0.7 0.15 295 / 22%); box-shadow: 0 0 26px oklch(0.75 0.16 295 / 45%); color: white; }
+.projectCard:hover .projectIcon { transform: translateZ(34px) rotate(-10deg) scale(1.14); background: oklch(0.7 0.15 295 / 22%); box-shadow: 0 0 26px oklch(0.75 0.16 295 / 45%); color: white; }
 .projectLinks a svg { transition: transform 240ms ease; }
 .projectLinks a:hover svg { transform: translate(2px, -2px) scale(1.12); }
 
 /* Featured card: a slowly travelling ring of light around its edge. */
 .featured { isolation: isolate; }
-.featured > .projectIcon { animation: icon-float 3.6s ease-in-out infinite; }
+.featured .projectIcon { animation: icon-float 3.6s ease-in-out infinite; }
 .featured::after { inset: 0; width: auto; padding: 1px; border-radius: inherit; background: conic-gradient(from var(--card-ring), transparent 0 62%, oklch(0.82 0.15 295 / 90%) 76%, oklch(0.8 0.13 220 / 80%) 86%, transparent 96%); transform: none; opacity: 1; mask: linear-gradient(black, black) content-box, linear-gradient(black, black); mask-composite: exclude; animation: card-ring 6s linear infinite; }
 .featured:hover::after { animation: card-ring 2.4s linear infinite; }
 
@@ -277,6 +295,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .page :global(*), .page :global(*::before), .page :global(*::after) { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
-  .pandaRender, .pandaStage::before, .pandaStage::after, .pandaLens, .pandaLens i, .projectCard, .projectCard::after, .featured > .projectIcon, .liquidShell, .liquidDropA, .liquidDropB { animation: none !important; transition: none; }
+  .pandaRender, .pandaStage::before, .pandaStage::after, .pandaLens, .pandaLens i, .projectCard, .projectCard::after, .featured .projectIcon, .liquidShell, .liquidDropA, .liquidDropB { animation: none !important; transition: none; }
   .intro:hover, .intro[data-liquid-hover="true"], .intro:hover .heroCopy > *, .intro:hover .pandaCaption, .intro:hover .pandaNote { transform: none; scale: 1; filter: none; text-shadow: none; }
 }
