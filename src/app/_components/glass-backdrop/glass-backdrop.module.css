@@ -1,0 +1,107 @@
+.backdrop {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* Sticky under the 4rem site header, so the layer is always one screen tall and on screen. */
+.viewport {
+  position: sticky;
+  top: 4rem;
+  height: calc(100lvh - 4rem);
+  overflow: hidden;
+}
+
+/* Soft-edged by the gradient itself — no blur filter, so each frame is only a transform. */
+.blob {
+  position: absolute;
+  width: var(--blob-size);
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--blob-color), transparent 66%);
+  will-change: transform;
+}
+
+.blobViolet { --blob-size: 56vmax; --blob-color: oklch(0.6 0.2 300 / 38%); top: -24vmax; left: -12vmax; animation: aurora-a 38s ease-in-out infinite; }
+.blobBlue { --blob-size: 50vmax; --blob-color: oklch(0.62 0.15 232 / 30%); top: -8vmax; right: -20vmax; animation: aurora-b 46s ease-in-out -12s infinite; }
+.blobMagenta { --blob-size: 52vmax; --blob-color: oklch(0.62 0.2 345 / 24%); bottom: -32vmax; left: 26%; animation: aurora-a 54s ease-in-out -27s infinite reverse; }
+.blobTeal { --blob-size: 38vmax; --blob-color: oklch(0.72 0.12 190 / 17%); bottom: -14vmax; left: -14vmax; animation: aurora-b 32s ease-in-out -8s infinite reverse; }
+
+/* Rotation plus an uneven scale turns each round light into a slowly morphing ellipse. */
+@keyframes aurora-a {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+  33% { transform: translate3d(10vw, 8vh, 0) rotate(28deg) scale(1.2, 0.86); }
+  66% { transform: translate3d(-4vw, 14vh, 0) rotate(-16deg) scale(0.9, 1.14); }
+}
+
+@keyframes aurora-b {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1, 1); }
+  40% { transform: translate3d(-12vw, 10vh, 0) rotate(-24deg) scale(1.16, 0.9); }
+  75% { transform: translate3d(-3vw, -6vh, 0) rotate(18deg) scale(0.88, 1.12); }
+}
+
+.glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 36rem;
+  aspect-ratio: 1;
+  margin: -18rem 0 0 -18rem;
+  background: radial-gradient(circle, oklch(0.74 0.17 295 / 20%), oklch(0.7 0.14 250 / 8%) 38%, transparent 66%);
+  opacity: 0;
+  transition: opacity 700ms ease;
+  will-change: transform;
+}
+
+.glow[data-active="true"] { opacity: 1; }
+
+.bubbles { position: absolute; inset: 0; }
+
+/* The span rises; its ::before sways and wobbles, so the two motions never fight over one transform. */
+.bubble {
+  position: absolute;
+  bottom: calc(var(--size) * -2);
+  left: var(--x);
+  width: var(--size);
+  aspect-ratio: 1;
+  opacity: 0;
+  filter: blur(var(--blur));
+  animation: bubble-rise var(--dur) linear var(--delay) infinite;
+  will-change: transform, opacity;
+}
+
+.bubble::before {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, oklch(1 0 0 / 90%) 0 8%, oklch(1 0 0 / 0) 24%),
+    radial-gradient(circle, oklch(0.78 0.12 295 / 10%) 0 54%, oklch(0.88 0.09 285 / 60%) 68%, oklch(1 0 0 / 0) 72%);
+  box-shadow: 0 0 calc(var(--size) * 0.9) oklch(0.75 0.16 295 / 32%);
+  content: "";
+  animation: bubble-sway calc(var(--dur) / 5) ease-in-out var(--delay) infinite alternate;
+}
+
+@keyframes bubble-rise {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  12%, 78% { opacity: var(--alpha); }
+  100% { transform: translate3d(0, -100lvh, 0); opacity: 0; }
+}
+
+@keyframes bubble-sway {
+  from { transform: translateX(calc(var(--sway) * -1)) scale(1.04, 0.94); }
+  to { transform: translateX(var(--sway)) scale(0.95, 1.05); }
+}
+
+@media (max-width: 639px) {
+  .bubble:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blob { animation: none; }
+  .bubbles, .glow { display: none; }
+}
+
+@media print {
+  .backdrop { display: none; }
+}

@@ -11,6 +11,7 @@ import { cvData } from "~/data/cv";
 import { experienceData } from "~/data/experiences";
 import { projectData } from "~/data/projects";
 import { ExperienceShowcase } from "./_components/experience-showcase";
+import { GlassBackdrop } from "./_components/glass-backdrop";
 import { SkillGlobe } from "./_components/skill-globe";
 import { ResumeSidebar } from "./about/_components/resume-sidebar";
 import { TechIcon } from "./about/_components/tech-icon";
@@ -158,7 +159,7 @@ export default function Home() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.ambient} aria-hidden="true" />
+      <GlassBackdrop />
       <div className="grid w-full grid-cols-[minmax(0,1fr)] lg:grid-cols-[18rem_minmax(0,1fr)]">
         <ResumeSidebar
           items={sections.map(({ id, label }) => ({ id, label }))}

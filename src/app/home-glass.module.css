@@ -11,14 +11,6 @@
   background: linear-gradient(135deg, oklch(0.16 0.05 285), oklch(0.21 0.045 305) 50%, oklch(0.15 0.04 245));
 }
 
-.ambient {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at 14% 8%, oklch(0.56 0.18 300 / 25%), transparent 34%), radial-gradient(ellipse at 82% 20%, oklch(0.55 0.13 220 / 20%), transparent 34%), radial-gradient(ellipse at 70% 82%, oklch(0.55 0.15 340 / 14%), transparent 38%);
-}
-
 .page :global(aside) { border-color: var(--glass-line); background: oklch(0.14 0.04 285 / 64%); }
 .page :global(.surface) { border-color: var(--glass-line); background-color: var(--glass-panel); box-shadow: 0 16px 40px -28px oklch(0.03 0.02 285 / 75%); }
 .page :global(.text-muted-foreground) { color: var(--glass-muted); }
