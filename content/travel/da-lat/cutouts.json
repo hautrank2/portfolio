@@ -1,0 +1,74 @@
+[
+  {
+    "name": "stand",
+    "photo": "img-8465",
+    "width": 674,
+    "height": 782
+  },
+  {
+    "name": "sit",
+    "photo": "img-2452",
+    "width": 782,
+    "height": 779
+  },
+  {
+    "name": "dot",
+    "photo": "img-8657",
+    "width": 782,
+    "height": 782
+  },
+  {
+    "name": "front",
+    "photo": "img-8435",
+    "width": 250,
+    "height": 683
+  },
+  {
+    "name": "back",
+    "photo": "img-8428",
+    "width": 285,
+    "height": 782
+  },
+  {
+    "name": "sign",
+    "photo": "img-8156",
+    "width": 355,
+    "height": 782
+  },
+  {
+    "name": "matcha",
+    "photo": "img-8099",
+    "width": 762,
+    "height": 762
+  },
+  {
+    "name": "omelette",
+    "photo": "img-8186",
+    "width": 744,
+    "height": 744
+  },
+  {
+    "name": "pho",
+    "photo": "img-8310",
+    "width": 782,
+    "height": 782
+  },
+  {
+    "name": "quay",
+    "photo": "img-8310",
+    "width": 230,
+    "height": 782
+  },
+  {
+    "name": "hydrangea",
+    "photo": "img-8390",
+    "width": 766,
+    "height": 782
+  },
+  {
+    "name": "lean",
+    "photo": "img-1283",
+    "width": 624,
+    "height": 782
+  }
+]

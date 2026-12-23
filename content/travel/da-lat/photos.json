@@ -1,0 +1,478 @@
+[
+  {
+    "id": "img-2452",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAABQBACdASoPABQAPtFUo0uoJKMhsAgBABoJagCdMoMuzS2AXhPW/3E3V304AP3e80F12uoCD48VbpnJrV31AB8XH4ErpC9aTU8VUZKSVxNnjYOmeM9KEe5Ac6k0bjVurWKjLtR8bXdjnldrOetPatNcYxqSHRw8btfagD82rqmHsbIoAUN7Pq+e8iq2DL3JCLromypNuK2U8qCQ28oGHb7Msi1//0kAAAA=",
+    "tone": {
+      "a": -0.0176,
+      "b": -0.0583
+    },
+    "takenAt": "2026-10-23T09:42:01",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/1140",
+    "iso": 32
+  },
+  {
+    "id": "img-2460",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAADwAwCdASoPABQAPtFUo0uoJKMhsAgBABoJbACdG1jAM42RcQ36LoyYAPe8SDdakmm9mJqnaE03x8Nle7AN0kyB2YjBcZNPsZBZaZhEhEcX0IdOhOHhwYr8v1IbXtkwFz71kIRgdhXRh1pPoPBW+kT3ZIxbXP6cEaQd5qRZ6VHC7U28z6vAvxtcry8gzsMfIR8Z96zQYGHqy7Yuo6lIKIPf57oNQAAA",
+    "tone": {
+      "a": -0.0144,
+      "b": -0.0541
+    },
+    "takenAt": "2026-10-23T09:45:21",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/1976",
+    "iso": 50
+  },
+  {
+    "id": "img-2463",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAAAwBACdASoPABQAPtFUo0uoJKMhsAgBABoJbACdG1/DybkJhFSmR9fiSFAA9gST+0ILo1zVi/RVP1KC2K/ch1Key43gB/Gve4KPjtvaQqfP7pNbOZsk2RyBPHV/XY7NSU9rvF/mwbs35WwjTbHJK5dPuknvsr693ft3RdH9TTk6xt89blrqqAt/tP0oF5JpKiKcbhTC+2QoTSZOiUZfbY2ZZSzMNRZgAAA=",
+    "tone": {
+      "a": -0.0128,
+      "b": -0.0548
+    },
+    "takenAt": "2026-10-23T09:45:31",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/1188",
+    "iso": 50
+  },
+  {
+    "id": "img-8099",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAABwBACdASoPABQAPtFUo0uoJKMhsAgBABoJQBdgMXmavzpUJ4WHgmSE2tA2AAD89hfENcTEyk8ZBAkenKxX09o1+Z7lhP9ilgbUHvdtuhOuUsbCOzuohN2xWOSa5vIIJ6RJCzUA4+SGI1CGe3hbRMbFsz7lNW6NUIdEfLu98dnvba64p6aogEZNAAA=",
+    "tone": {
+      "a": 0.0158,
+      "b": 0.003
+    },
+    "takenAt": "2026-10-23T09:52:44",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/149",
+    "iso": 32
+  },
+  {
+    "id": "img-8135",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoPABQAPtFWo0uoJKMhsAgBABoJYgCdMoADThSevZnMuk45sWAA/iKB/iD18X7b7oYupxloPH+IfOLXA2RhqynX/8opIf4xAXXI/annqsP8fX0jxnh7Pe83WYOrF78t/3/kbl63w5AgaX8XVAX4TH4PIgAAAA==",
+    "tone": {
+      "a": -0.0184,
+      "b": -0.0475
+    },
+    "takenAt": "2026-10-23T11:00:07",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 29,
+    "aperture": 1.6,
+    "shutter": "1/7937",
+    "iso": 50
+  },
+  {
+    "id": "img-8156",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoPABQAPtFUo0uoJKMhsAgBABoJZACsMoRwBtABeynmwkvCadW/YcAA4vAkDkPKNpxXTpUKGw+MRhT0zNLdMuQDeqlzF6JODtHzVKO3S8EE2lObszf2aTHIinL+jT0d2fl1RMN1rTePxftH0naN1N05dBDU0dIakovGio24d8dDJiK/OK68AA==",
+    "tone": {
+      "a": -0.0201,
+      "b": 0.0252
+    },
+    "takenAt": "2026-10-23T11:06:24",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 28,
+    "aperture": 1.6,
+    "shutter": "1/141",
+    "iso": 32
+  },
+  {
+    "id": "img-8186",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAABwBACdASoLABQAPtFUo0uoJKMhsAgBABoJagCxDMggwhNsgSv+kuaWMJc0QAD7+j8dG/Ck4vjis7BIp5azejCkyClV/VmpZksTANp5PlHL73Le/l22tKSAifBNsuBDOzinNWO/V4/wD4VizkTUOskUKND1bamuB/Y51La+yT+7dVLo+D51/N3R+vRN3EwidhkpZjdeN+mUAA==",
+    "tone": {
+      "a": -0.0005,
+      "b": 0.0192
+    },
+    "takenAt": "2026-10-23T11:38:00",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/121",
+    "iso": 50
+  },
+  {
+    "id": "img-8304",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAADQAwCdASoPABQAPtFUo0uoJKMhsAgBABoJZwABHuqZzJA0ILYfZAAA/v7iMANrMbg3lEdH7QQMLtMxg2wxlLeUNe5r61aquZALPS04DvXe/xo/RyXE+AAA",
+    "tone": {
+      "a": -0.0005,
+      "b": 0.0046
+    },
+    "takenAt": "2026-10-23T20:30:40",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 21,
+    "aperture": 2.4,
+    "shutter": "1/60",
+    "iso": 1000
+  },
+  {
+    "id": "img-8310",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABwBACdASoLABQAPtFUo0uoJKMhsAgBABoJZgCsMoAlmhb0zj1kXEELt3drAADOPeJyilufEL4mY+qb9C6ZW7H/XvYQt9H7yziaVBsR0BTLNL+/0/F+3EmlQKyu/B6SCC2DQXjWR0XJplU6vhwNjjmkAISO+3+6oPdEzxT+dKa/y/5E6MmVfmm3lNWXpl/ZCVxFjwJ8RlpK9vtIV0GmLt5ZkAAAAA==",
+    "tone": {
+      "a": 0.0079,
+      "b": 0.0284
+    },
+    "takenAt": "2026-10-24T08:57:22",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/121",
+    "iso": 50
+  },
+  {
+    "id": "img-8357",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAwBACdASoPABQAPtFUo0uoJKMhsAgBABoJZgCdL1yB2yrT5NDA1eq/RbgA/fA2yXATI5C+h0LhCqma3autws+r7KuNq+uZCyiA22yXAV68Kgnk3sl/Dz8HZYvlCbLYIfp4i9Sx3SAD4jnKdAe/PhblL68QfCeyQlBcRXyWsTcyCybyn/l9hE29kln/Uw60o7vh6WrgAAA=",
+    "tone": {
+      "a": -0.0155,
+      "b": 0.0208
+    },
+    "takenAt": "2026-10-24T10:34:59",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/842",
+    "iso": 50
+  },
+  {
+    "id": "img-8390",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAADwAwCdASoPABQAPtFUo0uoJKMhsAgBABoJaACdABxoV32LP5YavCKIAP2dYMici1O+DT8Qar83CIbDlGLjW0tBS8q91fQ/M6Dv9ubhqp/gTO8bv5TMRB+87BH5z+wVfzIf1P+qqWA7tx65QPAPsKfEsxQvPCv0BXgRHILAYn0iR2t1hFSCKFq5Q4AAAA==",
+    "tone": {
+      "a": -0.0142,
+      "b": 0.0422
+    },
+    "takenAt": "2026-10-24T10:40:10",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/3344",
+    "iso": 50
+  },
+  {
+    "id": "img-8414",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwAwCdASoPABQAPtFUo0uoJKMhsAgBABoJQBdgA643lldNZygHAAD+oVHN+8yG04B/SIPliXhsRKArbZrV7XH4JpY+0BGAoPM/lQrCrPjUhgtzGuciISoNctrFlmuInJvokmfEBcyAwGXYMU7kvJhzukIUP8NWt75JiUgtuc8GX9dHiMMC6k/L7ogBQAAA",
+    "tone": {
+      "a": -0.006,
+      "b": 0.0311
+    },
+    "takenAt": "2026-10-24T10:58:20",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/2288",
+    "iso": 50
+  },
+  {
+    "id": "img-1260",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwAwCdASoPABQAPtFUo0uoJKMhsAgBABoJbACdL1yBn4xPlyVGuKxAAP7h7qN/FG3ic2U6On15ZhXY0B1daXfbLxAfK572ytyxsQ9/s5gBcOznCj4EW0wJh9lOlX/vNjHoAtqXiN/RxKNpXmf8bE+Hz+DvGof+GLXXckgsMCfy4BGfafcrUflBdyr7uhQ6nXXEHsUqjL1ZhIAA",
+    "tone": {
+      "a": -0.0191,
+      "b": 0.0149
+    },
+    "takenAt": "2026-10-24T11:05:54",
+    "camera": "Apple iPhone 17",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/945",
+    "iso": 64,
+    "coords": [
+      12.03,
+      108.36
+    ]
+  },
+  {
+    "id": "img-1263",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoPABQAPtFUo0uoJKMhsAgBABoJbACdH8ACTmUg3px4kmlrGoEAAP7XlvFdTRxD2bE1J4kV2TMUMZFyN6kY2se7Y/hlvUTE2cfrFttH/DWSB2lqFMPQFoBz5uckKL67IWL/9WL/7KQuD5JeTvL7+YAMjnu5Mw3oYt59hD89Som6n36Tzk9tqWDjLoN09tEbLLlZSeKoqArKuqS7oywAAA==",
+    "tone": {
+      "a": -0.0189,
+      "b": 0.014
+    },
+    "takenAt": "2026-10-24T11:05:56",
+    "camera": "Apple iPhone 17",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/945",
+    "iso": 64,
+    "coords": [
+      12.03,
+      108.36
+    ]
+  },
+  {
+    "id": "img-1283",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoPABQAPtFUo0uoJKMhsAgBABoJaACdACPzpqUILeh3gh+mL/yAAP7XmERmWOVmkyUiMwG5ISSsQ7sNMvEqz2BD74h+l62egqYQ0bnKPgfbzTliiG1Cc8f+/LCJaRqPWFNzve5avAL1727/1BAZyz9JP9L8wHB6f4XffxBVdQrGNwWcguHMHL8CHJ2T3kmpWR4weV4Rm6BRAAAA",
+    "tone": {
+      "a": -0.0183,
+      "b": 0.0143
+    },
+    "takenAt": "2026-10-24T11:06:16",
+    "camera": "Apple iPhone 17",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/945",
+    "iso": 64,
+    "coords": [
+      12.03,
+      108.36
+    ]
+  },
+  {
+    "id": "img-8426",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADQAwCdASoLABQAPtFUpEuoJKOhsAgBABoJQBOl65AvGdokdhXn0SAA+FRnBDsmxV8F7+JgnAOYvSU/XdjVBmhVQhtLPGI4PIY/3kzBGd3S+GJljWjDkRqiFGpe+rPcd9Tr40CvuIug6IG9wLI5OYlK4bcphEJq8oAAAA==",
+    "tone": {
+      "a": -0.0165,
+      "b": 0.0185
+    },
+    "takenAt": "2026-10-24T11:20:43",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/2049",
+    "iso": 32
+  },
+  {
+    "id": "img-8428",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADQAwCdASoLABQAPtFWpEuoJKOhsAgBABoJQBOgA3KGn6HlsSxNPsAA/IxRXNiornLzpGu06jNIQbK2VxhiZ8uo8mRl3ejiqDTWTfLjvEWtVsPgp3tT1DTUiLcVckQV4x23Xrr7yOw/7eD24AA=",
+    "tone": {
+      "a": -0.0158,
+      "b": 0.0288
+    },
+    "takenAt": "2026-10-24T11:20:46",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/1715",
+    "iso": 32
+  },
+  {
+    "id": "img-8435",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoLABQAPtFUo0uoJKMhsAgBABoJQBOgA22MItME9tvSTWO/sAD2pwb6xhwzxvYNgXZe+029WljdS9uYcLiA1gB6SBpqjeHG8RasnC6jpEhjzjImH57ptx5rb880TePExpoX4r6yED5q0k35mgA=",
+    "tone": {
+      "a": -0.018,
+      "b": 0.0266
+    },
+    "takenAt": "2026-10-24T11:20:58",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/1493",
+    "iso": 32
+  },
+  {
+    "id": "img-8459",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoPABQAPtFUo0uoJKMhsAgBABoJQA7gAIBLj49X0aHu6e4AAP7hnbYNadvC+7nhk9jROfodW83s8eyuY+kT5L7Eo9biYL5voETgnPqrANRSZfMEEcnOWTfIAAA=",
+    "tone": {
+      "a": -0.0163,
+      "b": -0.0017
+    },
+    "takenAt": "2026-10-24T11:32:18",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 29,
+    "aperture": 1.6,
+    "shutter": "1/7407",
+    "iso": 50
+  },
+  {
+    "id": "img-8465",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoPABQAPtFUo0uoJKMhsAgBABoJYgC7ACG5LoBbj3doUAD+182VYYeo/yvlKtZhEqHy2CKQw/P2Sbf3FIiERtw7bHqdRFLi8lcnUvIzXVFRsEvqViauR8XTG14lSMFma/tOPXKoht7OaQAA",
+    "tone": {
+      "a": -0.0221,
+      "b": 0.0154
+    },
+    "takenAt": "2026-10-24T11:32:26",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 29,
+    "aperture": 1.6,
+    "shutter": "1/4717",
+    "iso": 32
+  },
+  {
+    "id": "img-8473",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAACwAwCdASoLABQAPtFUo0uoJKMhsAgBABoJQBWAAsyXSSJulkOUwAD3OyK7avRguPhTNzYCrx2m5h4Gni7E4qW9S9tYHQ55BezE+62+S2o4UsoRmf0UbZLIAAA=",
+    "tone": {
+      "a": -0.0215,
+      "b": 0.0293
+    },
+    "takenAt": "2026-10-24T11:38:40",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/3086",
+    "iso": 32
+  },
+  {
+    "id": "img-8474",
+    "width": 1125,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAAAQBACdASoLABQAPtFUo0uoJKMhsAgBABoJQBOnKCcAAOjVMkVUxrCAAAD3fXeJQHUS42pU5Kj0fruesSA7byJnZuJ00K2O18zW1nL5mA9NJW5W7PfbgRdtAAA=",
+    "tone": {
+      "a": -0.0211,
+      "b": 0.0249
+    },
+    "takenAt": "2026-10-24T11:38:41",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 32,
+    "aperture": 1.6,
+    "shutter": "1/3086",
+    "iso": 32
+  },
+  {
+    "id": "img-8517",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAAAQBACdASoPABQAPtFUo0uoJKMhsAgBABoJQBOmUABr7QV4CTMWnSzVAAD+bJPxd61EobK3MDN9mTK3hShm+cXA3KV9zM+fgyDVZJ20zCFC9tuLT9p/h1ZENkjgt1BARvkJvqOAJU+hgSa2ObcSoYxs3SwUSjtzvQEYN5wAAAA=",
+    "tone": {
+      "a": -0.0134,
+      "b": 0.0044
+    },
+    "takenAt": "2026-10-24T11:43:53",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 24,
+    "aperture": 2.4,
+    "shutter": "1/1597",
+    "iso": 25
+  },
+  {
+    "id": "img-8575",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoPABQAPtFUo0uoJKMhsAgBABoJYwCdAdwAsZET4tMiZLy3FagAAP7w3qY0FMfbzFbc6ofqcKuyuRlvopKoIHdzl3T70yg/cCajYzE58MNrSr9CIOVvQZo7qb2med83ygFOr6PqsfTYdD2vEuAAQEQgwkAAAA==",
+    "tone": {
+      "a": 0.0039,
+      "b": 0.021
+    },
+    "takenAt": "2026-10-24T12:16:34",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/149",
+    "iso": 32
+  },
+  {
+    "id": "img-8576",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoPABQAPtFUo0uoJKMhsAgBABoJQBOmUFH/ATD4AhUhynQgcTrAAP71fBqoVFxXdV1ig+JK0R7io4eB36IVvTbYAqzI9KbYanj2GUbBRKvqGPylwbd5UQopg29rjKd8QwBdh87Nl+OxG9CT1fIAOFI+qZ32ZfAB0eZvYK2ZF5kf8jt1M98xNGS7Is/bqGgA",
+    "tone": {
+      "a": 0.0084,
+      "b": 0.0287
+    },
+    "takenAt": "2026-10-24T12:21:17",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/115",
+    "iso": 125
+  },
+  {
+    "id": "img-8577",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAwBACdASoPABQAPtFUo0uoJKMhsAgBABoJQBOgO4Ael65WsOsgjjoBdgAA/qlEs5M1VcmpKaQR5ZhABW/mNGX0s9ORP7UlndfR/aXBfBY0xSDYKn6EicXHBYikLIjazGw50NB7kL3VbpU61rQ7ePhgT7NBmzLR0hoqCDHaVZ+TE7sRnBYAAA==",
+    "tone": {
+      "a": 0.0055,
+      "b": -0.0053
+    },
+    "takenAt": "2026-10-24T12:23:51",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/60",
+    "iso": 160
+  },
+  {
+    "id": "img-8582",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoPABQAPtFUo0uoJKMhsAgBABoJYwCdOUAA43lDK2w17SyZNeNcdgAA/vKoPHnwn+9BzmV1LUhqSk+dr/AKKrh6qIbpvWWurvhUm9nB/kO3ueQJoe6hQ2ij7X37L1M7V2Miwfwb76swq0JbRgAAAA==",
+    "tone": {
+      "a": 0.0128,
+      "b": 0.0259
+    },
+    "takenAt": "2026-10-24T12:24:37",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/60",
+    "iso": 200
+  },
+  {
+    "id": "img-8587",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoPABQAPtFUo0uoJKMhsAgBABoJQBOmUI7hIAAHtMdLnCmc2MAA/IkVNabGRRK0jQnOsyVFG5+GsLFwR+vlmMdMcqUSw8+N2fPEW6vjXI7B2iXFr1WbMsl0zLRxTqj81d+YeU/jXDBfCEj6g7wWZg70Zf/lxVsP7qbhwopcoAA=",
+    "tone": {
+      "a": -0.0024,
+      "b": -0.0074
+    },
+    "takenAt": "2026-10-24T12:27:33",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/1212",
+    "iso": 32
+  },
+  {
+    "id": "img-8657",
+    "width": 1500,
+    "height": 2000,
+    "blur": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBACdASoPABQAPtFUo0uoJKMhsAgBABoJaACdMoGv/jeBb/SaXSsyJzBnVcoDAiQA/tGe0R4NO0hrzZ5lEwodlo+QNP+BNgCaFIq38HorCFN6U0CyF+8SBD/lgLZPNUTCLiyKHvfcwUZ/SZRrawvRAonol0TS4h5pcacwogSOHB9WiFaVhmMxhkn46/3lXOUhlrGvt2dv9ZygWDC/7WDTcPQfenxgM0Su8p8MROTACQDEgXcSpvAA",
+    "tone": {
+      "a": 0.0069,
+      "b": 0.0234
+    },
+    "takenAt": "2026-10-25T08:12:52",
+    "camera": "Apple iPhone 12 Pro Max",
+    "focalLength": 25,
+    "aperture": 1.6,
+    "shutter": "1/284",
+    "iso": 40
+  }
+]

@@ -45,3 +45,6 @@ package-lock.json
 
 # CVs tailored to a job description by the cv-tailor skill (JD text, CV JSON, PDF)
 /cv-tailored/
+
+# Camera originals for the travel gallery (exact GPS) - only the imported WebP is published
+/travel-originals/

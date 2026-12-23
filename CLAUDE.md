@@ -1,11 +1,12 @@
 # Global Rules — Portfolio & Learning Blog
 
-Personal portfolio for Hậu Trần. Four parts share one Next.js app:
+Personal portfolio for Hậu Trần. Five parts share one Next.js app:
 
 - **Public site** — home, about, showcase, CV / resume.
 - **Blog** — learning notes that grow into per-topic roadmaps. Kubernetes and
   Three.js are live.
 - **Recipes** — a flat shelf of food and coffee notes.
+- **Travel** — a photo gallery at `/travel`: home, destinations, one page per trip.
 - **Admin** — a private, signed-in area (`/admin`) for the owner's work log.
   It is the only part backed by a database.
 
@@ -41,7 +42,7 @@ only applies to that one situation; see *Source Code Rules* below.
 | Styling | **Tailwind CSS v4** — CSS-first config in `src/app/globals.css` |
 | Components | **shadcn/ui** (`new-york`), Radix primitives, `lucide-react` icons |
 | Theme | `next-themes` — class on `<html>`, dark by default, toggle in the header |
-| Content | Markdown files in `content/` (blog, recipes), no CMS |
+| Content | Markdown files in `content/` (blog, recipes, travel), no CMS |
 | Markdown | `unified` — remark to rehype to **React elements** (`src/components/blog/markdown.tsx`) |
 | Database | **MongoDB** via the official `mongodb` driver — admin area only |
 | HTTP client | **axios** — browser calls via `~/lib/http-client`, server-to-external-API calls via `~/lib/http-server` |
@@ -200,6 +201,40 @@ Code that predates a convention and is deliberately **not** being renamed:
 - They are a flat shelf, deliberately separate from the blog loader: no
   `order:`, no planned nodes, no nesting. Do not merge the two loaders.
 
+### Travel photos
+
+- A trip is a folder in `content/travel/<slug>/`: `index.md` (place, `coords`,
+  cover, moments, captions, story) is written by hand, `photos.json` is generated.
+- Camera originals go in `travel-originals/<slug>/`, which git ignores. Never put
+  them in `public/`: they are large and carry exact locations.
+- Add photos with `pnpm travel:import travel-originals/<slug>`. It reads iPhone
+  HEIC as well as JPEG, writes web-sized WebP to `public/images/travel/<slug>/`
+  with all metadata stripped, and keeps the capture data (GPS rounded to about
+  1 km, or dropped with `--no-gps`) in the JSON. Photos already imported are
+  skipped; `--force` redoes them.
+- Each photo is of one thing: `me:` and `food:` in `index.md` list photo ids, and
+  the rest are places. `moments:` maps the photo a stop starts at to its name;
+  without it, pauses of 40 minutes split the day.
+- **Photos are shown small, everywhere.** They are phone photos and do not hold up
+  large: prints of about 100 to 230 px with a white edge and room around them, and
+  about 290 px in the viewer. No full-bleed or full-screen photo; the place name is
+  the only large thing on a page.
+- `/travel` is one long journal page about the latest trip: its name with cut-outs
+  on the letters, then a walk along a dotted line past every stop. A trip page has
+  all its photos by time, and `/travel/destinations` lists every trip beside a map.
+- Cut-outs come from `cutouts:` in `index.md` (outlines in pixels of the published
+  photo) through `pnpm travel:cut <slug>`, which needs the originals. `stand`, `sit`
+  and `dot` dress the name, `front` and `back` walk, `lean` leans on the first print
+  of its stop, and any other name lies next to its stop. All of them are optional.
+- The walk is laid out by `utils/travel-walk.ts`, once for a wide page and once for
+  a phone. Its line must only ever run downwards: scrolling reveals it by height.
+- Trips run north to south.
+- Pages are dotted paper in light and black album pages in dark, with one colour per
+  trip (`ink:`) for the lettering, the line and the map. All of it is tokens in
+  `app/travel/travel.css`; only the viewer takes the tone of its photo.
+- The map is projected at build time from `world-atlas` and fits itself to the
+  trips, so `country:` must match a Natural Earth name (`Vietnam`, `Japan`).
+
 ---
 
 ## Admin, Auth & Database
@@ -346,10 +381,12 @@ database out of everything else.
 ```
 content/
 ├── blog/              # markdown notes — the blog's source of truth
-└── recipes/           # flat shelf of recipe notes
+├── recipes/           # flat shelf of recipe notes
+└── travel/<slug>/     # one trip: index.md by hand, photos.json from travel:import
+travel-originals/      # camera originals, git-ignored; input of travel:import
 public/                # static assets served as-is (never put drafts here)
 └── code/<name>/       # exercise source, zipped on demand at /code/<name>.zip
-scripts/               # one-off Node scripts (seed-admin, seed-k8s-course)
+scripts/               # Node scripts (seed-admin, seed-k8s-course, import-travel-photos, cut-travel-photos)
 src/
 ├── app/               # App Router: routes, layouts, globals.css
 │   ├── _components/   # sections used only by the home page

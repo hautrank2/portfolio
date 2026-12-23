@@ -1,8 +1,10 @@
 /**
- * The site is dark only for now; `/cv` (and its editor) keeps the light / dark
- * switch, since a CV is often read or printed on light paper. The theme
- * provider forces dark everywhere else, and the header shows the toggle only
- * here. Widen this to bring the switch back elsewhere.
+ * The site is dark only for now. `/cv` (and its editor) keeps the light / dark
+ * switch, since a CV is often read or printed on light paper, and so does
+ * `/travel`, where some photos sit better on a light ground. The theme provider
+ * forces dark everywhere else. Widen this to bring the switch back elsewhere.
  */
+const switchablePaths = ["/cv", "/travel"];
+
 export const isThemeSwitchable = (pathname: string) =>
-  pathname === "/cv" || pathname.startsWith("/cv/");
+  switchablePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
