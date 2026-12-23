@@ -1,5 +1,6 @@
 import {
   CalendarDays,
+  CirclePlay,
   GraduationCap,
   Keyboard,
   Server,
@@ -22,6 +23,7 @@ const linkIcons = {
   website: SquareArrowOutUpRight,
   github: Github,
   api: Server,
+  demo: CirclePlay,
 } satisfies Record<ProjectLinkKindEnum, React.ElementType>;
 
 /** "Weather forecast" -> "WF", used by the no-screenshot placeholder. */

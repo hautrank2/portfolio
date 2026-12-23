@@ -1,5 +1,7 @@
+import type { CvProjectModel } from "./cv";
+
 /** The kinds of link a project card can show. */
-export type ProjectLinkKindEnum = "website" | "github" | "api";
+export type ProjectLinkKindEnum = "website" | "github" | "api" | "demo";
 
 export type ProjectLinkModel = {
   title: string;
@@ -30,4 +32,28 @@ export type ProjectModel = {
   end?: string;
   technologies: ProjectTechnologyModel[];
   links: ProjectLinkModel[];
+};
+
+export type ProjectImageModel = { src: string; alt: string };
+
+/** A personal project built with AI. */
+export type AiProjectModel = {
+  id: string;
+  title: string;
+  eyebrow: string;
+  description: string;
+  website: string;
+  github?: string;
+  /** Posts that show one part of the project at work. */
+  demos?: ProjectLinkModel[];
+  /** The first image is the cover. */
+  images?: ProjectImageModel[];
+  featured?: boolean;
+};
+
+/** Company work: the CV entry plus what a card needs. */
+export type WorkShowcaseModel = CvProjectModel & {
+  /** Slug of its `/project/<id>` page. */
+  id: string;
+  images: ProjectImageModel[];
 };

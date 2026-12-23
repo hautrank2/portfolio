@@ -320,6 +320,7 @@ database out of everything else.
 | `ADMIN_USERNAME`, `ADMIN_PASSWORD` | `scripts/seed-admin.mjs` only | never read by the app |
 | `GITHUB_TOKEN` | `lib/github.ts` | optional — raises the GitHub API rate limit; works unauthenticated without it |
 | `NEXT_PUBLIC_LAB_URL` | `components/blog/lab-demo.tsx` | optional — origin of the deployed threejs-lab; without it `![…](lab:…)` demos render only in dev (pointing at `http://localhost:3005`) and are left out of the build |
+| `HIDE_HOME_AVATAR` | `app/page.tsx` | optional — `TRUE` hides the avatar in the home page sidebar; read at build time, so a change needs a redeploy |
 | `ANTHROPIC_API_KEY` | `lib/anthropic.ts` | optional — without it `POST /api/github/review` answers `503`; each review is a paid Claude call |
 | `NEXT_PUBLIC_AGENT_WIDGET_URL`, `NEXT_PUBLIC_AGENT_WIDGET_KEY` | `components/layouts/agent-widget.tsx` | optional — the agent-lab chat widget (`https://<agent-lab-api>/api/public/widget.js`) and its public `pk_…` key; renders nothing unless both are set. The key is public by design — the agent-lab console limits it to this site's origin |
 
