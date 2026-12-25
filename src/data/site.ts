@@ -1,4 +1,5 @@
 import type {
+  CvDownloadModel,
   NavItemModel,
   ProfileModel,
   SocialModel,
@@ -33,6 +34,20 @@ export const profileData: ProfileModel = {
     href: "https://hcmute.edu.vn",
   },
 };
+
+/** The PDF versions offered on `/cv`. */
+export const cvDownloadData: CvDownloadModel[] = [
+  {
+    label: "Original",
+    description: "Full-size photo",
+    href: profileData.cv,
+  },
+  {
+    label: "Compact",
+    description: "Under 2 MB, for application forms",
+    href: "/cv/pdf/compact",
+  },
+];
 
 export const stackData: StackModel[] = [
   {
@@ -81,6 +96,7 @@ export const navData: NavItemModel[] = [
   { title: "Home", href: "/" },
   { title: "Blog", href: "/blog" },
   { title: "Demo", href: "/demo" },
+  { title: "Travel", href: "/travel" },
   { title: "Showcase", href: "/showcase" },
   { title: "CV", href: "/cv" },
 ];

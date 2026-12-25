@@ -42,8 +42,12 @@ export type AiProjectModel = {
   title: string;
   eyebrow: string;
   description: string;
-  website: string;
+  /** Leave out for a project with nothing to open in the browser. */
+  website?: string;
+  /** Set when `website` is a page about the project, not the running app. */
+  websiteLabel?: string;
   github?: string;
+  stack: string[];
   /** Posts that show one part of the project at work. */
   demos?: ProjectLinkModel[];
   /** The first image is the cover. */

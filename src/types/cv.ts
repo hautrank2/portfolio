@@ -74,3 +74,10 @@ export type CvModel = {
   experiences: CvExperienceModel[];
   projects: CvProjectModel[];
 };
+
+/** One PDF version in the download menu on `/cv`. */
+export type CvDownloadModel = {
+  label: string;
+  description: string;
+  href: string;
+};

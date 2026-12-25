@@ -8,8 +8,10 @@ import {
   SiClaude,
   SiDocker,
   SiDotnet,
+  SiElectron,
   SiFastapi,
   SiFigma,
+  SiGithubactions,
   SiGitlab,
   SiGooglegemini,
   SiJavascript,
@@ -25,6 +27,7 @@ import {
   SiTypescript,
 } from "react-icons/si";
 import { TbBrandCSharp } from "react-icons/tb";
+import { VscAzure } from "react-icons/vsc";
 import { cn } from "~/lib/utils";
 
 type TechBrand = {
@@ -53,6 +56,10 @@ const brands: Record<string, TechBrand> = {
   nestjs: { icon: SiNestjs, color: "#E0234E" },
   net: { icon: SiDotnet, color: "#512BD4" },
   dotnet: { icon: SiDotnet, color: "#512BD4" },
+  aspnetcorenet10: { icon: SiDotnet, color: "#512BD4" },
+  electron: { icon: SiElectron, color: "#47848F" },
+  azure: { icon: VscAzure, color: "#0078D4" },
+  githubactions: { icon: SiGithubactions, color: "#2088FF" },
   fastapi: { icon: SiFastapi, color: "#009688" },
   mongodb: { icon: SiMongodb, color: "#47A248" },
   postgresql: { icon: SiPostgresql, color: "#4169E1" },

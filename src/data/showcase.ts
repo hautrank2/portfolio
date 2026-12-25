@@ -38,7 +38,7 @@ export const workProjectData: WorkShowcaseModel[] = cvData.projects
     return { ...project, id, images: workImages[id] ?? [] };
   });
 
-export const aiProjectData: AiProjectModel[] = [
+const aiProjects: Omit<AiProjectModel, "stack">[] = [
   {
     id: "agent-lab",
     title: "Agent Studio",
@@ -55,6 +55,17 @@ export const aiProjectData: AiProjectModel[] = [
     ],
     images: [{ src: "/projects/agent-lab/system-architecture.png", alt: "Agent Studio system architecture" }],
     featured: true,
+  },
+  {
+    id: "hau-bench",
+    title: "HauBench",
+    eyebrow: "Desktop app · Windows & macOS",
+    description:
+      "A desktop app for projects made of many repositories: run and stop dev servers, read logs, use Git and a terminal, and check ports. Built with Electron and React, with a .NET backend on Azure for Google sign-in and cloud backup.",
+    // Its public page, with the downloads for Windows and macOS.
+    website: "https://claude.ai/artifact/1baeA2fv576zMiav4LW8Wi",
+    websiteLabel: "Product page",
+    github: "https://github.com/hautrank2/hau-bench",
   },
   {
     id: "history-atlas",
@@ -85,6 +96,12 @@ export const aiProjectData: AiProjectModel[] = [
     ],
   },
 ];
+
+// The stack is only written down in the CV; a project missing there shows no chips.
+export const aiProjectData: AiProjectModel[] = aiProjects.map((project) => ({
+  ...project,
+  stack: cvData.projects.find((item) => item.name === project.title)?.stack ?? [],
+}));
 
 /** Learning projects, mostly written by hand rather than with AI. */
 export const handBuiltProjectData = projectData.filter((project) => project.learning);

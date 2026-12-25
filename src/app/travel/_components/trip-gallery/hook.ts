@@ -2,13 +2,13 @@ import { useRef } from "react";
 import { useUrlParam } from "~/hooks";
 import type { PhotoKindType } from "~/types";
 import { looseCutouts, photoKindData } from "~/utils/travel-view";
+import { usePhotoParam } from "../photo-viewer/hook";
 import type { GalleryGroup, UseTripGalleryProps } from "./type";
 
 export const useTripGallery = ({ trip }: UseTripGalleryProps) => {
-  const [photoId, setPhotoId] = useUrlParam("photo");
+  const viewer = usePhotoParam();
   const [kindParam, setKindParam] = useUrlParam("kind");
   const galleryRef = useRef<HTMLDivElement>(null);
-  const pushed = useRef(false);
 
   const filters = photoKindData.flatMap(({ kind, label }) => {
     const count = trip.photos.filter((photo) => photo.kind === kind).length;
@@ -35,27 +35,15 @@ export const useTripGallery = ({ trip }: UseTripGalleryProps) => {
     filters,
     days: [...days],
     gridIdOf,
-    photoId,
+    ...viewer,
     // A link to a photo still works when the filter in the same address leaves it out.
-    viewerPhotos: photos.some((photo) => photo.id === photoId) ? photos : trip.photos,
+    viewerPhotos: photos.some((photo) => photo.id === viewer.photoId) ? photos : trip.photos,
 
     choose: (next: PhotoKindType | undefined) => {
       setKindParam(next);
       // The page just changed height under the visitor, so start the new selection from its top.
       const top = galleryRef.current?.getBoundingClientRect().top ?? 0;
-      if (top < 0) window.scrollTo({ top: window.scrollY + top, behavior: "instant" });
-    },
-    open: (id: string) => {
-      pushed.current = true;
-      setPhotoId(id, "push");
-    },
-    step: (id: string) => setPhotoId(id),
-    close: () => {
-      // Someone who arrived on a photo link has no gallery entry to go back to.
-      if (pushed.current) {
-        pushed.current = false;
-        window.history.back();
-      } else setPhotoId(undefined);
+      if (top < 0) galleryRef.current?.scrollIntoView({ behavior: "instant" });
     },
   };
 };

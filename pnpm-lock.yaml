@@ -137,6 +137,9 @@ importers:
       remark-rehype:
         specifier: ^11.1.2
         version: 11.1.2
+      sharp:
+        specifier: ^0.35.3
+        version: 0.35.3(@types/node@26.2.0)
       shiki:
         specifier: ^4.4.3
         version: 4.4.3
@@ -210,9 +213,6 @@ importers:
       sass:
         specifier: ^1.103.0
         version: 1.103.0
-      sharp:
-        specifier: 0.35.3
-        version: 0.35.3(@types/node@26.2.0)
       tailwindcss:
         specifier: ^4.3.3
         version: 4.3.3

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { cn } from "~/lib/utils";
 import { photoCount } from "~/utils/travel-view";
 import { PhotoPrint } from "../photo-print";
-import { TravelHeader } from "../travel-header";
 import { TravelMap } from "../travel-map";
 import { TripName } from "../trip-name";
 import { useDestinationList } from "./hook";
@@ -37,10 +36,9 @@ export const DestinationList = ({ trips, map }: DestinationListProps) => {
   const { rootRef, active, setActive, lines } = useDestinationList({ trips });
 
   return (
-    <div ref={rootRef} className="relative lg:grid lg:min-h-svh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-      <div className="flex flex-col lg:sticky lg:top-0 lg:h-svh lg:pb-8">
-        <TravelHeader current="/travel/destinations" />
-        <h1 className="px-(--gutter) pt-2 text-lg">
+    <div ref={rootRef} className="relative lg:grid lg:min-h-[calc(100svh-var(--header))] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <div className="flex flex-col lg:sticky lg:top-(--header) lg:h-[calc(100svh-var(--header))] lg:pb-8">
+        <h1 className="px-(--gutter) pt-6 text-lg">
           {trips.length === 1 ? "One destination so far" : `${trips.length} destinations, north to south`}
         </h1>
         <TravelMap

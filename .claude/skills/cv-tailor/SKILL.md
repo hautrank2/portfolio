@@ -20,6 +20,11 @@ sources, and nowhere else:
 - `src/data/cv.json` — the published CV, the main source.
 - `src/app/project/[id]/page.tsx` — longer case studies (metrics, details).
 - `src/data/projects.ts`, `src/data/experiences.ts` — side projects, dates.
+- `src/data/demos.ts` — hands-on demos, e.g. the AWS EKS deployment.
+- The user's own repos: the ones linked in `projects.ts`, or a path the user
+  gives. Read only. Check that the user wrote the part you cite
+  (`git shortlog`, `git blame`), and do not count framework boilerplate — the
+  sample tests NestJS generates are not "wrote unit tests".
 - What the user says in chat.
 
 Allowed: choose, reorder, shorten, merge, drop, and reword in the JD's own
@@ -42,9 +47,15 @@ it. "Used X once in a side project" does not become "experienced in X".
    - `title` — the JD's job title when it is true for the user, otherwise the
      closest true one (Full-stack Developer, Frontend Developer, UI/UX
      Designer, AI Builder…). Keep it short.
-   - `objective` — 2–3 short paragraphs aimed at this role and company. Keep
-     the real goals (AI agents in the short term, Product Owner later) only
-     where they help this JD; do not claim a goal the user never stated.
+   - `objective` — 3 short paragraphs:
+     1. Who the user is, in the JD's stack.
+     2. What sets them apart: joined products at the very start, before there
+        was a BA, so they can do BA work and work well with the PO. Add the
+        side projects that match the JD.
+     3. The short-term and long-term goals, **copied from the published CV**.
+        The user wants these kept. Do not write "I want to join <company>…".
+        If a goal pulls away from the JD, say so in the report and suggest a
+        wording; change it only on their yes.
    - `skills` — JD-relevant groups and items first; drop items that only add
      noise for this role. Never add one.
    - `experiences` — keep the job; reorder and reword highlights toward the JD.
@@ -54,7 +65,7 @@ it. "Used X once in a side project" does not become "experienced in X".
    - Keep `name`, contact fields, `links`, `education` and `avatar` as they are.
    - English at **B2 level**: short sentences, common words, one idea per
      sentence. Keep technology names and numbers exactly as in the sources.
-   - Aim for **2 pages, 3 at most** (the full published CV is 4). Cut the
+   - Aim for **2 pages, 3 at most** (the full published CV is 3). Cut the
      weakest highlights and projects before shrinking anything.
 5. **Render the PDF** with the site's template. The dev server must be running
    on `localhost:8080` (`pnpm dev`; start it with the preview tool if it is
@@ -67,10 +78,13 @@ it. "Used X once in a side project" does not become "experienced in X".
    ```
 
    `POST /api/cv/pdf` exists only in development and does not write any file
-   in the repo. Delete `body.json` afterwards.
+   in the repo. It scales the photo down, so the file is about 100 KB; job
+   sites often refuse more than 2 MB. Delete `body.json` afterwards.
 6. **Check the PDF**: it opens, and count its pages
    (`python -c "import re,sys;print(len(re.findall(rb'/Type\s*/Page[^s]',open(sys.argv[1],'rb').read())))" <pdf>`).
-   More than 3 → cut and render again.
+   More than 3 → cut and render again. Over 2 MB → the photo was not scaled;
+   if the code is right, the dev server is holding an old module: save
+   `cv-pdf.tsx` again and re-render. Then Read the PDF and look at every page.
 7. **Write `notes.md`** in the folder:
    - Match table: each must-have / nice-to-have → ✅ covered (where in the CV)
      / ⚠️ partly / ❌ gap.
@@ -84,7 +98,8 @@ it. "Used X once in a side project" does not become "experienced in X".
 
 - Edit `src/data/cv.json` or anything under `src/` for a single JD. If the user
   likes a new wording for every CV, offer to move it into `cv.json` — on
-  their yes only.
+  their yes only. When the user asks for a new fact in the main CV too, edit
+  `cv.json`, then check that `/cv/pdf` is still 3 pages.
 - Commit anything from `cv-tailored/`.
 - Stuff JD keywords into the CV where they are not true, or hide them in
   white text — both fail with a human reader.

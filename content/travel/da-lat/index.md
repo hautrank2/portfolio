@@ -9,8 +9,8 @@ ink: "#f2741b" # the orange of the hat
 # Pieces cut out of the photos, in pixels of the published photo: `points` for an outline,
 # `round` for a dish (centre x, centre y, radius, or two radii for an oval). After a change
 # here: pnpm travel:cut da-lat
-# `stand`, `sit` and `dot` belong to the big name, `front` and `back` walk down the page.
-# Any other piece lies next to the photos of its own moment.
+# `stand`, `sit` and `dot` belong to the big name.
+# Any other piece lies loose among the photos.
 cutouts:
   stand:
     photo: img-8465

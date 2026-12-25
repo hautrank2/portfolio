@@ -190,3 +190,9 @@ export const getTripSummaries = (): TripSummaryModel[] =>
 /** The trip the home page is about: the latest one. */
 export const getLatestTrip = (): TripModel | undefined =>
   [...getAllTrips()].sort((a, b) => (b.start ?? "").localeCompare(a.start ?? ""))[0];
+
+/** The places in the header. The latest one is the home page of the gallery. */
+export const getTravelNav = (): Pick<TripSummaryModel, "slug" | "place" | "href">[] => {
+  const latest = getLatestTrip();
+  return getAllTrips().map(({ slug, place, href }) => ({ slug, place, href: slug === latest?.slug ? "/travel" : href }));
+};

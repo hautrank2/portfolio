@@ -17,6 +17,7 @@ import {
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import React from "react";
+import sharp from "sharp";
 import type { CvModel } from "~/types";
 import { isInternalUrl } from "~/utils/cv";
 
@@ -60,6 +61,11 @@ const color = {
   avatarBg: "#eef4f7",
 };
 
+// The photo is drawn larger than its frame; see `styles.avatar`.
+const AVATAR_SIZE = { width: 122, height: 183 };
+// Pixels per PDF point: 4 is 288 dpi, sharp in print.
+const AVATAR_DENSITY = 4;
+
 const styles = StyleSheet.create({
   page: {
     fontFamily: "BeVietnamPro",
@@ -100,8 +106,7 @@ const styles = StyleSheet.create({
   // Zoomed and anchored near the top so the 2:3 half-body cutout frames head and shoulders.
   avatar: {
     position: "absolute",
-    width: 122,
-    height: 183,
+    ...AVATAR_SIZE,
     left: -21,
     top: -5,
     objectFit: "cover",
@@ -264,17 +269,36 @@ const absoluteUrl = (url: string, origin: string | undefined) => {
  * at build time, where there is no origin to fetch `/img/avt.jpg` from. Full
  * URLs are left for react-pdf to download. A missing file drops the photo
  * rather than failing the whole document.
+ *
+ * react-pdf embeds the original as is, and a multi-megabyte PNG pushes the CV
+ * past the 2 MB limit of many job-application forms. `compact` scales the photo
+ * to its printed size first. JPEG has no alpha, so cutouts get the frame's
+ * colour.
  */
-const loadAvatar = (avatar: string) => {
+const loadAvatar = async (avatar: string, compact: boolean) => {
   if (!hasText(avatar)) return null;
   if (/^https?:\/\//.test(avatar)) return avatar;
 
   try {
-    const data = readFileSync(path.join(process.cwd(), "public", avatar));
-    const format: "png" | "jpg" = avatar.toLowerCase().endsWith(".png")
-      ? "png"
-      : "jpg";
-    return { data, format };
+    const file = path.join(process.cwd(), "public", avatar);
+    if (!compact) {
+      const format: "png" | "jpg" = avatar.toLowerCase().endsWith(".png")
+        ? "png"
+        : "jpg";
+      return { data: readFileSync(file), format };
+    }
+
+    const data = await sharp(file)
+      .rotate()
+      .resize({
+        width: AVATAR_SIZE.width * AVATAR_DENSITY,
+        height: AVATAR_SIZE.height * AVATAR_DENSITY,
+        fit: "cover",
+      })
+      .flatten({ background: color.avatarBg })
+      .jpeg({ quality: 88 })
+      .toBuffer();
+    return { data, format: "jpg" as const };
   } catch {
     return null;
   }
@@ -400,10 +424,13 @@ const Bullets = ({ items }: { items: string[] }) => (
   </>
 );
 
-export type CvPdfProps = { cv: CvModel };
+export type CvPdfProps = {
+  cv: CvModel;
+  /** Loaded beforehand: react-pdf components cannot be async. */
+  avatar: Awaited<ReturnType<typeof loadAvatar>>;
+};
 
-export const CvPdf = ({ cv }: CvPdfProps) => {
-  const avatar = loadAvatar(cv.avatar);
+export const CvPdf = ({ cv, avatar }: CvPdfProps) => {
   const contacts = (
     [
       {
@@ -647,4 +674,15 @@ export const CvPdf = ({ cv }: CvPdfProps) => {
   );
 };
 
-export const renderCvPdf = (cv: CvModel) => renderToBuffer(<CvPdf cv={cv} />);
+export type RenderCvPdfOptions = {
+  /** Shrink the photo so the file fits upload limits. Off by default. */
+  compact?: boolean;
+};
+
+export const renderCvPdf = async (
+  cv: CvModel,
+  { compact = false }: RenderCvPdfOptions = {}
+) =>
+  renderToBuffer(
+    <CvPdf cv={cv} avatar={await loadAvatar(cv.avatar, compact)} />
+  );

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { CvContactActions } from "~/components/cv/cv-contact-actions";
 import PageHeader from "~/components/layouts/page-header";
 import { cvData } from "~/data/cv";
-import { profileData } from "~/data/site";
+import { cvDownloadData } from "~/data/site";
 import { CvDocument } from "./_components/cv-document";
 
 export const metadata: Metadata = {
@@ -27,7 +27,7 @@ export default function CvPage() {
               name={cvData.name}
               phone={cvData.phone}
               email={cvData.email}
-              pdfHref={profileData.cv}
+              downloads={cvDownloadData}
             />
           </div>
         </PageHeader>

@@ -4,7 +4,6 @@ import Link from "next/link";
 import React from "react";
 import PageHeader from "~/components/layouts/page-header";
 import { Button } from "~/components/ui/button";
-import { cvData } from "~/data/cv";
 import { projectData } from "~/data/projects";
 import { aiProjectData, handBuiltProjectData, workProjectData } from "~/data/showcase";
 import type { ProjectModel } from "~/types";
@@ -53,11 +52,10 @@ const groups: { id: string; title: string; description: string; projects: Showca
         title: project.title,
         eyebrow: project.eyebrow,
         desc: project.description,
-        // The stack is only written down in the CV; a project missing there shows no chips.
-        technologies: cvData.projects.find((item) => item.name === project.title)?.stack ?? [],
+        technologies: project.stack,
         images: project.images ?? [],
         links: [
-          { title: "Website", kind: "website", url: project.website },
+          ...(project.website ? [{ title: project.websiteLabel ?? "Website", kind: "website" as const, url: project.website }] : []),
           ...(project.github ? [{ title: "GitHub", kind: "github" as const, url: project.github }] : []),
           ...(project.demos ?? []).map((demo) => ({ ...demo, title: `Demo: ${demo.title}` })),
         ],
@@ -86,11 +84,11 @@ export default function ShowcasePage() {
         description="Products I work on at VNTT, projects I build with AI, and the ones I coded by hand to learn. Select an image to see it full size."
       />
 
-      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 lg:px-16">
-        <div className="space-y-16">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-8 lg:px-16">
+        <div className="space-y-12">
           {groups.map((group) => (
             <section key={group.id} aria-labelledby={group.id}>
-              <div className="mb-6 flex items-end justify-between gap-4 border-b border-border pb-4">
+              <div className="mb-4 flex items-end justify-between gap-4 border-b border-border pb-3">
                 <div>
                   <h2 id={group.id} className="text-xl font-bold tracking-tight">
                     {group.title}
@@ -101,7 +99,7 @@ export default function ShowcasePage() {
                   {String(group.projects.length).padStart(2, "0")} / PROJECTS
                 </span>
               </div>
-              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {group.projects.map((project) => (
                   <ProjectCard3D key={project.id} project={project} />
                 ))}

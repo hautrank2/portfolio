@@ -31,7 +31,8 @@ export async function POST(request: Request) {
     return Response.json({ error: "Body is not a CV." }, { status: 400 });
   }
 
-  const pdf = await renderCvPdf(cv);
+  // These files are uploaded to job sites, which often cap them at 2 MB.
+  const pdf = await renderCvPdf(cv, { compact: true });
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

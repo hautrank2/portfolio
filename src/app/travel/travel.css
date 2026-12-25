@@ -6,6 +6,7 @@
  */
 .travel {
   --rail: clamp(19rem, 25vw, 25rem);
+  --header: 3.5rem;
   --gutter: 1.25rem;
 
   --ink: oklch(0.69 0.18 48);
@@ -51,6 +52,7 @@
 @media (min-width: 64rem) {
   .travel {
     --gutter: 2rem;
+    --header: 4rem;
   }
 }
 
@@ -149,80 +151,109 @@
   width: 0.4em;
 }
 
-/* ---------- the walk ---------- */
+/* ---------- the scatter ---------- */
 
-/* Boxes are laid out by travel-walk.ts, in units of a stage 390 or 1200 wide. */
-.walk {
+/*
+ * Boxes are laid out by travel-scatter.ts, in units of a stage 390, 760 or 1200 wide.
+ * Every box carries its place at all three widths, so the page needs no script to lie right.
+ */
+.scatter {
   container-type: inline-size;
 }
 
-.walk-stage {
+.scatter-stage {
   --u: calc(100cqw / 390);
   position: relative;
+  isolation: isolate;
   height: calc(var(--nh) * var(--u));
 }
 
-.walk-box {
+.scatter-box {
+  --x: var(--nx);
+  --y: var(--ny);
+  --w: var(--nw);
   position: absolute;
-  left: calc(var(--nx) * var(--u));
-  top: calc(var(--ny) * var(--u));
-  width: calc(var(--nw) * var(--u));
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
 }
 
-.walk-box[data-narrow="off"],
-.walk-line[data-shape="wide"] {
-  display: none;
+.scatter-piece {
+  z-index: var(--z);
+  outline-offset: 4px;
+  animation: land 0.5s calc(var(--nth) * 22ms) cubic-bezier(0.2, 1.1, 0.4, 1) both;
 }
 
-.walk-line {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* Whatever is being looked at comes to the top of the heap. */
+.scatter-piece:hover,
+.scatter-piece:focus-visible {
+  z-index: calc(var(--z) + 1000);
 }
 
-/* He goes behind the prints and comes out on the other side. */
-.walk-figure {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: calc(36 * var(--u));
-  /* Where the line begins, until the first scroll moves him. */
-  transform: translateX(calc(var(--nx) * var(--u)));
-  translate: -50% -92%;
+.scatter-piece:focus-visible {
+  outline: 2px solid var(--ring);
 }
 
-.walk-figure[data-facing="front"] > :last-child,
-.walk-figure[data-facing="back"] > :first-child {
-  visibility: hidden;
+.scatter-stage[data-shuffled] .scatter-piece {
+  transition-property: left, top, width;
+  transition-duration: 0.8s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@container (min-width: 48rem) {
-  .walk-stage {
+/* Above every photo that was thrown, below one that was picked up. Only what is on it takes the pointer. */
+.scatter-name {
+  z-index: 90;
+  pointer-events: none;
+}
+
+.scatter-name :is(button, .sticker) {
+  pointer-events: auto;
+}
+
+/*
+ * As wide as the clearing. The padding is for whoever sits on the last letter; below, the
+ * dish under ạ hangs over the text on a phone, and beside it on anything wider.
+ */
+.scatter-lettering {
+  padding-top: 0.1em;
+  margin-bottom: 0.24em;
+  font-size: calc(var(--w) * var(--u) / var(--em));
+}
+
+@container (min-width: 34rem) {
+  .scatter-stage {
+    --u: calc(100cqw / 760);
+    height: calc(var(--mh) * var(--u));
+  }
+
+  .scatter-box {
+    --x: var(--mx);
+    --y: var(--my);
+    --w: var(--mw);
+  }
+
+  .scatter-lettering {
+    margin-bottom: 0.06em;
+  }
+}
+
+@container (min-width: 62rem) {
+  .scatter-stage {
     --u: calc(100cqw / 1200);
     height: calc(var(--wh) * var(--u));
   }
 
-  .walk-box,
-  .walk-box[data-narrow="off"] {
-    display: block;
-    left: calc(var(--wx) * var(--u));
-    top: calc(var(--wy) * var(--u));
-    width: calc(var(--ww) * var(--u));
+  .scatter-box {
+    --x: var(--wx);
+    --y: var(--wy);
+    --w: var(--ww);
   }
+}
 
-  .walk-line[data-shape="wide"] {
-    display: block;
-  }
-
-  .walk-line[data-shape="narrow"] {
-    display: none;
-  }
-
-  .walk-figure {
-    width: calc(54 * var(--u));
-    transform: translateX(calc(var(--wx) * var(--u)));
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 1.4;
   }
 }
 
@@ -239,12 +270,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .stuck {
+  .stuck,
+  .scatter-piece {
     animation: none;
   }
 
-  /* Nobody walks, so the whole line is drawn. */
-  .walk-line path {
-    clip-path: none;
+  .scatter-stage[data-shuffled] .scatter-piece {
+    transition: none;
   }
 }

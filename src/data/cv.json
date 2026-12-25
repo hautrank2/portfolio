@@ -104,7 +104,7 @@
     },
     {
       "label": "Tools",
-      "items": ["GitLab", "Docker"]
+      "items": ["GitLab", "GitHub Actions", "Docker", "Azure", "Vitest"]
     },
     {
       "label": "English",
@@ -121,7 +121,7 @@
         "Built web platforms for Smart City, industrial parks and smart factories. They monitor energy, environment, wastewater and security in large industrial parks in Binh Duong.",
         "Joined at the start, before the team had a BA. Worked directly with the PO to understand the requirements and plan the product.",
         "Was in charge of the frontend and UI/UX of three products at the same time (React, Angular) and also worked on the FastAPI backend.",
-        "Worked every day with the AI, Data, BA and Automation teams to turn detection models, data pipelines and user needs into product features."
+        "Worked every day with the AI, Data, BA and Automation teams to turn detection models, data pipelines and user needs into product features, in Agile two-week sprints."
       ]
     }
   ],
@@ -131,13 +131,14 @@
       "kind": "Work project",
       "period": "Sep 2024 - Present",
       "role": "Frontend, UI/UX, FastAPI backend",
-      "stack": ["React", "hls.js", "FastAPI", "shadcn/ui", "Tailwind CSS"],
+      "stack": ["React", "TypeScript", "hls.js", "FastAPI", "shadcn/ui", "Tailwind CSS", "Vitest"],
       "highlights": [
         "Built an API server to manage cameras, users and gateways, and to receive a large amount of event data.",
         "Restructured a messy FastAPI codebase into clear layers (controller, service, repository). Made responses faster by using simpler algorithms and removing repeated work.",
         "Built a React camera player that supports several protocols: HLS with hls.js by default, with MSE over WebSocket and MP4 as fallbacks. It plays 32 live streams on one screen.",
         "Kept live video close to real time: when it falls behind, the player speeds up or jumps to the live point. It also recovers from network and video errors by retrying with longer and longer waits.",
-        "Showed stats for each stream (FPS, bitrate, latency, buffer, dropped frames). Drew AI detection rules (lines, polygons, traffic lanes) exactly on top of the video, and showed about 2,000 camera and event markers on an interactive map."
+        "Showed stats for each stream (FPS, bitrate, latency, buffer, dropped frames). Drew AI detection rules (lines, polygons, traffic lanes) exactly on top of the video, and showed about 2,000 camera and event markers on an interactive map.",
+        "Wrote frontend unit tests with Vitest and React Testing Library for camera forms, smart search and object counting."
       ]
     },
     {
@@ -206,6 +207,19 @@
         "Built a document pipeline that splits files into chunks, creates embeddings with Gemini and stores them in MongoDB, with a Lab page to try different settings first.",
         "Streamed answers to the browser over AG-UI (server-sent events) and saved each conversation with its sources, tool calls and timing.",
         "Gave agents read-only tools to query SQL, MongoDB and files, and added a router that switches between Groq, Gemini, OpenRouter, Claude and Ollama."
+      ]
+    },
+    {
+      "name": "HauBench",
+      "kind": "Personal project",
+      "period": "Nov 2026 - Dec 2026",
+      "role": "Solo builder · desktop app and backend",
+      "url": "https://github.com/hautrank2/hau-bench",
+      "stack": ["Electron", "React", "TypeScript", "ASP.NET Core (.NET 10)", "MongoDB", "Azure", "GitHub Actions"],
+      "highlights": [
+        "Built and released a desktop app for Windows and macOS that manages projects made of many repositories: run and stop dev servers, read logs, use Git and a terminal, and check ports.",
+        "Built the .NET backend with Google sign-in and cloud backup, and deployed it to Azure App Service.",
+        "Set up GitHub Actions to build the installers, publish releases and deploy the API. Wrote 100+ tests with Vitest."
       ]
     },
     {

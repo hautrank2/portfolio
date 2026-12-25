@@ -219,15 +219,20 @@ Code that predates a convention and is deliberately **not** being renamed:
   large: prints of about 100 to 230 px with a white edge and room around them, and
   about 290 px in the viewer. No full-bleed or full-screen photo; the place name is
   the only large thing on a page.
-- `/travel` is one long journal page about the latest trip: its name with cut-outs
-  on the letters, then a walk along a dotted line past every stop. A trip page has
-  all its photos by time, and `/travel/destinations` lists every trip beside a map.
+- `/travel` is every photo of the latest trip at once, tipped out around its name in
+  no order: turned, overlapping, in mixed sizes. Pieces can be dragged, and a button
+  shuffles them. A trip page has the same photos by time, and `/travel/destinations`
+  lists every trip beside a map.
+- `TravelHeader` is sticky on every travel page: back, the places, the theme. Its nav
+  comes from `getTravelNav()`, so a new trip appears by itself. Back leaves `/travel`
+  for the page the visitor came from, not for the last photo they opened.
 - Cut-outs come from `cutouts:` in `index.md` (outlines in pixels of the published
   photo) through `pnpm travel:cut <slug>`, which needs the originals. `stand`, `sit`
-  and `dot` dress the name, `front` and `back` walk, `lean` leans on the first print
-  of its stop, and any other name lies next to its stop. All of them are optional.
-- The walk is laid out by `utils/travel-walk.ts`, once for a wide page and once for
-  a phone. Its line must only ever run downwards: scrolling reveals it by height.
+  and `dot` dress the name, and any other name lies loose among the photos. All of
+  them are optional.
+- The mess is laid out by `utils/travel-scatter.ts` at build time, once each for a
+  phone, a tablet and a desktop. It keeps photos of one moment apart and none of them
+  buried. For another first layout, change the seed in `app/travel/page.tsx`.
 - Trips run north to south.
 - Pages are dotted paper in light and black album pages in dark, with one colour per
   trip (`ink:`) for the lettering, the line and the map. All of it is tokens in

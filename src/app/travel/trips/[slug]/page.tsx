@@ -35,9 +35,9 @@ const TripPage = async ({ params }: PageProps<"/travel/trips/[slug]">) => {
 
   return (
     <div className="travel" style={inkStyle(trip.ink)}>
-      <TravelHeader current={trip.href} />
+      <TravelHeader current={trip.slug} />
       <div className="lg:grid lg:grid-cols-[var(--rail)_minmax(0,1fr)]">
-        <div className="px-(--gutter) pt-8 pb-6 lg:sticky lg:top-0 lg:flex lg:h-[calc(100svh-5rem)] lg:flex-col lg:justify-between lg:gap-8 lg:py-8">
+        <div className="px-(--gutter) pt-8 pb-6 lg:sticky lg:top-(--header) lg:flex lg:h-[calc(100svh-var(--header))] lg:flex-col lg:justify-between lg:gap-8 lg:py-8">
           <div>
             <TripName trip={trip} as="h1" className="text-[5.5rem] lg:text-[clamp(4.5rem,7vw,6.5rem)]" />
             <p className="mt-9 font-semibold">{[trip.region, trip.datesLabel].filter(Boolean).join(", ")}</p>

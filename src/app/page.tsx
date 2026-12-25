@@ -41,9 +41,14 @@ function ProjectCard({ project }: { project: AiProjectModel }) {
       <p className={styles.projectEyebrow}>{project.eyebrow}</p>
       <h3>{project.title}</h3>
       <p className={styles.projectDescription}>{project.description}</p>
+      {project.stack.length > 0 && (
+        <ul className={styles.projectStack} aria-label="Technologies">
+          {project.stack.map((tech) => <li key={tech}><TechIcon name={tech} size={14} />{tech}</li>)}
+        </ul>
+      )}
       <div className={styles.projectLinks}>
         {project.id === "agent-lab" && <Link href={`/project/${project.id}`}>View project <ArrowUpRight size={15} /></Link>}
-        {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">Live <Globe2 size={15} /></a>}
+        {project.website && <a href={project.website} target="_blank" rel="noopener noreferrer">{project.websiteLabel ?? "Live"} <Globe2 size={15} /></a>}
         {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer">Source <Github size={15} /></a>}
         {project.demos && <DemoLinks projectTitle={project.title} demos={project.demos} />}
       </div>

@@ -1,9 +1,32 @@
 import type { PanInfo } from "motion/react";
 import { useEffect, useRef, useState } from "react";
+import { useUrlParam } from "~/hooks";
 import type { UseViewerBodyProps } from "./type";
 
 /** Pixels a drag has to travel, or pixels per second it has to reach, to turn the page. */
 const SWIPE = { distance: 80, speed: 500 };
+
+/** Which photo is open. It lives in the address, so a photo has a link and the back button closes it. */
+export const usePhotoParam = () => {
+  const [photoId, setPhotoId] = useUrlParam("photo");
+  const pushed = useRef(false);
+
+  return {
+    photoId,
+    open: (id: string) => {
+      pushed.current = true;
+      setPhotoId(id, "push");
+    },
+    step: (id: string) => setPhotoId(id),
+    close: () => {
+      // Someone who arrived on a photo link has no gallery entry to go back to.
+      if (pushed.current) {
+        pushed.current = false;
+        window.history.back();
+      } else setPhotoId(undefined);
+    },
+  };
+};
 
 export const useViewerBody = ({ photos, photo, onStep }: UseViewerBodyProps) => {
   const stripRef = useRef<HTMLUListElement>(null);

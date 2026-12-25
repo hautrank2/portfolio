@@ -17,6 +17,9 @@ const linkIcons = {
   demo: CirclePlay,
 } satisfies Record<ProjectLinkKindEnum, React.ElementType>;
 
+/** Technology chips on a card; the rest are counted in a "+N" chip. */
+const maxTechnologies = 3;
+
 /** "Weather forecast" -> "WF", used by the no-screenshot placeholder. */
 const initials = (title: string) =>
   title
@@ -56,6 +59,8 @@ export type ProjectCard3DProps = {
  */
 const ProjectCard3D = ({ project, className }: ProjectCard3DProps) => {
   const [cover, ...more] = project.images;
+  const technologies = project.technologies.slice(0, maxTechnologies);
+  const hiddenTechnologies = project.technologies.slice(maxTechnologies);
   return (
     // Outside CardContainer: React events bubble through the viewer's portal,
     // so inside it the card would keep tilting under an open image.
@@ -68,7 +73,7 @@ const ProjectCard3D = ({ project, className }: ProjectCard3DProps) => {
       >
         <CardBody
           className={cn(
-            "surface group/card flex h-full w-full flex-col rounded-2xl border border-border/75 p-2.5",
+            "surface group/card flex h-full w-full flex-col rounded-xl border border-border/75 p-2",
             "transition-colors hover:border-primary/60 focus-within:border-primary/60",
             className
           )}
@@ -78,8 +83,8 @@ const ProjectCard3D = ({ project, className }: ProjectCard3DProps) => {
               giết luôn hiệu ứng tách lớp của cả thẻ. Item này không có con 3D
               nào nên bị ép flat cũng không sao. */}
           <CardItem
-            translateZ={100}
-            className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border/60 bg-muted"
+            translateZ={60}
+            className="relative aspect-[2/1] w-full overflow-hidden rounded-lg border border-border/60 bg-muted"
           >
             {cover ? (
               <>
@@ -88,21 +93,21 @@ const ProjectCard3D = ({ project, className }: ProjectCard3DProps) => {
                     src={cover.src}
                     alt={cover.alt}
                     fill
-                    sizes="(min-width: 1152px) 490px, (min-width: 768px) 50vw, 100vw"
+                    sizes="(min-width: 1024px) 320px, (min-width: 640px) 50vw, 100vw"
                     className="object-cover object-left-top"
                   />
                 </PreviewImage>
                 {more.length > 0 && (
-                  <div className="absolute bottom-2.5 right-2.5 flex gap-1.5">
+                  <div className="absolute bottom-2 right-2 flex gap-1">
                     {more.map((image) => (
                       // The zoom badge is as large as the thumbnail, so it is hidden here.
                       <PreviewImage
                         key={image.src}
                         src={image.src}
                         alt={image.alt}
-                        className="aspect-video w-16 overflow-hidden rounded-md border border-border bg-muted shadow-md [&>span]:hidden"
+                        className="aspect-video w-10 overflow-hidden rounded border border-border bg-muted shadow-md [&>span]:hidden"
                       >
-                        <Image src={image.src} alt="" fill sizes="64px" className="object-cover object-left-top" />
+                        <Image src={image.src} alt="" fill sizes="40px" className="object-cover object-left-top" />
                       </PreviewImage>
                     ))}
                   </div>
@@ -110,52 +115,68 @@ const ProjectCard3D = ({ project, className }: ProjectCard3DProps) => {
               </>
             ) : (
               <div className="grid h-full place-items-center bg-gradient-to-br from-primary/25 via-primary/5 to-transparent">
-                <span className="text-4xl font-extrabold uppercase tracking-tight text-foreground/25">
+                <span className="text-3xl font-extrabold uppercase tracking-tight text-foreground/25">
                   {initials(project.title)}
                 </span>
               </div>
             )}
           </CardItem>
 
-          <CardItem translateZ={60} className="mt-4 w-full px-3 sm:px-4">
-            <p className="font-mono text-xs text-signal">{project.eyebrow}</p>
-            <Typography variant="h3" className="mt-1.5 text-2xl font-bold">
+          <CardItem translateZ={40} className="mt-3 w-full px-2">
+            <p className="font-mono text-[11px] text-signal">{project.eyebrow}</p>
+            <Typography variant="h3" className="mt-0.5 text-base font-bold">
               {project.title}
             </Typography>
-            {project.role && <p className="mt-1 text-sm font-medium text-foreground/80">{project.role}</p>}
+            {project.role && (
+              <p title={project.role} className="truncate text-xs font-medium text-foreground/80">
+                {project.role}
+              </p>
+            )}
           </CardItem>
 
-          <CardItem translateZ={40} className="mt-2 w-full px-3 sm:px-4">
-            <Typography variant="p" className="text-muted-foreground">
+          <CardItem translateZ={30} className="mt-1.5 w-full px-2">
+            <Typography
+              variant="p"
+              title={project.desc}
+              className="line-clamp-2 text-[13px] leading-5 text-muted-foreground"
+            >
               {project.desc}
             </Typography>
           </CardItem>
 
-          <CardItem translateZ={30} className="mt-4 flex w-full flex-wrap gap-2 px-3 pb-5 sm:px-4">
-            {project.technologies.map((tech) => (
+          <CardItem translateZ={20} className="mt-2.5 flex w-full flex-wrap gap-1 px-2 pb-3">
+            {technologies.map((tech) => (
               <span
                 key={tech}
-                className="flex items-center gap-1.5 rounded-full border border-border/60 bg-background px-2.5 py-1 text-xs"
+                className="flex items-center gap-1 rounded-full border border-border/60 bg-background px-2 py-0.5 text-[11px]"
               >
-                <TechIcon name={tech} size={14} />
+                <TechIcon name={tech} size={12} />
                 {tech}
               </span>
             ))}
+            {hiddenTechnologies.length > 0 && (
+              <span
+                title={hiddenTechnologies.join(", ")}
+                className="rounded-full border border-border/60 bg-background px-2 py-0.5 text-[11px] text-muted-foreground"
+              >
+                +{hiddenTechnologies.length}
+              </span>
+            )}
           </CardItem>
 
           {/* `mt-auto` pins the links to the bottom so cards of different text
               lengths still line their footers up across the grid. */}
           <CardItem
-            translateZ={20}
-            className="mt-auto flex w-full flex-wrap items-center gap-x-4 gap-y-2 border-t border-border/60 px-3 py-3 sm:px-4"
+            translateZ={10}
+            className="mt-auto flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 border-t border-border/60 px-2 pb-1 pt-2"
           >
             {project.detailHref && (
               <Link
                 href={project.detailHref}
-                className="flex items-center gap-1.5 text-sm font-semibold text-signal transition-colors hover:text-foreground"
+                className="flex items-center gap-1 text-xs font-semibold text-signal transition-colors hover:text-foreground"
               >
-                View project
-                <ArrowRight size={15} />
+                Details
+                <ArrowRight size={13} />
               </Link>
             )}
             {project.links.map((link) => {
@@ -166,10 +187,12 @@ const ProjectCard3D = ({ project, className }: ProjectCard3DProps) => {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-signal"
+                  title={link.title}
+                  className="flex items-center gap-1 text-xs font-semibold text-muted-foreground transition-colors hover:text-signal"
                 >
-                  <Icon size={15} />
-                  {link.title}
+                  <Icon size={13} />
+                  {/* Demo titles are too long for a small card: icon only, named by the tooltip. */}
+                  <span className={cn(link.kind === "demo" && "sr-only")}>{link.title}</span>
                 </Link>
               );
             })}

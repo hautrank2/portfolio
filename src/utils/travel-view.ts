@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
-import type { PhotoKindType, TravelCutoutModel, TravelPhotoModel, TravelToneModel } from "~/types";
+import type { PhotoKindType, TravelCutoutModel, TravelPhotoModel, TravelToneModel, TripModel } from "~/types";
+import type { ScatterPiece } from "./travel-scatter";
 
 /** Shared by server and client components, so nothing here may touch the disk. */
 
@@ -37,9 +38,15 @@ export const exposureOf = (photo: TravelPhotoModel): string[] =>
     photo.iso && `ISO ${photo.iso}`,
   ].filter((part): part is string => Boolean(part));
 
-/** Cut-outs with a job of their own: on the letters of the name, or walking down the page. */
-const NAMED_PIECES = ["stand", "sit", "dot", "front", "back"];
+/** Cut-outs with a place of their own, on the letters of the name. */
+const NAMED_PIECES = ["stand", "sit", "dot"];
 
-/** The other cut-outs lie at the stop they were cut from. */
-export const looseCutouts = (cutouts: TravelCutoutModel[], momentId: string) =>
-  cutouts.filter((cutout) => cutout.momentId === momentId && !NAMED_PIECES.includes(cutout.name));
+/** The other cut-outs lie among the photos: all of them, or those of one stop. */
+export const looseCutouts = (cutouts: TravelCutoutModel[], momentId?: string) =>
+  cutouts.filter((cutout) => !NAMED_PIECES.includes(cutout.name) && (!momentId || cutout.momentId === momentId));
+
+/** Everything `scatter()` has to find a place for: the photos, then the loose cut-outs. */
+export const toScatterPieces = ({ photos, cutouts }: Pick<TripModel, "photos" | "cutouts">): ScatterPiece[] => [
+  ...photos.map(({ width, height, momentId }) => ({ ratio: width / height, group: momentId })),
+  ...looseCutouts(cutouts).map(({ width, height, momentId }) => ({ ratio: width / height, group: momentId, loose: true })),
+];

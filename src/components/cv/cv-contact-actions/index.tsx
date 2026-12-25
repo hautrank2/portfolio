@@ -1,7 +1,13 @@
 "use client";
 
-import { Check, Copy, Download, Mail, Share2 } from "lucide-react";
+import { Check, ChevronDown, Copy, Download, Mail, Share2 } from "lucide-react";
 import { Button } from "~/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "~/components/ui/dropdown-menu";
 import { cn } from "~/lib/utils";
 import { useCvContactActions } from "./hook";
 import type { CvContactActionsProps } from "./type";
@@ -29,13 +35,37 @@ export const CvContactActions = (props: CvContactActionsProps) => {
             Contact me
           </a>
         </Button>
-        {props.pdfHref && (
-          <Button asChild size={size} variant="outline" className="rounded-full">
-            <a href={props.pdfHref} download>
-              <Download />
-              Download PDF
-            </a>
-          </Button>
+        {props.downloads && (
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                type="button"
+                size={size}
+                variant="outline"
+                className="rounded-full"
+              >
+                <Download />
+                Download PDF
+                <ChevronDown />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {props.downloads.map((download) => (
+                <DropdownMenuItem key={download.href} asChild>
+                  <a
+                    href={download.href}
+                    download
+                    className="flex-col items-start gap-0.5"
+                  >
+                    <span className="font-medium">{download.label}</span>
+                    <span className="text-xs text-muted-foreground">
+                      {download.description}
+                    </span>
+                  </a>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
         <Button
           type="button"

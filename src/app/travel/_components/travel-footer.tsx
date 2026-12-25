@@ -13,8 +13,13 @@ export const TravelFooter = ({ className }: TravelFooterProps) => (
     )}
   >
     <p>Hậu Trần&apos;s travel photos</p>
-    <Link href="/" className="underline underline-offset-4 hover:text-foreground">
-      Back to the portfolio
-    </Link>
+    <p className="flex flex-wrap gap-x-6 gap-y-2">
+      <Link href="/travel/destinations" className="underline underline-offset-4 hover:text-foreground">
+        Every place on a map
+      </Link>
+      <Link href="/" className="underline underline-offset-4 hover:text-foreground">
+        Back to the portfolio
+      </Link>
+    </p>
   </footer>
 );

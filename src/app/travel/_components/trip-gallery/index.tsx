@@ -10,7 +10,7 @@ import type { MomentGroupProps, TripGalleryProps } from "./type";
 
 /** A stop: when, what, and its photos as small prints of one height. */
 const MomentGroup = ({ group: { moment, photos, cutouts }, withDay, layoutIdOf, onOpen }: MomentGroupProps) => (
-  <section id={`moment-${moment.id}`} data-moment={moment.id} className="scroll-mt-24">
+  <section id={`moment-${moment.id}`} data-moment={moment.id} className="scroll-mt-[calc(var(--header)+6rem)]">
     <h3 className="flex flex-wrap items-baseline gap-x-3 pb-3">
       <span className="text-sm text-muted-foreground tabular-nums">
         {[withDay && moment.dayShort, moment.time].filter(Boolean).join(", ")}
@@ -59,9 +59,9 @@ export const TripGallery = ({ trip }: TripGalleryProps) => {
         </div>
       )}
 
-      <div ref={galleryRef}>
+      <div ref={galleryRef} className="scroll-mt-(--header)">
         {filters.length > 1 && (
-          <div role="group" aria-label="Show" className="sticky top-0 z-10 -mx-(--gutter) flex h-14 items-center gap-5 bg-background px-(--gutter) lg:-ml-3 lg:h-16 lg:pl-3">
+          <div role="group" aria-label="Show" className="sticky top-(--header) z-10 -mx-(--gutter) flex h-14 items-center gap-5 bg-background px-(--gutter) lg:-ml-3 lg:h-16 lg:pl-3">
             {[{ kind: undefined, label: "All", count: trip.photoCount }, ...filters].map((filter) => (
               <button
                 key={filter.label}
