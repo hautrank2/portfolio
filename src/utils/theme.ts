@@ -4,7 +4,7 @@
  * `/travel`, where some photos sit better on a light ground. The theme provider
  * forces dark everywhere else. Widen this to bring the switch back elsewhere.
  */
-const switchablePaths = ["/cv", "/travel"];
+const switchablePaths = ["/cv", "/travel", "/me/model"];
 
 export const isThemeSwitchable = (pathname: string) =>
   switchablePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));

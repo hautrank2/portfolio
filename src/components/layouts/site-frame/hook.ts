@@ -3,7 +3,7 @@ import { usePathname } from "next/navigation";
 /** Full-screen 3D pages: the room on `/` and the book on `/about-2`. */
 const immersivePaths = ["/", "/about-2"];
 
-const standalonePaths = ["/travel", "/me/travel/dalat"];
+const standalonePaths = ["/travel", "/me/travel/dalat", "/me/model"];
 
 export const useSiteFrame = () => {
   const pathname = usePathname();
