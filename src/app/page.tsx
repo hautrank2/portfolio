@@ -7,10 +7,12 @@ import { CardMotion } from "~/components/card-motion";
 import { CvContactActions } from "~/components/cv/cv-contact-actions";
 import { PandaPointer } from "~/components/panda-pointer";
 import { HeroLiquid } from "~/components/panda-pointer/hero-liquid";
+import { agentEmbedData, agentQuestionData } from "~/data/agent";
 import { cvData } from "~/data/cv";
 import { experienceData } from "~/data/experiences";
 import { aiProjectData, handBuiltProjectData, workProjectData } from "~/data/showcase";
 import type { AiProjectModel } from "~/types";
+import { AskAgent } from "./_components/ask-agent";
 import { DemoLinks } from "./_components/demo-links";
 import { ExperienceShowcase } from "./_components/experience-showcase";
 import { GlassBackdrop } from "./_components/glass-backdrop";
@@ -68,6 +70,8 @@ export default function Home() {
     return { ...experience, href: extra?.href, photos: extra?.photos ?? [] };
   });
   const sections = [
+    // First, because the assistant is itself one of the projects.
+    ...(agentEmbedData ? [{ id: "ask", label: "Ask my agent", content: <AskAgent questions={agentQuestionData} /> }] : []),
     { id: "education", label: "Education", content: <ResumeEducation cv={cv} /> },
     ...(cv.certifications.length ? [{ id: "certifications", label: "Certificates", content: <ResumeCertifications cv={cv} /> }] : []),
     { id: "skills", label: "Skills", content: (
@@ -160,7 +164,7 @@ export default function Home() {
               <p className={styles.kicker}><span /> FULL-STACK DEVELOPER <i /> UI/UX DESIGNER <i /> AI BUILDER</p>
               <h1>I build useful products <em>from idea to interface.</em></h1>
               <p className={styles.heroLede}>{cv.objective[0]}</p>
-              <div className={styles.introLinks}><Link href="#projects">Explore projects <ArrowUpRight size={16} /></Link><a href="/cv">Printable CV <ArrowUpRight size={16} /></a></div>
+              <div className={styles.introLinks}>{agentEmbedData && <Link href="#ask">Ask my agent <Bot size={16} /></Link>}<Link href="#projects">Explore projects <ArrowUpRight size={16} /></Link><a href="/cv">Printable CV <ArrowUpRight size={16} /></a></div>
             </div>
             <div className={styles.pandaVisual} data-panda-visual>
               <div className={styles.pandaStage} data-panda-stage>

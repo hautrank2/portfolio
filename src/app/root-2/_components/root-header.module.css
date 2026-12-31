@@ -1,0 +1,36 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: 3.75rem;
+  padding: 0 clamp(1.25rem, 4vw, 4rem);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.brand {
+  white-space: nowrap;
+}
+
+.header nav {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+}
+
+.header a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.header a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .header nav a:nth-child(n + 3):not(:last-child) {
+    display: none;
+  }
+}

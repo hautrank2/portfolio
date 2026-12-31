@@ -504,7 +504,7 @@ export const ProjectsSection = ({ editor }: CvSectionProps) => {
             />
             <Field
               label="Type"
-              placeholder="Work project"
+              placeholder="Company project"
               value={project.kind}
               onValueChange={(v) => updateItem("projects", index, { kind: v })}
             />

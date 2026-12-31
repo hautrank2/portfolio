@@ -1,0 +1,92 @@
+/* Reads the glass palette (--glass-ink, --glass-muted, --glass-line) from the home page's `.page`. */
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 2.25rem; align-items: center; }
+
+/* ── Chat ─────────────────────────────────────────────────────────────── */
+
+/* Not `.surface`: CardMotion tilts those towards the pointer, which is no good while typing. */
+.chat {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid oklch(0.74 0.13 295 / 42%);
+  border-radius: 2rem;
+  background:
+    radial-gradient(ellipse at 8% 0%, oklch(0.75 0.16 295 / 22%), transparent 46%),
+    linear-gradient(150deg, oklch(1 0 0 / 8%), oklch(0.66 0.15 295 / 6%) 65%, oklch(1 0 0 / 2%)),
+    oklch(0.17 0.04 285 / 78%);
+  box-shadow: inset 0 1px 0 oklch(1 0 0 / 18%), 0 24px 54px -34px oklch(0.03 0.02 285 / 80%);
+}
+
+.head { display: flex; align-items: center; gap: 0.85rem; border-bottom: 1px solid var(--glass-line); padding: 0.9rem 1.25rem; }
+.head h3 { color: var(--glass-ink); font-size: 1.05rem; font-weight: 750; line-height: 1.3; }
+.head p { color: var(--glass-muted); font-size: 0.85rem; line-height: 1.4; }
+.avatar { display: block; flex: none; width: 3rem; height: 3rem; overflow: hidden; border-radius: 50%; background: linear-gradient(140deg, oklch(0.62 0.18 295), oklch(0.55 0.14 245)); }
+/* The drawing is a whole panda at a laptop; this shows its face. */
+.avatar img { width: 100%; height: 100%; object-fit: cover; scale: 1.55; translate: 4% 24%; }
+
+/* One height for both, so the log takes the chips' room when they go and the card does not jump. */
+.body { display: flex; height: 28rem; flex-direction: column; }
+/* Positioned, so the hook can read where a turn starts inside it. */
+.log { position: relative; display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 1rem; overflow-y: auto; overscroll-behavior: contain; padding: 1.25rem; scrollbar-width: thin; scrollbar-color: oklch(1 0 0 / 22%) transparent; }
+.log:focus-visible { outline: 2px solid oklch(0.8 0.13 295 / 70%); outline-offset: -3px; }
+.turn { display: flex; flex-direction: column; gap: 0.7rem; }
+
+.question { align-self: flex-end; max-width: 85%; border-radius: 1.15rem 1.15rem 0.35rem; padding: 0.6rem 0.95rem; background: oklch(0.52 0.17 292); color: oklch(0.99 0 0); font-size: 0.95rem; line-height: 1.5; overflow-wrap: anywhere; }
+.answer { align-self: flex-start; max-width: 92%; border-radius: 1.15rem 1.15rem 1.15rem 0.35rem; padding: 0.7rem 1rem; background: oklch(1 0 0 / 8%); color: oklch(0.93 0.015 285); font-size: 0.95rem; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
+.answer > * + * { margin-top: 0.6rem; }
+.answer ul, .answer ol { padding-left: 1.2rem; }
+.answer ul { list-style: disc; }
+.answer ol { list-style: decimal; }
+.answer li + li { margin-top: 0.3rem; }
+.answer strong { color: var(--glass-ink); font-weight: 750; }
+.answer a { color: oklch(0.85 0.1 295); text-decoration: underline; text-underline-offset: 0.18em; }
+.answer code { border-radius: 0.3rem; padding: 0.1em 0.35em; background: oklch(1 0 0 / 11%); font-size: 0.88em; }
+
+.waiting { display: flex; align-items: center; gap: 0.6rem; color: var(--glass-muted); font-size: 0.88rem; }
+.waiting > span { display: inline-flex; gap: 0.28rem; }
+.waiting i { width: 0.4rem; height: 0.4rem; border-radius: 50%; background: oklch(0.8 0.13 295); animation: waiting 1.2s ease-in-out infinite; }
+.waiting i:nth-child(2) { animation-delay: 0.18s; }
+.waiting i:nth-child(3) { animation-delay: 0.36s; }
+.error { color: oklch(0.82 0.12 25); font-size: 0.9rem; }
+
+.chips { display: flex; flex: none; flex-wrap: wrap; gap: 0.5rem; padding: 0 1.25rem 0.9rem; }
+.chip { cursor: pointer; border: 1px solid oklch(0.8 0.13 295 / 45%); border-radius: 999px; padding: 0.5rem 0.85rem; background: oklch(0.7 0.15 295 / 14%); color: oklch(0.92 0.05 295); font-size: 0.86rem; font-weight: 600; line-height: 1.35; text-align: left; transition: background-color 160ms ease, border-color 160ms ease; }
+.chip:hover { border-color: oklch(0.82 0.14 295 / 80%); background: oklch(0.7 0.15 295 / 30%); }
+.chip:focus-visible { outline: 2px solid oklch(0.8 0.13 295); outline-offset: 2px; }
+
+.form { display: flex; gap: 0.6rem; border-top: 1px solid var(--glass-line); padding: 0.9rem 1.25rem 0; }
+/* 1rem or more: iOS zooms the page into any smaller field. */
+.input { height: 2.75rem; border-color: oklch(1 0 0 / 20%); border-radius: 999px; padding-inline: 1.1rem; background: oklch(1 0 0 / 6%); color: var(--glass-ink); font-size: 1rem; }
+.input::placeholder { color: var(--glass-muted); }
+.send { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: oklch(0.8 0.13 295); color: oklch(0.2 0.05 290); }
+.send:hover { background: oklch(0.87 0.1 295); }
+.note { padding: 0.6rem 1.25rem 1rem; color: var(--glass-muted); font-size: 0.78rem; line-height: 1.5; }
+
+/* ── The steps, lit up by the question on its way through ─────────────── */
+
+.how h3 { color: var(--glass-ink); font-size: 1.2rem; font-weight: 750; }
+.steps { margin-top: 1.3rem; }
+.steps li { position: relative; display: flex; gap: 1rem; padding-bottom: 1.5rem; color: var(--glass-muted); font-size: 0.92rem; line-height: 1.55; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:not(:last-child)::before { position: absolute; top: 2.5rem; bottom: 0; left: 1.2rem; width: 1px; background: var(--glass-line); content: ""; transition: background-color 300ms ease; }
+.steps li[data-done]:not(:last-child)::before { background: oklch(0.8 0.13 295 / 70%); }
+.stepIcon { display: grid; flex: none; width: 2.4rem; height: 2.4rem; place-items: center; border: 1px solid var(--glass-line); border-radius: 50%; background: oklch(1 0 0 / 6%); color: oklch(0.83 0.12 290); transition: background-color 300ms ease, border-color 300ms ease, color 300ms ease; }
+.steps li[data-done] .stepIcon { border-color: oklch(0.8 0.13 295 / 60%); background: oklch(0.7 0.15 295 / 26%); color: white; }
+.steps li[data-active] .stepIcon { border-color: oklch(0.8 0.13 295); background: oklch(0.8 0.13 295); color: oklch(0.2 0.05 290); animation: step 1.4s ease-in-out infinite; }
+.stepTitle { display: flex; align-items: baseline; gap: 0.6rem; color: var(--glass-ink); font-size: 1rem; font-weight: 700; }
+.stepTitle span { color: oklch(0.83 0.12 290); font-size: 0.85rem; font-variant-numeric: tabular-nums; font-weight: 650; }
+
+.links { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.6rem; }
+.links a { display: inline-flex; align-items: center; gap: 0.45rem; border: 1px solid var(--glass-line); border-radius: 999px; padding: 0.6rem 0.95rem; background: oklch(1 0 0 / 7%); color: var(--glass-ink); font-size: 0.88rem; font-weight: 650; transition: background-color 160ms ease, border-color 160ms ease; }
+.links a:hover { border-color: oklch(0.78 0.13 300 / 60%); background: oklch(1 0 0 / 12%); }
+
+@keyframes waiting { 0%, 80%, 100% { opacity: 0.3; } 40% { opacity: 1; } }
+@keyframes step { 0%, 100% { box-shadow: 0 0 0 0 oklch(0.8 0.13 295 / 45%); } 50% { box-shadow: 0 0 0 0.45rem oklch(0.8 0.13 295 / 0%); } }
+
+@media (min-width: 1100px) { .layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting i, .steps li[data-active] .stepIcon { animation: none; }
+}

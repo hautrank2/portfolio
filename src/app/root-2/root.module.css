@@ -1,0 +1,26 @@
+/*
+  A poster, not a themed page: the palette is the same in light and dark. The
+  yellow is what the audience sees, the near-black is backstage.
+*/
+.page {
+  --ink: oklch(0.2 0.018 95);
+  --front: oklch(0.845 0.163 88);
+  --back: oklch(0.19 0.012 268);
+  --back-text: oklch(0.93 0.01 95);
+  --line: oklch(0.84 0.105 228);
+  --line-faint: oklch(0.84 0.105 228 / 16%);
+  --mint: oklch(0.915 0.024 158);
+  --cobalt: oklch(0.47 0.265 267);
+  --flame: oklch(0.69 0.21 40);
+  --paper: oklch(1 0 0);
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+
+  color: var(--ink);
+  background: var(--front);
+  font-family: var(--font-stage), sans-serif;
+}
+
+.page ::selection {
+  color: var(--front);
+  background: var(--ink);
+}

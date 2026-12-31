@@ -88,7 +88,7 @@
     },
     {
       "label": "Backend",
-      "items": ["NestJS", "FastAPI", ".NET"]
+      "items": ["Node.js", "NestJS", "FastAPI", ".NET"]
     },
     {
       "label": "Database",
@@ -103,8 +103,12 @@
       "items": ["Figma"]
     },
     {
+      "label": "Cloud & DevOps",
+      "items": ["AWS", "Azure", "Docker", "Kubernetes", "GitHub Actions"]
+    },
+    {
       "label": "Tools",
-      "items": ["GitLab", "GitHub Actions", "Docker", "Azure", "Vitest"]
+      "items": ["GitLab", "Vitest"]
     },
     {
       "label": "English",
@@ -128,7 +132,7 @@
   "projects": [
     {
       "name": "Video Management System (VMS)",
-      "kind": "Work project",
+      "kind": "Company project",
       "period": "Sep 2024 - Present",
       "role": "Frontend, UI/UX, FastAPI backend",
       "stack": ["React", "TypeScript", "hls.js", "FastAPI", "shadcn/ui", "Tailwind CSS", "Vitest"],
@@ -157,7 +161,7 @@
     },
     {
       "name": "Smart City",
-      "kind": "Work project",
+      "kind": "Company project",
       "period": "Mar 2023 - Present",
       "role": "Frontend, UI/UX, Backend",
       "stack": ["React", "Ant Design", ".NET", "RabbitMQ"],
@@ -173,20 +177,18 @@
     },
     {
       "name": "ORION Factory Management",
-      "kind": "Work project",
+      "kind": "Company project",
       "period": "2024",
       "role": "UI/UX design (Figma), Frontend",
       "stack": ["React", "Figma", "Map API"],
       "highlights": [
         "Designed the UI/UX in Figma for ORION's factory management system, from user flows to final screens.",
-        "Built the React frontend from these designs, with real-time dashboards to watch factory operations.",
-        "Added an interactive map of the factory site with a map API.",
-        "Worked with the product manager to turn factory needs into screens, and received a certificate of merit from the product manager for this project."
+        "Built the React frontend with real-time dashboards and an interactive map, and received a certificate of merit from the product manager."
       ]
     },
     {
       "name": "Data Lake",
-      "kind": "Work project",
+      "kind": "Company project",
       "period": "Sep 2024 - Aug 2025",
       "role": "Frontend, UI/UX",
       "stack": ["Angular", "Angular Material", "Tailwind CSS"],
@@ -203,9 +205,9 @@
       "role": "Solo builder · frontend and backend",
       "stack": ["Next.js", "FastAPI", "MongoDB", "Gemini", "AG-UI"],
       "highlights": [
-        "Built a full-stack studio to create RAG agents: upload documents, build knowledge bases and chat with agents that answer with sources.",
+        "Built a full-stack studio for RAG agents: upload documents, build knowledge bases and get answers with sources.",
         "Built a document pipeline that splits files into chunks, creates embeddings with Gemini and stores them in MongoDB, with a Lab page to try different settings first.",
-        "Streamed answers to the browser over AG-UI (server-sent events) and saved each conversation with its sources, tool calls and timing.",
+        "Streamed answers over AG-UI (server-sent events) and saved each conversation with its sources, tool calls and timing.",
         "Gave agents read-only tools to query SQL, MongoDB and files, and added a router that switches between Groq, Gemini, OpenRouter, Claude and Ollama."
       ]
     },
@@ -223,6 +225,18 @@
       ]
     },
     {
+      "name": "Cafe System on AWS EKS",
+      "kind": "Personal project",
+      "period": "Sep 2026 - Oct 2026",
+      "role": "Solo builder · cloud deployment",
+      "url": "https://portfolio.hautrank2.site/demo/k8s-aws",
+      "stack": ["AWS", "Kubernetes", "Docker", "Node.js", "React", "MongoDB"],
+      "highlights": [
+        "Deployed a coffee shop app to a real Kubernetes cluster on AWS EKS: three Node.js APIs, two React frontends and MongoDB, on two EC2 nodes in two Availability Zones.",
+        "Set up the AWS side: IAM roles, a VPC with CloudFormation, load balancers for the two public websites, EBS for the database and EFS for images shared between nodes."
+      ]
+    },
+    {
       "name": "History Atlas",
       "kind": "Personal project",
       "period": "Dec 2026",
@@ -232,7 +246,7 @@
       "highlights": [
         "Built a Vietnamese history website by vibe coding with Codex, to test how far AI can go in making a UI with a strong, clear style.",
         "Covers the history of Vietnam, England and China: periods, battles and more than 300 historical figures, with filters by country.",
-        "Used Three.js and MapLibre maps, plus AI-generated illustrations and public-domain photos, to bring each period and battle to life."
+        "Used Three.js and MapLibre maps, plus AI-generated illustrations and public-domain photos, to show each period."
       ]
     },
     {
@@ -240,11 +254,11 @@
       "kind": "Personal project",
       "period": "Feb 2026 - Oct 2026",
       "role": "Solo builder · web, mobile and backend",
-      "stack": ["Next.js", "NestJS", "React Native", "Expo", "Claude API"],
+      "stack": ["Next.js", "NestJS", "React Native", "Expo", "MongoDB"],
       "highlights": [
         "Built a system to manage company assets and support tickets, with a Next.js web app and a NestJS API.",
-        "Added a mobile app with React Native and Expo (Expo Router, NativeWind, TanStack Query), so staff can work with assets and tickets from their phone.",
-        "Tried adding an AI agent as a chatbot, using Claude API, that helps users search for tickets and edit them by chatting."
+        "Added a mobile app with React Native and Expo (Expo Router, NativeWind, TanStack Query), so staff can use their phone.",
+        "Learned NestJS by building the API: modules, guards, JWT login, request validation, MongoDB with Mongoose and Swagger docs."
       ]
     }
   ]

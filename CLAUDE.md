@@ -69,10 +69,14 @@ Two halves with different rules:
 - **`/admin` and `/api` are dynamic.** Route handlers under `src/app/api/` read
   and write MongoDB; admin components call them through `~/lib/http-client`
   from their `hook.ts`. See *Admin, Auth & Database* below.
-- The one deliberate exception is the chat widget in the root layout
-  (`components/layouts/agent-widget.tsx`): a third-party script from agent-lab
-  that calls agent-lab's API from the visitor's browser. Pages stay static; the
-  widget answers from `/ai/profile.md`, which agent-lab pulls after each deploy.
+- The one deliberate exception is the chat with agent-lab's assistant, which
+  calls agent-lab's public embed API from the visitor's browser. It appears
+  twice: the floating widget in the root layout
+  (`components/layouts/agent-widget.tsx`, agent-lab's own script) and the "Ask
+  my agent" section on the home page (`app/_components/ask-agent`, our UI, through
+  `~/lib/agent-chat`). Pages stay static, and the section requests nothing until
+  the visitor asks. Both answer from `/ai/profile.md`, which agent-lab pulls
+  after each deploy.
 
 ---
 
@@ -349,6 +353,9 @@ database out of everything else.
   clients above so timeouts, headers and error shape stay consistent. The
   exception is Claude: `~/lib/anthropic` uses `@anthropic-ai/sdk`, which owns
   its own retries, streaming and typed errors.
+- `~/lib/agent-chat` is the one browser client for another origin: it streams
+  answers from agent-lab with axios's `fetch` adapter. Load it with `import()`
+  so public pages do not ship axios up front.
 
 ### Environment
 
@@ -362,7 +369,7 @@ database out of everything else.
 | `NEXT_PUBLIC_LAB_URL` | `components/blog/lab-demo.tsx` | optional — origin of the deployed threejs-lab; without it `![…](lab:…)` demos render only in dev (pointing at `http://localhost:3005`) and are left out of the build |
 | `HIDE_HOME_AVATAR` | `app/page.tsx` | optional — `TRUE` hides the avatar in the home page sidebar; read at build time, so a change needs a redeploy |
 | `ANTHROPIC_API_KEY` | `lib/anthropic.ts` | optional — without it `POST /api/github/review` answers `503`; each review is a paid Claude call |
-| `NEXT_PUBLIC_AGENT_WIDGET_URL`, `NEXT_PUBLIC_AGENT_WIDGET_KEY` | `components/layouts/agent-widget.tsx` | optional — the agent-lab chat widget (`https://<agent-lab-api>/api/public/widget.js`) and its public `pk_…` key; renders nothing unless both are set. The key is public by design — the agent-lab console limits it to this site's origin |
+| `NEXT_PUBLIC_AGENT_WIDGET_URL`, `NEXT_PUBLIC_AGENT_WIDGET_KEY` | `components/layouts/agent-widget.tsx`, `data/agent.ts` | optional — the agent-lab chat widget (`https://<agent-lab-api>/api/public/widget.js`) and its public `pk_…` key; the widget and the home page's "Ask my agent" section render nothing unless both are set. The key is public by design — the agent-lab console limits it to this site's origin |
 
 - `.github/workflows/agent-sync.yml` calls agent-lab's knowledge-base sync
   webhook after each successful Vercel production deploy, so the chat widget

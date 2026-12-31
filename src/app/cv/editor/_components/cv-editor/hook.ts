@@ -25,7 +25,7 @@ const emptyItems: { [K in CvListKey]: CvListItem<K> } = {
   experiences: { company: "", role: "", period: "", note: "", highlights: [] },
   projects: {
     name: "",
-    kind: "Work project",
+    kind: "Company project",
     period: "",
     role: "",
     stack: [],

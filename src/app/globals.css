@@ -464,3 +464,9 @@
     --border: oklch(0.9 0.01 255);
   }
 }
+
+/* The "Ask my agent" chat on the home page and the floating widget are the same
+   assistant, so only one shows at a time. A widget the visitor is typing in stays. */
+[data-ask-agent] [data-agent-lab-widget]:not(:focus-within) {
+  display: none;
+}

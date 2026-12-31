@@ -1,0 +1,6 @@
+.page {
+  min-height: 100svh;
+  color: oklch(0.965 0.012 205);
+  background: oklch(0.245 0.04 222);
+  font-family: var(--font-stage), sans-serif;
+}

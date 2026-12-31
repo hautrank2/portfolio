@@ -52,7 +52,7 @@ export const projectData: ProjectModel[] = [
   {
     slug: "ops-desk-client",
     title: "OpsDesk",
-    desc: "Software for managing assets and tickets, with a web app, an API, a mobile app and a Claude chatbot that finds and edits tickets.",
+    desc: "Software for managing assets and tickets, with a web app, a mobile app and an API. This is the project where I learned NestJS.",
     featured: true,
     learning: true,
     start: "2026-02",

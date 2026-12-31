@@ -44,9 +44,9 @@ it. "Used X once in a side project" does not become "experienced in X".
 3. **Read the sources** above, in full.
 4. **Write `cv.json`** in that folder — the same shape as `src/data/cv.json`
    (it is checked by `normalizeCv`, so every field must be there):
-   - `title` — the JD's job title when it is true for the user, otherwise the
-     closest true one (Full-stack Developer, Frontend Developer, UI/UX
-     Designer, AI Builder…). Keep it short.
+   - `title` — **copied from the published CV**, also for a frontend-only or
+     backend-only JD: the user presents as full-stack. The objective says
+     "Full-stack Developer" too; show the JD's focus in what follows.
    - `objective` — 3 short paragraphs:
      1. Who the user is, in the JD's stack.
      2. What sets them apart: joined products at the very start, before there
@@ -59,14 +59,17 @@ it. "Used X once in a side project" does not become "experienced in X".
    - `skills` — JD-relevant groups and items first; drop items that only add
      noise for this role. Never add one.
    - `experiences` — keep the job; reorder and reword highlights toward the JD.
-   - `projects` — the 3–5 most relevant, most relevant first. Trim each to the
-     2–4 highlights that matter for this JD. Keep `url` where there is one.
+   - `projects` — **keep every project** of the published CV. Company projects
+     come first and personal projects always last; inside each half, the most
+     relevant first. `kind` is only ever `Company project` or
+     `Personal project`. To save room, trim highlights (2–4 each), never drop a
+     project. Keep `url` where there is one.
    - `certifications` — keep the relevant ones.
    - Keep `name`, contact fields, `links`, `education` and `avatar` as they are.
    - English at **B2 level**: short sentences, common words, one idea per
      sentence. Keep technology names and numbers exactly as in the sources.
-   - Aim for **2 pages, 3 at most** (the full published CV is 3). Cut the
-     weakest highlights and projects before shrinking anything.
+   - **3 pages at most** (the full published CV is 3). Cut the weakest
+     highlights before shrinking anything.
 5. **Render the PDF** with the site's template. The dev server must be running
    on `localhost:8080` (`pnpm dev`; start it with the preview tool if it is
    not). File name: `CV_TranTrungHau_<RoleInPascalCase>.pdf`, ASCII only,
@@ -88,7 +91,7 @@ it. "Used X once in a side project" does not become "experienced in X".
 7. **Write `notes.md`** in the folder:
    - Match table: each must-have / nice-to-have → ✅ covered (where in the CV)
      / ⚠️ partly / ❌ gap.
-   - What changed from the published CV (title, projects dropped or moved,
+   - What changed from the published CV (title, highlights cut, projects moved,
      skills hidden).
    - Gaps the user could honestly fill — a question, never a claim.
 8. **Report in Vietnamese**: the PDF path (full path), the match summary, the

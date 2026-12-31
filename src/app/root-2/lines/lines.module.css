@@ -1,0 +1,247 @@
+/* White paper, black type, one pink. No pictures: the words do the work. */
+.page {
+  --paper: oklch(1 0 0);
+  --ink: oklch(0.17 0 0);
+  --accent: oklch(0.65 0.255 353);
+  --code: oklch(0.58 0 0);
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+
+  position: relative;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-stage), sans-serif;
+}
+
+.page ::selection {
+  color: var(--paper);
+  background: var(--accent);
+}
+
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+}
+
+.name,
+.page h2 {
+  margin: 0;
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  margin-left: -0.03em;
+  font-size: min(17.6vw, 46svh);
+  line-height: 0.84;
+  white-space: nowrap;
+}
+
+.statement {
+  max-width: 17ch;
+  margin: 0.6em 0 0;
+  font-size: clamp(1.75rem, 4.4vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+.section {
+  padding: clamp(3rem, 5vw, 5rem) var(--gutter);
+}
+
+.section h2 {
+  margin-left: -0.03em;
+  font-size: clamp(4.25rem, 14.5vw, 15rem);
+  line-height: 0.82;
+  text-wrap: balance;
+}
+
+.story {
+  max-width: 30ch;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.9vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: pretty;
+}
+
+.figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  margin: 5rem 0 0;
+}
+
+.figures div {
+  display: flex;
+  flex-direction: column;
+}
+
+.figures dd {
+  margin: 0;
+  color: var(--accent);
+  font-size: clamp(5rem, 12vw, 12rem);
+  font-stretch: 62%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.82;
+}
+
+.figures dt {
+  max-width: 15rem;
+  /* Clears the tail of the comma in 2,000. */
+  margin-top: 1.625rem;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
+  margin: 1.75rem 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.meta a,
+.links a,
+.contact a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.28em;
+}
+
+.meta a:hover,
+.links a:hover {
+  color: var(--accent);
+}
+
+.columns {
+  margin: 2rem 0 0;
+  padding: 0;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  list-style: none;
+  columns: 3 19rem;
+  column-gap: clamp(2rem, 4vw, 4rem);
+}
+
+.columns > * {
+  margin: 0 0 1.125rem;
+  break-inside: avoid;
+}
+
+.stack {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-build), monospace;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.skills {
+  margin: 0;
+  font-size: clamp(2rem, 5.6vw, 5.75rem);
+  font-stretch: 70%;
+  font-weight: 850;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+}
+
+.skills div + div {
+  margin-top: 0.42em;
+}
+
+.skills dt {
+  color: var(--accent);
+  font-size: 1.0625rem;
+  font-stretch: 100%;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.skills dd {
+  margin: 0;
+}
+
+.papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: 2.5rem clamp(2rem, 4vw, 4rem);
+  margin-top: 2.5rem;
+}
+
+.papers h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.papers p {
+  margin: 0 0 0.5rem;
+  line-height: 1.6;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+}
+
+.contact {
+  padding: clamp(4rem, 8vw, 8rem) var(--gutter) 9rem;
+  background: var(--accent);
+}
+
+.contact h2 {
+  margin-left: -0.03em;
+  font-size: clamp(6rem, 30vw, 32rem);
+  line-height: 0.8;
+}
+
+.contact dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem 2rem;
+  /* The y of "hello" hangs well below its line. */
+  margin: max(3.5rem, 7vw) 0 0;
+  font-size: 1.125rem;
+}
+
+.contact dt {
+  font-weight: 600;
+}
+
+.contact dd {
+  margin: 0;
+}
+
+.contact a {
+  text-decoration-color: var(--ink);
+}
+
+.contact p {
+  margin: 2.5rem 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .name {
+    font-size: min(33vw, 15svh);
+    white-space: normal;
+  }
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

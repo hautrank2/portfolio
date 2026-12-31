@@ -1,0 +1,94 @@
+.track {
+  position: relative;
+  height: 220svh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 32rem;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.under {
+  position: absolute;
+  inset: 3.75rem 0 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 var(--gutter);
+}
+
+.canvas {
+  position: absolute;
+  inset: 3.75rem 0 5rem;
+  width: 100%;
+  height: calc(100% - 8.75rem);
+  cursor: crosshair;
+  font-family: var(--font-build), monospace;
+}
+
+.bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  height: 5rem;
+  padding: 0 var(--gutter);
+  background: var(--paper);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.bar p {
+  margin: 0;
+}
+
+.count {
+  font-variant-numeric: tabular-nums;
+}
+
+.bar button {
+  padding: 0.625rem 1.125rem;
+  border-radius: 0.5rem;
+  color: var(--paper);
+  background: var(--ink);
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Nothing left to delete. */
+.bar[data-done] button {
+  visibility: hidden;
+}
+
+.bar button:hover {
+  background: var(--accent);
+}
+
+.bar button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The switcher and the chat bubble share the bottom edge on small screens. */
+@media (max-width: 1023px) {
+  .under,
+  .canvas {
+    bottom: 12rem;
+  }
+
+  .canvas {
+    height: calc(100% - 15.75rem);
+  }
+
+  .bar {
+    bottom: 7rem;
+    gap: 1rem;
+    justify-content: space-between;
+    font-size: 1rem;
+  }
+}

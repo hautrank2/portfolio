@@ -1,0 +1,71 @@
+.root {
+  position: relative;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 42svh;
+  padding: 0.75rem var(--gutter) 0.5rem;
+  background: var(--ground);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: calc(100% - 1.5rem);
+}
+
+.caption {
+  height: 1.5rem;
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chapter {
+  /* Below the pinned dots, less the padding the site keeps for its header. */
+  scroll-margin-top: calc(42svh - 6rem);
+  padding: 2.5rem var(--gutter) 5rem;
+}
+
+@media (min-width: 1024px) {
+  .root {
+    display: grid;
+    grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  }
+
+  .stage {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    height: 100svh;
+    padding: 4.5rem var(--gutter) 1.5rem 0;
+  }
+
+  .caption {
+    /* The right half of this line belongs to the perf meter and the chat. */
+    text-align: left;
+    font-size: 0.9375rem;
+  }
+
+  .chapters {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .chapter {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100svh;
+    scroll-margin-top: -6rem;
+    padding: 6rem 2rem 6rem var(--gutter);
+  }
+}

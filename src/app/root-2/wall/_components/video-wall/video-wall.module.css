@@ -1,0 +1,376 @@
+/* The dialog is rendered outside the page, so the palette is set on both. */
+.wall,
+.monitor {
+  --wall: oklch(0.245 0.04 222);
+  --panel: oklch(0.335 0.055 220);
+  --panel-up: oklch(0.41 0.064 218);
+  --text: oklch(0.965 0.012 205);
+  --soft: oklch(0.84 0.045 208);
+  --signal: oklch(0.79 0.145 38);
+  --paper: oklch(0.9 0.03 205);
+  --ink: oklch(0.22 0.04 225);
+}
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 7.75rem;
+  grid-auto-flow: dense;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0 0.75rem 8rem;
+  list-style: none;
+}
+
+.cell {
+  display: flex;
+  min-width: 0;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.375rem;
+  min-width: 0;
+  padding: 0.625rem 0.75rem;
+  overflow: hidden;
+  border-radius: 0.25rem;
+  color: var(--text);
+  background: var(--panel);
+  text-align: left;
+  cursor: pointer;
+}
+
+.tile:hover {
+  background: var(--panel-up);
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--signal);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.label {
+  position: relative;
+  display: flex;
+  gap: 0.5rem;
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.channel {
+  font-variant-numeric: tabular-nums;
+}
+
+.summary {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.875rem;
+  font-weight: 650;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+}
+
+.cell[data-tone="paper"] .tile {
+  color: var(--ink);
+  background: var(--paper);
+}
+
+.cell[data-tone="paper"] .tile:hover {
+  background: oklch(0.96 0.018 205);
+}
+
+.cell[data-tone="paper"] .label,
+.cell[data-tone="signal"] .label {
+  color: inherit;
+}
+
+.cell[data-tone="signal"] .tile {
+  color: var(--ink);
+  background: var(--signal);
+}
+
+.cell[data-tone="signal"] .tile:hover {
+  background: oklch(0.85 0.115 42);
+}
+
+/* Big text tiles: a sentence worth reading from across the room. */
+.cell[data-wide="true"]:not([data-tone="portrait"], [data-tone="image"]) .summary {
+  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+  -webkit-line-clamp: 5;
+}
+
+.feed {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.feed img {
+  object-fit: cover;
+  object-position: top left;
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tile:hover .feed img {
+  transform: scale(1.04);
+}
+
+/* Several pictures cut from one to the next, as a video switcher does. */
+.feed[data-count="2"] img { animation: cut-2 8s step-end infinite; }
+.feed[data-count="3"] img { animation: cut-3 12s step-end infinite; }
+.feed[data-count="4"] img { animation: cut-4 16s step-end infinite; }
+
+@keyframes cut-2 { 0% { opacity: 1; } 50% { opacity: 0; } }
+@keyframes cut-3 { 0% { opacity: 1; } 33.33% { opacity: 0; } }
+@keyframes cut-4 { 0% { opacity: 1; } 25% { opacity: 0; } }
+
+.cell[data-tone="image"] .label {
+  align-self: flex-start;
+  max-width: 100%;
+  margin: -0.625rem 0 0 -0.75rem;
+  padding: 0.375rem 0.625rem 0.375rem 0.75rem;
+  border-bottom-right-radius: 0.25rem;
+  color: var(--text);
+  background: var(--wall);
+  font-size: 0.8125rem;
+}
+
+.cell[data-tone="portrait"] {
+  order: -1;
+}
+
+.cell[data-tone="portrait"] .tile {
+  color: var(--ink);
+  background: var(--signal);
+}
+
+.cell[data-tone="portrait"] .label {
+  z-index: 1;
+  color: inherit;
+}
+
+.cell[data-tone="portrait"] .feed img {
+  object-fit: cover;
+  object-position: 50% 0;
+  transform: scale(1.02) translateY(9%);
+}
+
+.cell[data-tone="portrait"] .summary {
+  position: absolute;
+  bottom: 2.75rem;
+  left: 0;
+  z-index: 1;
+  padding: 0.5rem 0.75rem;
+  color: var(--text);
+  background: var(--wall);
+  font-size: clamp(1.75rem, 2.7vw, 3rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.clock {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  min-height: 2rem;
+  padding: 0.375rem 0.75rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.monitor {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: calc(100% - 1.5rem);
+  max-width: 78rem;
+  max-height: 88svh;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  color: var(--text);
+  background: var(--panel);
+  font-family: var(--font-stage), sans-serif;
+  backdrop-filter: none;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.pictures {
+  display: grid;
+  align-content: start;
+  gap: 0.375rem;
+  background: var(--wall);
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 16 / 10;
+}
+
+.pictures[data-tone="portrait"] {
+  background: var(--signal);
+}
+
+.pictures[data-tone="portrait"] .picture {
+  aspect-ratio: 1;
+}
+
+.picture img {
+  object-fit: cover;
+  object-position: top;
+}
+
+.body {
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.title {
+  max-width: 22ch;
+  margin: 0;
+  padding-right: 2.5rem;
+  color: inherit;
+  font-size: clamp(1.875rem, 4vw, 3.25rem);
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.625rem;
+  background: var(--wall);
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.375rem;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.controls button:hover {
+  color: var(--ink);
+  background: var(--signal);
+}
+
+.monitor :focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  /* A long list of names: smaller, so that all of it fits. */
+  .summary[data-long="true"] {
+    font-size: 0.75rem;
+  }
+
+  /* The named areas only exist on the desktop grid. */
+  .cell {
+    grid-area: auto !important;
+  }
+
+  .cell[data-wide="true"] {
+    grid-column: span 2 !important;
+    grid-row: span 2 !important;
+  }
+
+  .cell[data-tone="portrait"] {
+    grid-row: span 4 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Pictures beside the text, each scrolling on its own. */
+  .scroll:has(.pictures) {
+    display: grid;
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    height: 72svh;
+    flex: none;
+    overflow: hidden;
+  }
+
+  .scroll:has(.pictures) > * {
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .wall {
+    height: calc(100svh - 3.75rem);
+    /* A short laptop scrolls a little rather than cutting words off. */
+    min-height: 48rem;
+    padding-bottom: 0.75rem;
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+    grid-template-areas:
+      "vms vms vms vms k1 k1 mes mes mes mes k3 k3 lake lake k5 k5"
+      "vms vms vms vms bench bench mes mes mes mes k4 k4 lake lake k6 k6"
+      "k7 k7 aim aim aim aim me me me me city city city city atlas atlas"
+      "k8 k8 aim aim aim aim me me me me city city city city atlas atlas"
+      "k2 k2 job job job job me me me me agent agent agent agent c1 c1"
+      "k2 k2 job job job job me me me me agent agent agent agent c2 c2"
+      "p1 p1 orion orion orion orion p3 p3 ops ops edu edu c3 c3 x2 x2"
+      "p2 p2 orion orion orion orion p4 p4 ops ops x1 x1 c4 c4 x3 x3";
+  }
+
+  .tile {
+    padding: clamp(0.375rem, 1svh, 0.625rem) 0.75rem;
+  }
+
+  /* Small tiles on a small laptop. */
+  @media (max-width: 1439px) {
+    .cell:not([data-wide="true"]) .tile {
+      gap: 0.25rem;
+      padding-inline: 0.5rem;
+    }
+
+    .cell:not([data-wide="true"]) .summary {
+      font-size: 0.75rem;
+      line-height: 1.2;
+    }
+  }
+
+  .cell[data-tone="image"] .label {
+    margin-top: calc(-1 * clamp(0.375rem, 1svh, 0.625rem));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feed img {
+    transition: none;
+    animation: none !important;
+  }
+
+  .feed img:not(:first-child) {
+    display: none;
+  }
+}

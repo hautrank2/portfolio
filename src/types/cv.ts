@@ -46,7 +46,7 @@ export type CvExperienceModel = {
 
 export type CvProjectModel = {
   name: string;
-  /** `Work project` / `Side project` — shown next to the period. */
+  /** `Company project` / `Personal project` — shown next to the period. */
   kind: string;
   period: string;
   role: string;

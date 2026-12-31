@@ -1,0 +1,94 @@
+.closing {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding: 8svh var(--gutter) 1.5rem;
+  color: var(--ink);
+  background: var(--front);
+}
+
+.hello {
+  margin: auto 0;
+  font-size: min(20.6vw, 56svh);
+  font-stretch: 100%;
+  font-weight: 900;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+.hello a {
+  transition: color 200ms, -webkit-text-stroke-color 200ms;
+  -webkit-text-stroke: 3px transparent;
+  paint-order: stroke fill;
+}
+
+/* The same outline the lens shows: the word, seen from behind. */
+.hello a:hover {
+  color: var(--front);
+  -webkit-text-stroke-color: var(--ink);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  /* Kept to the left: the right corner belongs to the chat bubble. */
+  gap: 2rem 7vw;
+  margin-top: 3rem;
+}
+
+.ask {
+  max-width: 26ch;
+  margin: 0;
+  font-size: clamp(1.5rem, 2.35vw, 2.25rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.contacts {
+  margin: 0;
+  padding: 0;
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.8;
+  list-style: none;
+}
+
+.contacts a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 7vw;
+  padding-right: 5rem;
+  margin-top: 8svh;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.end p {
+  margin: 0;
+}
+
+.end nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.end a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+.closing a:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 4px;
+}
